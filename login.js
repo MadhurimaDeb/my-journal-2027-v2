@@ -3,35 +3,27 @@ const root=document.getElementById('app')
 root.innerHTML=`<section style="min-height:100dvh;display:grid;place-items:center;padding:20px">
 <div class="card" style="width:min(100%,410px);padding:30px">
 <div class="mark">✿</div><h1 style="margin:16px 0 6px;font-size:34px">My Journal <small style="font-size:14px">v2</small></h1>
-<p class="sub">Sign in or create a journal. Use the same sign-in method on every device.</p>
-<form style="display:grid;gap:12px;margin-top:22px">
-<button type="button" id="google">Continue with Google</button>
-<div style="display:flex;gap:8px"><button type="button" id="email" style="flex:1">Email</button><button type="button" id="phone" style="flex:1">Mobile</button></div>
-<label id="destination">Email address</label><input id="address" type="email" required autocomplete="email" placeholder="you@example.com">
-<div hidden id="challenge"><label>One-time code<input id="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}"></label></div>
-<button class="primary" id="submitCode">Send email code</button>
-<button hidden type="button" id="again">Change details or resend</button>
+<p class="sub" id="hint">Welcome back. Sign in with your password.</p>
+<form style="display:grid;gap:12px;margin-top:20px">
+<label>Email address<input id="address" type="email" required autocomplete="username"></label>
+<label id="passlabel">Password<input id="password" type="password" required autocomplete="current-password"></label>
+<label style="display:flex;gap:9px;align-items:center"><input type="checkbox" style="width:auto;margin:0" id="remember">Keep me signed in on this private device</label>
+<button class="primary" id="submitCode">Sign in</button>
+<button type="button" id="signup">Create account</button>
+<button type="button" id="recover">Set or reset password</button>
 </form><p role="status" style="margin:14px 0;line-height:1.5" id="notice"></p>
 <button id="guest" style="width:100%">Continue as guest</button>
 <p class="sub" style="margin-top:10px">Guest entries disappear on refresh or exit.</p></div></section>`
-const el=id=>document.getElementById(id),form=root.querySelector('form'),address=el('address'),otp=el('otp'),notice=el('notice')
-let client,mode='email',target,busy=false,entered=false
-function settingsSafe(){return window.journalConfig.emailLink===true}
+const el=id=>document.getElementById(id),form=root.querySelector('form'),address=el('address'),password=el('password'),notice=el('notice')
+let client,mode='login',busy=false,entered=false
 function choose(m){
- el('submitCode').hidden=false;mode=m;target=null;otp.value='';otp.required=false;address.readOnly=false
- el('challenge').hidden=el('again').hidden=true
- const mobile=m==='phone'
- address.type=mobile?'tel':'email';address.autocomplete=address.type
- address.value='';address.placeholder=mobile?'+91 98765 43210':'you@example.com'
- el('destination').textContent=mobile?'Mobile number with country code':'Email address'
- el('submitCode').textContent=mobile?'Send SMS code':settingsSafe()?'Email me a sign-in link':'Send email code'
- for(const id of ['email','phone'])el(id).className=id===m?'primary':''
- notice.textContent=''
-}
-choose(mode)
-const settings=window.journalConfig
-for(const [id,label] of [['google','Google'],['phone','SMS']]){
- if(settings[id]===false){el(id).disabled=true;el(id).textContent=label+' · setup needed'}
+ mode=m;notice.textContent='';password.value=''
+ el('passlabel').hidden=m==='recover';password.required=m!=='recover'
+ password.autocomplete=m==='signup'?'new-password':'current-password'
+ el('hint').textContent={login:'Welcome back. Sign in with your password.',signup:'Verify your email once. Use at least 10 characters for your password.',recover:'Already used an email link? Request one last link to set your password.'}[m]
+ el('submitCode').textContent={login:'Sign in',signup:'Create and verify account',recover:'Email a setup link'}[m]
+ el('signup').textContent=m==='login'?'Create account':'Back to sign in'
+ el('recover').hidden=m==='recover'
 }
 function mount(info){
  if(entered)return
@@ -47,7 +39,7 @@ async function run(fn){
  busy=true;notice.textContent='Please wait…'
  const controls=[...root.querySelectorAll('button,input')]
  const disabled=controls.map(b=>b.disabled);controls.forEach(b=>b.disabled=true)
- try{await fn()}catch(e){notice.textContent=e.message||'Unable to connect. Try again.'}
+ try{await fn()}catch(e){notice.textContent=(e.code==='over_email_send_rate_limit'||/email rate limit/i.test(e.message))?'The journal has reached its email limit. Wait up to an hour before requesting one new link. Keep any signed-in tab open.':e.message||'Unable to connect. Try again.'}
  finally{busy=false;controls.forEach((b,i)=>b.disabled=disabled[i])}
 }
 el('guest').onclick=()=>mount({guest:true,token:'guest',name:'Guest'})
@@ -57,11 +49,22 @@ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!publishableKey.startsWith
  notice.textContent='Cloud login unavailable. Check the connection and project configuration.'
  return
 }
-client=window.supabase.createClient(url,publishableKey,{auth:{flowType:'pkce',storage:{
- getItem:key=>(key.endsWith('-code-verifier')?localStorage:sessionStorage).getItem(key),
- setItem:(key,value)=>(key.endsWith('-code-verifier')?localStorage:sessionStorage).setItem(key,value),
- removeItem:key=>(key.endsWith('-code-verifier')?localStorage:sessionStorage).removeItem(key)
-}}})
+const pref='journal-v2-remember'
+const authStore={
+ getItem(key){
+  if(key.endsWith('-code-verifier'))return localStorage.getItem(key)
+  return sessionStorage.getItem(key)??localStorage.getItem(key)
+ },
+ setItem(key,value){
+  if(key.endsWith('-code-verifier'))return localStorage.setItem(key,value)
+  const persistent=localStorage.getItem(key)!==null||(!sessionStorage.getItem(key)&&localStorage.getItem(pref)==='yes')
+  ;(persistent?localStorage:sessionStorage).setItem(key,value)
+ },
+ removeItem(key){
+  localStorage.removeItem(key);sessionStorage.removeItem(key)
+ }
+}
+client=window.supabase.createClient(url,publishableKey,{auth:{flowType:'pkce',storage:authStore,autoRefreshToken:true,persistSession:true}})
 async function openJournal(user){
  const uid=user.id
  const table=()=>client.from('journal_2027')
@@ -70,7 +73,7 @@ async function openJournal(user){
   if(checked(await client.auth.getSession()).session?.user.id!==uid)throw Error('Sign in again to sync.')
  }
  window.journalRequest=async(action,p)=>{
-  if(action==='logout'){checked(await client.auth.signOut({scope:'local'}));return}
+  if(action==='logout'){checked(await client.auth.signOut({scope:'local'}));localStorage.removeItem(pref);return}
   await session()
   if(action==='poll')return checked(await table().select('rev').eq('owner',uid).maybeSingle())?.rev
   const query=p.rev?table().update({state:p.state}).eq('owner',uid).eq('rev',p.rev):table().insert({state:p.state})
@@ -78,34 +81,42 @@ async function openJournal(user){
   if(result.error?.code==='23505'||(!result.error&&!result.data))throw Error('Newer journal on another device. Export your edits before reloading.')
   return checked(result)
  }
+ window.changeJournalPassword=()=>{
+  if(document.querySelector('dialog#changePass'))return
+  const d=document.createElement('dialog')
+  d.id='changePass';d.style.cssText='margin:auto;padding:24px;border:0;border-radius:18px;width:min(90vw,380px)'
+  d.innerHTML=`<form style="display:grid;gap:14px"><h2>Set password</h2><label>New password (10+ characters)<input type="password" autocomplete="new-password" required minlength="10"></label><label>Repeat password<input type="password" autocomplete="new-password" required></label><p role="status"></p><button class="primary">Save password</button><button type="button">Close</button></form>`
+  document.body.append(d);d.onclose=()=>d.remove()
+  const f=d.querySelector('form'),msg=f.querySelector('p'),[a,b]=f.querySelectorAll('input'),[save,close]=f.querySelectorAll('button')
+  close.onclick=()=>d.close()
+  f.onsubmit=async e=>{
+   e.preventDefault()
+   if(a.value!==b.value){msg.textContent='Passwords do not match.';return}
+   save.disabled=true
+   try{await session();checked(await client.auth.updateUser({password:a.value}));f.reset();msg.textContent='Password saved. Use it next time you sign in.'}
+   catch(err){msg.textContent=err.message;save.disabled=false}
+  }
+  d.showModal()
+ }
  mount({token:'cloud',name:user.user_metadata?.full_name||user.email?.split('@')[0]||'My journal',...row})
 }
-for(const m of ['email','phone'])el(m).onclick=()=>choose(m)
-el('again').onclick=()=>{const value=address.value;choose(mode);address.value=value}
-el('google').onclick=()=>run(async()=>{
- checked(await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./',location.href).href}}))
-})
+el('signup').onclick=()=>choose(mode==='login'?'signup':'login')
+el('recover').onclick=()=>choose('recover')
+const redirect=new URL('./',location.href).href
 form.onsubmit=e=>{
  e.preventDefault()
  run(async()=>{
-  if(!target){
-   const value=mode==='phone'?address.value.replace(/[\s()-]/g,''):address.value.trim()
-   if(mode==='phone'&&!/^\+[1-9]\d{7,14}$/.test(value))throw Error('Include the country code, for example +91.')
-   const to={[mode]:value}
-   checked(await client.auth.signInWithOtp({...to,options:{shouldCreateUser:true,emailRedirectTo:new URL('./',location.href).href}}))
-   target=to;address.readOnly=true
-   if(mode==='email'&&settingsSafe()){
-    notice.textContent='Check your inbox. Open the link in the same browser and profile. Only project team email addresses can receive links until custom email delivery is set up.'
-    el('again').hidden=false;el('submitCode').hidden=true;return
-   }
-   otp.required=true
-   el('challenge').hidden=el('again').hidden=false
-   el('submitCode').textContent='Verify and open journal'
-   notice.textContent='Enter the code sent to '+value+'.'
-  }else{
-   const data=checked(await client.auth.verifyOtp({...target,token:otp.value.trim(),type:mode==='phone'?'sms':'email'}))
-   await openJournal(data.user)
+  const email=address.value.trim(),pass=password.value
+  if(mode==='signup'&&pass.length<10)throw Error('Choose at least 10 characters.')
+  localStorage.setItem(pref,el('remember').checked?'yes':'no')
+  if(mode==='recover'){
+   checked(await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:redirect}}))
+   choose('login');notice.textContent='Open the email link in this browser, then select Set password in the journal.';return
   }
+  const data=checked(await (mode==='signup'?client.auth.signUp({email,password:pass,options:{emailRedirectTo:redirect}}):client.auth.signInWithPassword({email,password:pass})))
+  password.value=''
+  if(data.session)await openJournal(data.user)
+  else{choose('login');notice.textContent='Check your inbox for a verification link. If already registered, sign in or set your password.'}
  })
 }
 await run(async()=>{
