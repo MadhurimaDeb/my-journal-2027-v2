@@ -7,6 +7,7 @@ root.innerHTML=`<section style="min-height:100dvh;display:grid;place-items:cente
 <form style="display:grid;gap:12px;margin-top:20px">
 <label>Email address<input id="address" type="email" required autocomplete="username"></label>
 <label id="passlabel">Password<input id="password" type="password" required autocomplete="current-password"></label>
+<label id="repeatLabel" style="display:none">Confirm password<input type="password" id="repeatPassword" autocomplete="new-password"></label>
 <label style="display:flex;gap:9px;align-items:center"><input type="checkbox" style="width:auto;margin:0" id="remember">Keep me signed in on this private device</label>
 <button class="primary" id="submitCode">Sign in</button>
 <button type="button" id="signup">Create account</button>
@@ -17,11 +18,14 @@ root.innerHTML=`<section style="min-height:100dvh;display:grid;place-items:cente
 const el=id=>document.getElementById(id),form=root.querySelector('form'),address=el('address'),password=el('password'),notice=el('notice')
 let client,mode='login',busy=false,entered=false
 function choose(m){
+ el('repeatLabel').style.display=m==='signup'?'block':'none'
+ el('repeatPassword').value=''
+ el('repeatPassword').required=m==='signup'
  mode=m;notice.textContent='';password.value=''
  el('passlabel').style.display=m==='recover'?'none':'block';password.required=m!=='recover'
  password.autocomplete=m==='signup'?'new-password':'current-password'
- el('hint').textContent={login:'Welcome back. Sign in with your password.',signup:'Verify your email once. Use at least 10 characters for your password.',recover:'Already used an email link? Request one last link to set your password.'}[m]
- el('submitCode').textContent={login:'Sign in',signup:'Create and verify account',recover:'Email a setup link'}[m]
+ el('hint').textContent={login:'Welcome back. Sign in with your password.',signup:'Check your email address carefully. Choose a password with at least 10 characters.',recover:'Already used an email link? Request one last link to set your password.'}[m]
+ el('submitCode').textContent={login:'Sign in',signup:'Create account',recover:'Email a setup link'}[m]
  el('signup').textContent=m==='login'?'Create account':'Back to sign in'
  el('recover').hidden=m==='recover'
 }
@@ -108,15 +112,16 @@ form.onsubmit=e=>{
  run(async()=>{
   const email=address.value.trim(),pass=password.value
   if(mode==='signup'&&pass.length<10)throw Error('Choose at least 10 characters.')
+  if(mode==='signup'&&pass!==el('repeatPassword').value)throw Error('Passwords do not match. Please re-enter them.')
   localStorage.setItem(pref,el('remember').checked?'yes':'no')
   if(mode==='recover'){
    checked(await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:redirect}}))
    choose('login');notice.textContent='Open the email link in this browser, then select Set password in the journal.';return
   }
-  const data=checked(await (mode==='signup'?client.auth.signUp({email,password:pass,options:{emailRedirectTo:redirect}}):client.auth.signInWithPassword({email,password:pass})))
-  password.value=''
+  const data=checked(await (mode==='signup'?client.auth.signUp({email,password:pass}):client.auth.signInWithPassword({email,password:pass})))
+  password.value='';el('repeatPassword').value=''
   if(data.session)await openJournal(data.user)
-  else{choose('login');notice.textContent='Check your inbox for a verification link. If already registered, sign in or set your password.'}
+  else{choose('login');notice.textContent='Could not start a session. Sign in with your email and password.'}
  })
 }
 await run(async()=>{
