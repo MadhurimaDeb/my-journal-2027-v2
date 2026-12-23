@@ -18,7 +18,7 @@ const el=id=>document.getElementById(id),form=root.querySelector('form'),address
 let client,mode='login',busy=false,entered=false
 function choose(m){
  mode=m;notice.textContent='';password.value=''
- el('passlabel').hidden=m==='recover';password.required=m!=='recover'
+ el('passlabel').style.display=m==='recover'?'none':'block';password.required=m!=='recover'
  password.autocomplete=m==='signup'?'new-password':'current-password'
  el('hint').textContent={login:'Welcome back. Sign in with your password.',signup:'Verify your email once. Use at least 10 characters for your password.',recover:'Already used an email link? Request one last link to set your password.'}[m]
  el('submitCode').textContent={login:'Sign in',signup:'Create and verify account',recover:'Email a setup link'}[m]
