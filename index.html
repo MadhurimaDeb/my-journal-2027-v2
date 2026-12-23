@@ -33,7 +33,7 @@ window.__fail=m=>{saveProblem=m;refreshStorageStrip()};let asked;window.confirm=
 function savedTime(value){if(!value)return 'Not saved yet';let date=new Date(value);return date.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
 function storageStrip(){
  const status=BOOT.guest?'Temporary · not saved':saveProblem?'Unsaved changes':saving?'Saving…':lastSaved?'Saved to cloud · '+savedTime(lastSaved):'First save pending';
- return '<div class="desktop-status"><div class="row wrap"><strong>'+esc(BOOT.name)+'</strong><span>'+esc(status)+'</span>'+(BOOT.guest?'':btn('Set password','setAccountPassword','small'))+btn(BOOT.guest?'End guest session':'Log out','leaveAccount','small')+'</div>'+(saveProblem?'<p>'+esc(saveProblem)+'</p>'+btn('Retry save','desktopRetry','small')+btn('Export current data','backupExport','small'):'')+'</div>'
+ return '<div class="desktop-status"><div class="row wrap"><strong>'+esc(BOOT.name)+'</strong><span>'+esc(status)+'</span>'+btn(BOOT.guest?'End guest session':'Log out','leaveAccount','small')+'</div>'+(saveProblem?'<p>'+esc(saveProblem)+'</p>'+btn('Retry save','desktopRetry','small')+btn('Export current data','backupExport','small'):'')+'</div>'
 }
 function refreshStorageStrip(){let el=document.getElementById('desktopSaveStrip');if(el)el.innerHTML=storageStrip()}
 let route='today',chosen=today(),calMonth=month(chosen),financeMonth=nextMonth(month(today())),reviewPeriod='month',reviewMonth=month(today()),filterYear=today().slice(0,4),subtabs={},selectedProject=null,locked=!!S.pinHash;
@@ -262,7 +262,7 @@ function desktopBackup(){
  catch(e){backupProblem=e.message;render();toast('Backup failed: '+e.message)}
 }
 function handle(act){let [a,id,id2]=act.split(':');
-if(a==='setAccountPassword'){window.changeJournalPassword?.();return}if(a==='leaveAccount'){leaveJournal();return}if(a==='desktopRetry'){save();return}
+if(a==='leaveAccount'){leaveJournal();return}if(a==='desktopRetry'){save();return}
 if(a==='desktopBackup'){desktopBackup();return}
 if(a==='desktopSecondary'){if(confirm('Create a dedicated backup folder inside the location you choose? The copies include private journal data. If you choose a synced folder, the backups may be uploaded by your sync provider.')){try{let r=desktopRequest('/api/secondary-folder','POST',{});backupProblem='';render();toast('Secondary backup location configured.')}catch(e){render();toast(e.message)}}return}
 if(a==='desktopSecondaryDisable'){if(confirm('Stop making secondary copies? Existing backup files will not be deleted.')){try{desktopRequest('/api/secondary-disable','POST',{});backupProblem='';render();toast('Secondary backup disabled. Local backups continue.')}catch(e){toast(e.message)}}return}
@@ -301,4 +301,4 @@ if(!BOOT.guest){
  window.addEventListener('focus',sync);
  window.addEventListener('online',()=>{if(saveProblem&&!saving)save();else sync()});
 }
-</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="login.js?v=5"></script></body></html>
+</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="login.js?v=google1"></script></body></html>
