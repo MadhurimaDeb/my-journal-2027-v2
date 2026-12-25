@@ -28,6 +28,14 @@
 .arrive .bhead .vista,.arrive .hero{animation:rise .48s both}.arrive .bstat .track>div{transform-origin:left;animation:grow .64s ease-out both}
 @media(max-width:600px){.bloom .bhead{padding:15px 12px;gap:6px}.bhead .vista{width:28%}.bstat{font-size:12px;display:flex;flex-wrap:wrap;gap:3px 7px;justify-content:space-between}.bstat .track{width:100%}.bhead .mini{font-size:10px}.vchips span{font-size:11px}.bfoot .row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.welcome{display:none}.arrive *{animation:none!important}}
+ .sidebar{scroll-behavior:auto;overflow-anchor:none;overscroll-behavior:contain}
+.journeyDay,.shareRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:12px;background:var(--soft);font-size:13px;flex-wrap:wrap}
+.journeyPath{margin:0 0 0 16px;padding:12px 0 8px 22px;border-left:2px dashed var(--accent)}
+.journeyStop{position:relative;background:var(--bg);border:1px solid var(--line);padding:14px;margin-bottom:14px;border-radius:14px;overflow-wrap:anywhere}
+.journeyStop:before{content:"";position:absolute;top:19px;left:-30px;width:12px;height:12px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 4px var(--soft)}
+.journeyStop p{white-space:pre-line;margin:5px 0}.journeyStop b{font-size:15px}.journeyLink{color:var(--ink);font-weight:600}
+.shareRow{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(70px,auto);margin-bottom:7px}.shareRow label{overflow-wrap:anywhere}.shareRow input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--accent)}.shareRow output{text-align:right}
+#tripError{color:var(--danger)}#f_reply,#f_tripPrompt{min-height:190px}.modalpanel .wide{min-width:0;overflow-wrap:anywhere}
 </style></head><body><div class="welcome" aria-hidden="true"><div class="folio"><i></i><i></i><b>J</b></div><strong>My Journal</strong><small>One day at a time</small></div><div id="app"></div><div id="modalroot"></div><div id="toastroot"></div><script type="text/plain" id="main">
 'use strict';
 const IS_OFFLINE=true;const IS_DESKTOP=true;const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);const dateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'});const weekdayFormatter=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Asia/Kolkata'});const day=(date=new Date())=>dateFormatter.format(date);const parseDay=s=>new Date(s+'T12:00:00+05:30');const today=()=>day();const month=s=>s.slice(0,7);const num=v=>Number(v)||0;const rupee=v=>'₹'+num(v).toLocaleString('en-IN',{maximumFractionDigits:0});const fmtDate=s=>parseDay(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});const weekDay=s=>weekdayFormatter.format(parseDay(s));const nextMonth=(m,n=1)=>{let [y,mo]=m.split('-').map(Number);let d=new Date(Date.UTC(y,mo-1+n,1));return d.toISOString().slice(0,7)};const monthLabel=m=>new Date(m+'-15T00:00:00Z').toLocaleDateString('en-IN',{month:'long',year:'numeric',timeZone:'Asia/Kolkata'});const daysBetween=(a,b)=>Math.round((parseDay(b)-parseDay(a))/864e5);const safeUrl=s=>{try{let u=new URL(s);return /^(https?):$/.test(u.protocol)?esc(u.href):''}catch{return ''}};const icons={today:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18m-14 5 3 3 6-6"/>',calendar:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18"/>',tasks:'<path d="M8 6h13M8 12h13M8 18h13M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',finance:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 15h3"/>',wellness:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',home:'<path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7"/>',garden:'<path d="M12 22V12M12 15C4 15 3 8 3 5c6 0 9 4 9 10zm0-3c0-6 4-9 9-9 0 6-3 9-9 9z"/>',kitchen:'<path d="M4 4v7m4-7v7M4 8h4m-2 3v10M15 3v18m0-18c5 1 5 8 0 9"/>',creative:'<path d="m12 2 2.2 6.8 7.2.1-5.8 4.2 2.1 6.9-5.7-4.2-5.7 4.2 2.1-6.9L2.6 9l7.2-.1z"/>',book:'<path d="M12 5v16M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2z"/>',camera:'<rect x="3" y="6" width="18" height="15" rx="2"/><path d="m8 6 1-3h6l1 3"/><circle cx="12" cy="13" r="3"/>',gallery:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 4 4 4-6 5 7"/>',chart:'<path d="M3 3v18h18M8 17v-6m5 6V7m5 10V4"/>',ai:'<path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3m0-14-3 3m-8 8-3 3"/><circle cx="12" cy="12" r="3"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3 4 0 1 3 3-1 2 3-2 2 2 2-2 4-3-1-1 4h-4l-1-4-3 1-2-4 2-2-2-2 2-3 3 1z"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',plus:'<path d="M12 5v14M5 12h14"/>',moon:'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/>'};const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[k]||icons.creative)+'</svg>';
@@ -218,7 +226,7 @@ function settingsPage(){
  '</div></div>'
 }
 function customPage(id){let c=S.custom.find(c=>c.id===id);if(!c)return empty('Dashboard not found.');return header(c.title,c.description||'Your custom dashboard.',btn('Add record','customRecord:'+c.id,'primary'))+card(c.title,c.records.length?'<div class="tablewrap"><table><thead><tr>'+c.fields.map(f=>'<th>'+esc(f.label)+'</th>').join('')+'<th></th></tr></thead><tbody>'+c.records.map(r=>'<tr>'+c.fields.map(f=>'<td>'+esc(r[f.key]??'')+'</td>').join('')+'<td>'+btn('Edit','customRecord:'+c.id+':'+r.id,'small')+'</td></tr>').join('')+'</tbody></table></div>':empty('Add your first record.'),btn('Edit dashboard','customEdit:'+c.id,'small'))}
-let lastSection='';function render(){theme();if(locked){$('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:20px"><div class="card" style="width:min(100%,390px);padding:30px"><div class="mark" style="margin-bottom:16px">✿</div><h1 style="font-size:30px">'+esc(S.title)+'</h1><p style="margin:10px 0 20px">Enter your six-digit PIN.</p><form id="unlock"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required><button class="primary" style="width:100%;margin-top:12px">Unlock</button><button type="button" data-act="leaveAccount">Log out</button></form></div></div>';$('unlock').onsubmit=async e=>{e.preventDefault();if(await hash(new FormData(e.currentTarget).get('pin'))===S.pinHash){locked=false;render()}else toast('Incorrect PIN')};return}let pages={recipes:bloom.book,atlas:planner.dashboard,trips:planner.trips,today:todayPage,calendar:calendarPage,tasks:tasksPage,finance:financePage,wellness:wellnessPage,home:homePage,garden:gardenPage,kitchen:kitchenPage,creative:creativePage,wardrobe:()=>listPage('Wardrobe','Only catalogue what is useful to you.','wardrobe','wardrobe',['category','fit','desc']),learning:learningPage,creator:creatorPage,bucket:bucketPage,vision:()=>galleryPage('vision'),memories:()=>galleryPage('memories'),reviews:reviewPage,assistant:assistantPage,settings:settingsPage};let label=route==='atlas'?'Portfolio & ledger':navGroups.flatMap(g=>g[1]).find(x=>x[0]===route)?.[1]||S.custom.find(c=>'custom:'+c.id===route)?.title||'Journal';let content=route.startsWith('custom:')?customPage(route.slice(7)):(pages[route]||todayPage)();$('app').innerHTML='<div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="mark">✿</div><div><strong>'+esc(S.title)+'</strong><div class="tiny">Your personal space</div></div></div>'+nav()+'<div class="sidebottom"><div class="profile"><div class="avatar">'+esc(S.name[0]||'M')+'</div><div><strong>'+esc(S.name)+'</strong><div class="tiny">'+'Web edition'+'</div></div></div></div></aside><main class="main"><div class="top"><div class="crumb"><button class="hamburger ghost" data-act="menu" aria-label="Open navigation">'+icon('menu')+'</button><span>'+esc(label)+'</span></div><div class="topactions"><button class="desktoponly" data-act="mode">'+(S.mode==='creative'?'Everyday mode':'Creative mode')+'</button><button data-act="'+(route==='calendar'?'eventAdd':'todoAdd')+'">'+(route==='calendar'?'＋ New plan':'＋ Quick add')+'</button>'+(S.pinHash?'<button data-act="pinLock" aria-label="Lock">Lock</button>':'')+'</div></div><div id="desktopSaveStrip">'+storageStrip()+'</div>'+bloom.ribbon()+content+'</main><div class="mobilebar">'+[['today','Today','today'],['calendar','Calendar','calendar'],['tasks','List','tasks'],['finance','Money','finance'],['settings','More','menu']].map(a=>'<button class="'+(route===a[0]?'active':'')+'" '+(a[0]==='settings'?'data-act="menu"':'data-go="'+a[0]+'"')+'>'+icon(a[2])+esc(a[1])+'</button>').join('')+'</div></div>';let dt=$('chosenDate');if(dt)dt.onchange=()=>{chosen=dt.value||today();render()};let gy=$('galleryYear');if(gy)gy.onchange=()=>{filterYear=gy.value;render()};let q=$('quickTask');if(q)q.onsubmit=e=>{e.preventDefault();let text=new FormData(q).get('text').trim();if(text)update(()=>S.todos.push({id:uid(),text,date:chosen,created:today(),done:false}))};if(route!==lastSection){document.querySelector('.main')?.classList.add('arrive');lastSection=route}bindMoneyForms();bloom.bind()}
+let lastSection='',navOffset=0;function render(){navOffset=$('sidebar')?.scrollTop??navOffset;theme();if(locked){$('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:20px"><div class="card" style="width:min(100%,390px);padding:30px"><div class="mark" style="margin-bottom:16px">✿</div><h1 style="font-size:30px">'+esc(S.title)+'</h1><p style="margin:10px 0 20px">Enter your six-digit PIN.</p><form id="unlock"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required><button class="primary" style="width:100%;margin-top:12px">Unlock</button><button type="button" data-act="leaveAccount">Log out</button></form></div></div>';$('unlock').onsubmit=async e=>{e.preventDefault();if(await hash(new FormData(e.currentTarget).get('pin'))===S.pinHash){locked=false;render()}else toast('Incorrect PIN')};return}let pages={recipes:bloom.book,atlas:planner.dashboard,trips:planner.trips,today:todayPage,calendar:calendarPage,tasks:tasksPage,finance:financePage,wellness:wellnessPage,home:homePage,garden:gardenPage,kitchen:kitchenPage,creative:creativePage,wardrobe:()=>listPage('Wardrobe','Only catalogue what is useful to you.','wardrobe','wardrobe',['category','fit','desc']),learning:learningPage,creator:creatorPage,bucket:bucketPage,vision:()=>galleryPage('vision'),memories:()=>galleryPage('memories'),reviews:reviewPage,assistant:assistantPage,settings:settingsPage};let label=route==='atlas'?'Portfolio & ledger':navGroups.flatMap(g=>g[1]).find(x=>x[0]===route)?.[1]||S.custom.find(c=>'custom:'+c.id===route)?.title||'Journal';let content=route.startsWith('custom:')?customPage(route.slice(7)):(pages[route]||todayPage)();$('app').innerHTML='<div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="mark">✿</div><div><strong>'+esc(S.title)+'</strong><div class="tiny">Your personal space</div></div></div>'+nav()+'<div class="sidebottom"><div class="profile"><div class="avatar">'+esc(S.name[0]||'M')+'</div><div><strong>'+esc(S.name)+'</strong><div class="tiny">'+'Web edition'+'</div></div></div></div></aside><main class="main"><div class="top"><div class="crumb"><button class="hamburger ghost" data-act="menu" aria-label="Open navigation">'+icon('menu')+'</button><span>'+esc(label)+'</span></div><div class="topactions"><button class="desktoponly" data-act="mode">'+(S.mode==='creative'?'Everyday mode':'Creative mode')+'</button><button data-act="'+(route==='calendar'?'eventAdd':'todoAdd')+'">'+(route==='calendar'?'＋ New plan':'＋ Quick add')+'</button>'+(S.pinHash?'<button data-act="pinLock" aria-label="Lock">Lock</button>':'')+'</div></div><div id="desktopSaveStrip">'+storageStrip()+'</div>'+bloom.ribbon()+content+'</main><div class="mobilebar">'+[['today','Today','today'],['calendar','Calendar','calendar'],['tasks','List','tasks'],['finance','Money','finance'],['settings','More','menu']].map(a=>'<button class="'+(route===a[0]?'active':'')+'" '+(a[0]==='settings'?'data-act="menu"':'data-go="'+a[0]+'"')+'>'+icon(a[2])+esc(a[1])+'</button>').join('')+'</div></div>';if($('sidebar'))$('sidebar').scrollTop=navOffset;let dt=$('chosenDate');if(dt)dt.onchange=()=>{chosen=dt.value||today();render()};let gy=$('galleryYear');if(gy)gy.onchange=()=>{filterYear=gy.value;render()};let q=$('quickTask');if(q)q.onsubmit=e=>{e.preventDefault();let text=new FormData(q).get('text').trim();if(text)update(()=>S.todos.push({id:uid(),text,date:chosen,created:today(),done:false}))};if(route!==lastSection){document.querySelector('.main')?.classList.add('arrive');lastSection=route}bindMoneyForms();bloom.bind()}
 async function hash(s){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
 function backedUp(){S.lastBackup=today();save();render()}
 function download(content,name){let f=new File([content],name,{type:'application/json'});if(navigator.maxTouchPoints>1&&navigator.canShare?.({files:[f]})){navigator.share({files:[f]}).then(backedUp).catch(()=>toast('Backup not saved. Please try again.'));return}let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);if(window.prompt("After checking Downloads, type YES to mark this backup as saved.")==="YES")backedUp()}
@@ -560,35 +568,104 @@ function study(x){
  let a=x.steps||[],n=a.filter(s=>s.done).length
  return box(x.title,row(n+' / '+a.length+' subtopics',a.length&&n===a.length?'Completed':'')+progress(n,a.length)+a.map(s=>row(s.title,s.done?'Finished '+s.done:s.date?(s.date<today()?'Overdue · ':'Due · ')+fmtDate(s.date):'Open',action(s.done?'Undo':'Done','toggle',x.id,s.id)+action('Edit','steps',x.id,s.id))).join(''),action('+ Subtopic','steps',x.id))
 }
-function split(t){
- let net=t.people.map(()=>0),paid=net.slice(),total=0
- for(let x of t.items||[]){
-  let p=t.people.indexOf(x.payer),v=cents(x.amount)
-  net[p]+=v
-  if(x.kind==='Repayment'){net[t.people.indexOf(x.to)]-=v;continue}
-  paid[p]+=v;total+=v
-  let weights=x.weights,w=sum(weights,a=>a),used=0,prev=0
-  weights.forEach((a,i)=>{used+=+a;let end=Math.round(v*used/w);net[i]-=end-prev;prev=end})
- }
- let transfers=[]
- net.forEach((v,i)=>{if(v>=0)return
-  for(let j=0;j<net.length&&net[i]<0;j++)if(net[j]>0){
-   let a=Math.min(-net[i],net[j]);net[i]+=a;net[j]-=a
-   transfers.push(row(t.people[i]+' → '+t.people[j],cash(a/100)))
-  }
+const tripPrompt='Help me plan a trip in plain language. First ask me in one short message for the starting point, destination, dates, traveller nicknames, total group budget in INR, transport, interests and pace. I may answer casually. Clarify missing details, then suggest a realistic day-by-day plan with travel times, meals, activities, stays and estimated group costs. Mark uncertain details for verification and explain any budget overrun. Once I agree, return ONLY one valid JSON object for My Journal, without markdown. Use this exact structure, replacing all examples: {"title":"Weekend away","start":"2027-01-02","end":"2027-01-02","budget":6000,"people":["A","B"],"plans":[{"date":"2027-01-02","time":"08:30","title":"Train to destination","notes":"Station and duration","cost":1200}]}. Use ISO dates and 24-hour HH:MM local times. Include at least one plan on every day from start through end. Use unique nicknames without commas. Budget and cost are non-negative INR numbers for the entire group. Do not duplicate costs. Never include credentials, booking references, card numbers, HTML or payment records.'
+function promptTrip(){
+ modal('Plan with ChatGPT','<p class="wide">Open the prepared prompt, describe your trip and budget in your own words, then copy the final JSON reply back here. Only the template is included in the link.</p><div class="wide row wrap"><a class="journeyLink" target="_blank" rel="noreferrer" href="https://chatgpt.com/?q='+esc(encodeURIComponent(tripPrompt))+'">Open in ChatGPT ↗</a>'+action('Import reply','import')+'</div><details class="wide"><summary>View prompt</summary>'+textField('Prompt template','tripPrompt',tripPrompt)+'</details>',()=>{
+ let copy=()=>{let el=$('f_tripPrompt');el.closest('details').open=true;el.select()}
+ if(navigator.clipboard)navigator.clipboard.writeText(tripPrompt).then(()=>toast('Prompt copied'),copy);else copy()
+ return false
+ },'Copy prompt')
+}
+function readTrip(raw){
+ function requireTrip(ok,msg){if(!ok)throw Error(msg)}
+ requireTrip(raw.length<=150000,'Please shorten the response to under 150,000 characters.')
+ let a=raw.indexOf('{'),b=raw.lastIndexOf('}'),o
+ try{o=JSON.parse(raw.slice(a,b+1))}catch{throw Error('Paste the complete JSON reply, including its opening and closing braces.')}
+ const str=(v,key,max=120)=>{requireTrip(typeof v==='string'&&v.trim()&&v.length<=max,'Check '+key+' (1–'+max+' characters).');return v.trim()}
+ const valid=d=>typeof d==='string'&&/^[1-9]\d{3}-\d\d-\d\d$/.test(d)&&Number.isFinite(+parseDay(d))&&day(parseDay(d))===d
+ const amount=n=>{requireTrip(typeof n==='number'&&n>=0&&n<=1e12,'Use positive numbers or zero for budget and costs.');return cents(n)/100}
+ requireTrip(valid(o.start)&&valid(o.end)&&o.start<=o.end&&daysBetween(o.start,o.end)<366,'Check start and end dates. Use YYYY-MM-DD for up to 366 days.')
+ requireTrip(Array.isArray(o.people)&&o.people.length&&o.people.length<=60,'Include 1–60 travellers in people.')
+ let people=o.people.map(p=>str(p,'traveller names',60))
+ requireTrip(people.every(p=>!p.includes(','))&&new Set(people.map(p=>p.toLowerCase())).size===people.length,'Use distinct names without commas.')
+ requireTrip(Array.isArray(o.plans)&&o.plans.length&&o.plans.length<=1000,'Include the itinerary in a plans array of 1–1,000 stops.')
+ let plans=o.plans.map((x,i)=>{
+ requireTrip(x&&valid(x.date)&&x.date>=o.start&&x.date<=o.end,'Check the date for stop '+(i+1)+'.')
+ requireTrip(typeof x.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.time),'Use HH:MM for stop '+(i+1)+'.')
+ return {id:uid(),date:x.date,time:x.time,title:str(x.title,'stop '+(i+1)),desc:x.notes==null||x.notes===''?'':str(x.notes,'notes',1500),cost:amount(x.cost??0)}
  })
- return {paid,total,transfers}
+ let covered=new Set(plans.map(x=>x.date))
+ requireTrip(covered.size===daysBetween(o.start,o.end)+1,'Include at least one stop for each trip day.')
+ return {id:uid(),title:str(o.title,'trip name'),date:o.start,end:o.end,amount:amount(o.budget),people,plans,items:[]}
+}
+function timeline(t,preview=false){
+ let groups=new Map()
+ for(let x of [...(t.plans||[])].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))){
+ if(!groups.has(x.date))groups.set(x.date,[])
+ groups.get(x.date).push(x)
+ }
+ return [...groups].map(([date,plans])=>'<div class="journeyDay"><strong>Day '+(1+daysBetween(t.date,date))+' · '+esc(fmtDate(date))+'</strong><span>'+cash(sum(plans,x=>x.cost))+' est.</span></div><div class="journeyPath">'+plans.map(x=>'<div class="journeyStop"><div class="tiny">'+esc(x.time||'Flexible')+(+x.cost?' · '+cash(x.cost):'')+'</div><b>'+esc(x.title)+'</b><p class="tiny">'+esc(x.desc)+'</p>'+(preview?'':action('Edit','plans',t.id,x.id))+'</div>').join('')+'</div>').join('')||empty('Add your first stop to start the route.')
+}
+function importTrip(raw=''){
+ modal('Import itinerary',textField('Paste the ChatGPT reply','reply',raw)+'<div class="wide" id="tripError" role="alert"></div>',d=>{
+ let t
+ try{t=readTrip(d.reply)}catch(e){$('tripError').textContent=e.message;return false}
+ let estimate=sum(t.plans,x=>x.cost)
+ let duplicate=data('trips').some(x=>x.title===t.title&&x.date===t.date&&x.end===t.end)
+ modal('Review trip','<div class="wide"><h2>'+esc(t.title)+'</h2><p>'+esc(t.people.join(' · '))+'</p><p>'+cash(t.amount)+' budget · '+cash(estimate)+' estimated'+(estimate>t.amount?' · '+cash(estimate-t.amount)+' over budget':'')+'</p><p class="tiny">Estimates stay separate from paid expenses. Check dates, prices and opening times before booking.</p>'+(duplicate?'<p>A trip with these dates and title already exists. This will add a second copy.</p>':'')+'<button type="button" id="reviewBack">Edit reply</button>'+timeline(t,true)+'</div>',()=>{S.trips??=[];S.trips.unshift(t);toast('Itinerary added')},duplicate?'Add another copy':'Create trip')
+ $('reviewBack').onclick=()=>importTrip(d.reply)
+ return false
+ },'Preview itinerary')
+}
+function shares(v,weights){
+ let w=sum(weights,a=>a),used=0,prev=0
+ return weights.map(a=>{used+=+a;let end=w?Math.round(v*used/w):0,part=end-prev;prev=end;return part})
+}
+function participants(t,x){
+ return '<div class="wide"><h3>Who shares this expense?</h3><p class="tiny">Uncheck anyone who didn’t take part. The payer can also be excluded. Leave shares at 1 for an equal split.</p>'+t.people.map((p,i)=>'<div class="shareRow"><label><input type="checkbox" name="include'+i+'" '+((x.weights?.[i]??1)>0?'checked':'')+'> '+esc(p)+'</label><input type="number" min="0.01" step="0.01" max="100000" required name="w'+i+'" aria-label="'+esc(p)+' shares" value="'+esc(x.weights?.[i]||1)+'"><output id="part'+i+'"></output></div>').join('')+'<p class="tiny" id="partSummary" aria-live="polite"></p></div>'
+}
+function bindParts(t){
+ let f=$('modalForm');if(!f?.elements)return
+ let el=f.elements
+ f.oninput=()=>{
+ let weights=t.people.map((p,i)=>{let w=el['w'+i];w.disabled=!el['include'+i].checked;return w.disabled?0:Math.max(0,num(w.value))})
+ let parts=shares(cents(el.amount.value),weights)
+ parts.forEach((v,i)=>$('part'+i).textContent=weights[i]?cash(v/100):'Excluded')
+ $('partSummary').textContent=weights.filter(Boolean).length+' of '+t.people.length+' sharing · '+el.payer.value+' paid '+cash(el.amount.value)
+ }
+ f.oninput()
+}
+function split(t){
+ let net=t.people.map(()=>0),paid=net.slice(),owed=net.slice(),total=0
+ for(let x of t.items||[]){
+ let p=t.people.indexOf(x.payer),v=cents(x.amount)
+ net[p]+=v
+ if(x.kind==='Repayment'){net[t.people.indexOf(x.to)]-=v;continue}
+ paid[p]+=v;total+=v
+ shares(v,x.weights).forEach((part,i)=>{net[i]-=part;owed[i]+=part})
+ }
+ let transfers=[],balances=net.slice()
+ net.forEach((v,i)=>{if(v>=0)return
+ for(let j=0;j<net.length&&net[i]<0;j++)if(net[j]>0){
+ let a=Math.min(-net[i],net[j]);net[i]+=a;net[j]-=a
+ transfers.push(row(t.people[i]+' → '+t.people[j],cash(a/100)))
+ }
+ })
+ return {paid,owed,balances,total,transfers}
 }
 function trips(){
- return header('Travel diary','Plan each day and settle shared costs in INR. Trip expenses stay separate from the personal ledger.',action('+ Trip','trips'))+data('trips').map(t=>{
- let {paid,total,transfers}=split(t)
- return box(t.title,'<div class="aglow">'+fmtDate(t.date)+' – '+fmtDate(t.end)+'<h2>'+cash(total/100)+' spent · '+cash(t.amount-total/100)+' left</h2>'+progress(total/100,+t.amount)+'</div>'+
- grid(box('Itinerary',(t.plans||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>row(x.title,fmtDate(x.date)+' · '+x.desc,action('Edit','plans',t.id,x.id))).join('')||empty('Add stays, journeys and activities.'),action('+ Plan','plans',t.id)),
- box('Contributions',t.people.map((p,i)=>row(p,cash(paid[i]/100)+' paid')).join('')+'<h3>Settle up</h3>'+(transfers.join('')||'All settled'),action('Repay','repay',t.id)))+
- (t.items||[]).map(x=>row(x.title+' · '+cash(x.amount),fmtDate(x.date)+' · '+x.payer+(x.kind==='Repayment'?' → '+x.to:' · '+x.kind+' · shares '+x.weights.join(' / ')),action('Edit','items',t.id,x.id))).join(''),'<div>'+action('Edit','trips',t.id)+action('+ Expense','items',t.id)+'</div>')
- }).join('')+(data('trips').length?'':empty('Start with a destination, dates and your travel group.'))
+ return header('Travel diary','Start with a conversation, import a route or plan by hand.','<div class="row wrap">'+btn('Plan with ChatGPT','atlas:prompt','primary')+action('Import reply','import')+action('+ Trip','trips')+'</div>')+data('trips').map(t=>{
+ let {paid,owed,balances,total,transfers}=split(t)
+ return box(t.title,'<div class="aglow">'+fmtDate(t.date)+' – '+fmtDate(t.end)+'<h2>'+cash(total/100)+' spent · '+cash(t.amount-total/100)+' left</h2>'+progress(total/100,+t.amount)+'<p class="tiny">Group budget '+cash(t.amount)+' · Itinerary estimate '+cash(sum(t.plans||[],x=>x.cost))+' · '+t.people.length+' travellers</p></div>'+
+ grid(box('Itinerary',timeline(t),action('+ Plan','plans',t.id)),
+ '<div>'+box('Contributions',t.people.map((p,i)=>row(p,cash(paid[i]/100)+' paid · '+cash(owed[i]/100)+' share · '+(balances[i]===0?'Settled':(balances[i]>0?'Gets back ':'Owes ')+cash(Math.abs(balances[i])/100)))).join('')+'<h3>Settle up</h3>'+(transfers.join('')||'All settled'),t.people.length>1?action('Repay','repay',t.id):'')+
+ box('Expenses & repayments',(t.items||[]).slice().reverse().map(x=>row(x.title+' · '+cash(x.amount),fmtDate(x.date)+' · '+x.payer+(x.kind==='Repayment'?' → '+x.to:' paid for '+x.kind+' · '+shares(cents(x.amount),x.weights).map((v,i)=>t.people[i]+' '+(x.weights[i]?cash(v/100):'excluded')).join(' · ')),action('Edit','items',t.id,x.id))).join('')||empty('Record actual payments here. They stay separate from your personal ledger.'))+'</div>'),'<div class="row wrap">'+action('Edit','trips',t.id)+btn('+ Expense','atlas:items:'+t.id,'primary')+'</div>')
+ }).join('')+(data('trips').length?'':empty('Plan with ChatGPT, then paste its final reply into Import reply.'))
 }
 function handle(...[k,id,child]){
+ if(k==='prompt')return promptTrip()
+ if(k==='import')return importTrip()
+
  if(k==='prev'||k==='next'){period=nextMonth(period,k==='prev'?-1:1);render();return}
  if(k==='buy'){
  let a=S.assets.find(x=>x.id===id)
@@ -613,10 +690,10 @@ function handle(...[k,id,child]){
  }
  if(k==='steps')fields=title+date('Optional due date','','')
  if(k==='trips')fields=title+date('Start')+field('End','end','date',x.end||today(),'required')+amt('Group budget')+field('Travellers, comma separated','people','text',x.people?.join(', ')||'Me','required '+(x.items?.length?'readonly':''))
- if(k==='plans')fields=title+date('Day',owner.date)+textField('Timing, booking or notes','desc',x.desc)
+ if(k==='plans')fields=title+date('Day',owner.date)+field('Local time','time','time',x.time)+amt('Estimated group cost','cost',0,0)+textField('Timing, booking or notes','desc',x.desc)
  if(k==='items'){
  repay=repay||x.kind==='Repayment'
- fields+=date('Date')+selectField('Paid by','payer',owner.people,x.payer)+(repay?selectField('Paid to','to',owner.people,x.to||owner.people[1]):selectField('Category','kind',['Stay','Transport','Meals','Activities','Other'],x.kind)+'<p class="wide">Split by shares. Equal shares by default. Set 0 to exclude someone.</p>'+owner.people.map((p,i)=>amt(p,'w'+i,0,x.weights?.[i]??1)).join(''))
+ fields+=date('Date')+selectField('Paid by','payer',owner.people,x.payer)+(repay?selectField('Paid to','to',owner.people,x.to||owner.people[1]):selectField('Category','kind',['Stay','Transport','Breakfast','Lunch','Dinner','Alcohol','Meals','Activities','Other'],x.kind)+participants(owner,x))
  }
  let sync=()=>{if(k==='steps'&&owner.steps.length)owner.status=owner.steps.every(s=>s.done)?'Completed':'In progress'}
  modal(repay?'Repayment':names[k],fields,d=>{
@@ -624,11 +701,18 @@ function handle(...[k,id,child]){
  if(!d.title.trim())return fail('Enter a name')
  if(k==='trips'){
  d.people=d.people.split(',').map(p=>p.trim()).filter(Boolean)
- if(!d.people.length||new Set(d.people).size!==d.people.length||d.end<d.date)return fail('Check dates and enter unique traveller names')
+ if(x.plans?.some(p=>p.date<d.date||p.date>d.end))return fail('Keep existing itinerary stops inside the trip dates.')
+ if(!d.people.length||new Set(d.people.map(p=>p.toLowerCase())).size!==d.people.length||d.end<d.date)return fail('Check dates and enter unique traveller names')
  }
+ if(k==='plans'&&(d.date<owner.date||d.date>owner.end))return fail('Choose a day inside the trip dates.')
  if(k==='items'){
+ if(!owner.people.includes(d.payer))return fail('Select a traveller as payer.')
  if(repay){if(d.to===d.payer)return fail('Choose different travellers');d.kind='Repayment'}
- else{d.weights=owner.people.map((_,i)=>+d['w'+i]);if(!d.weights.some(Boolean))return fail('Enter at least one share')}
+ else{
+ d.weights=owner.people.map((_,i)=>d['include'+i]?num(d['w'+i]):0)
+ if(!d.weights.some(v=>v>0))return fail('Select at least one participant.')
+ owner.people.forEach((_,i)=>{delete d['w'+i];delete d['include'+i]})
+ }
  }
  if(k==='ledger'){if(d.kind==='Salary')S.payday=d.cutoff;period=d.kind==='Salary'?payMonth(d):month(d.date)}
  if(!x.id){x.id=uid();arr.push(x)}
@@ -637,8 +721,9 @@ function handle(...[k,id,child]){
  if(k==='banks'&&data('ledger').some(y=>y.bank===x.id)){alert('Reassign linked transactions first');return}
  owner[k]=arr.filter(y=>y!==x);sync()
  }))
+ if(k==='items'&&!repay)bindParts(owner)
 }
-return {dashboard,trips,handle,notices,strip,study,split,loan,payMonth}
+return {readTrip,shares,dashboard,trips,handle,notices,strip,study,split,loan,payMonth}
 })()
 
 if(!BOOT.state)save();render();
