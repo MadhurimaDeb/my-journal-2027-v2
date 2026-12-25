@@ -2,7 +2,7 @@
 const root=document.getElementById('app')
 root.innerHTML=`<section style="min-height:100dvh;display:grid;place-items:center;padding:20px">
 <div class="card" style="width:min(100%,410px);padding:30px">
-<div class="mark">✿</div><h1 style="margin:16px 0 6px;font-size:34px">My Journal <small style="font-size:14px">v2</small></h1>
+<div class="mark">✿</div><h1 style="margin:16px 0 6px;font-size:34px">My Journal</h1>
 <p class="sub">Use a verified @gmail.com account to open your journal.</p>
 <form style="display:grid;gap:12px;margin-top:20px">
 <button class="primary" type="submit">Sign in with Google</button>
