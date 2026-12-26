@@ -123,11 +123,26 @@ input,textarea,select{min-width:0;max-width:100%;font-size:16px}input[type=date]
 .scrap figcaption{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 0}
 @media(min-width:1100px){.scrap .wideShot{grid-column:span 2}}
 @media(max-width:540px){.scrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.scrap .wideShot{grid-column:1/-1}.shot img{height:165px}.entire img{height:auto}.scrap figcaption{flex-wrap:wrap}}
-html.night{color-scheme:dark;--bg:#171b22!important;--panel:#222832!important;--side:#1d222a!important;--ink:#f3ede6!important;--muted:#c1c4ce!important;--line:#444b58!important;--accent:#8dc9b7!important;--soft:#303f42!important;--tint:#313447!important}
+html.night{color-scheme:dark}
 .night :is(.card,.modalpanel,.top,.mobilebar,.quickGroup,.yearTile,.dose,input,select,textarea,button){background-color:var(--panel);color:var(--ink)}
 .night :is(.hero,.banner,.shift,.yearHero,.tag,.pick,.setupStage){background:var(--soft);color:var(--ink)}
-.night button.primary,.night .navitem.active{background:#8dc9b7;color:#112722}
+
 .night .danger{color:#ffa9ae}.night .linePlot output{color:var(--ink)}
+.launch{max-width:1080px;margin:auto;padding:clamp(15px,4vw,56px);display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;min-height:100dvh}
+.launch h1,.launch h2,.launch h3{font-family:Georgia,serif;line-height:1.18;margin:12px 0}
+.launch h1{font-size:38px}.launch h2{font-size:28px}.launch h3{font-size:22px}
+.launch p{line-height:1.55;color:var(--muted);margin:12px 0}
+.launch .welcomeCard{background:linear-gradient(140deg,#e6eee4,#f3e6df);padding:24px;border-radius:26px;min-width:0}
+.launch video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#faf6ee;display:block;margin-top:20px}
+.launch .plans{grid-column:1/-1}
+.launch .planGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.launch .planGrid>div{background:var(--bg);padding:18px;border-radius:18px;overflow-wrap:anywhere}
+.launch #qr{max-width:100%;margin:auto}.launch #qr:not([hidden]){display:block}
+.launch #applicant{max-width:390px}
+.launch [hidden],[data-remind][hidden],#adminAlert[hidden]{display:none!important}
+.night .nav.active,.night button.primary{background:var(--accent);color:#15181b}
+.night .themebox.selected{outline:2px solid var(--accent)}
+@media(max-width:740px){.launch,.launch .planGrid{grid-template-columns:1fr}.launch .signCard{grid-row:1}}
 </style></head><body><div class="welcome" aria-hidden="true"><div class="folio"><i></i><i></i><b>J</b></div><strong>My Journal</strong><small>One day at a time</small></div><div id="app"></div><div id="modalroot"></div><div id="toastroot"></div><script type="text/plain" id="main">
 'use strict';
 const IS_OFFLINE=true;const IS_DESKTOP=true;const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);const dateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'});const weekdayFormatter=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Asia/Kolkata'});const day=(date=new Date())=>dateFormatter.format(date);const parseDay=s=>new Date(s+'T12:00:00+05:30');const today=()=>day();const month=s=>s.slice(0,7);const num=v=>Number(v)||0;const rupee=v=>'₹'+num(v).toLocaleString('en-IN',{maximumFractionDigits:0});const fmtDate=s=>parseDay(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});const weekDay=s=>weekdayFormatter.format(parseDay(s));const nextMonth=(m,n=1)=>{let [y,mo]=m.split('-').map(Number);let d=new Date(Date.UTC(y,mo-1+n,1));return d.toISOString().slice(0,7)};const monthLabel=m=>new Date(m+'-15T00:00:00Z').toLocaleDateString('en-IN',{month:'long',year:'numeric',timeZone:'Asia/Kolkata'});const daysBetween=(a,b)=>Math.round((parseDay(b)-parseDay(a))/864e5);const safeUrl=s=>{try{let u=new URL(s);return /^(https?):$/.test(u.protocol)?esc(u.href):''}catch{return ''}};const icons={today:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18m-14 5 3 3 6-6"/>',calendar:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18"/>',tasks:'<path d="M8 6h13M8 12h13M8 18h13M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',finance:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 15h3"/>',wellness:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',home:'<path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7"/>',garden:'<path d="M12 22V12M12 15C4 15 3 8 3 5c6 0 9 4 9 10zm0-3c0-6 4-9 9-9 0 6-3 9-9 9z"/>',kitchen:'<path d="M4 4v7m4-7v7M4 8h4m-2 3v10M15 3v18m0-18c5 1 5 8 0 9"/>',creative:'<path d="m12 2 2.2 6.8 7.2.1-5.8 4.2 2.1 6.9-5.7-4.2-5.7 4.2 2.1-6.9L2.6 9l7.2-.1z"/>',book:'<path d="M12 5v16M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2z"/>',camera:'<rect x="3" y="6" width="18" height="15" rx="2"/><path d="m8 6 1-3h6l1 3"/><circle cx="12" cy="13" r="3"/>',gallery:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 4 4 4-6 5 7"/>',chart:'<path d="M3 3v18h18M8 17v-6m5 6V7m5 10V4"/>',ai:'<path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3m0-14-3 3m-8 8-3 3"/><circle cx="12" cy="12" r="3"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3 4 0 1 3 3-1 2 3-2 2 2 2-2 4-3-1-1 4h-4l-1-4-3 1-2-4 2-2-2-2 2-3 3 1z"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',plus:'<path d="M12 5v14M5 12h14"/>',moon:'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/>'};const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[k]||icons.creative)+'</svg>';
@@ -176,9 +191,41 @@ async function save(){overview.snapshot();
  finally{saving=false;refreshStorageStrip()}
 }
 function update(fn){fn();save();render()}function toast(s){$('toastroot').innerHTML='<div class="toast" role="status">'+esc(s)+'</div>';setTimeout(()=>{$('toastroot').innerHTML=''},3200)}
-function theme(){document.documentElement.classList.toggle("night",S.appearance==="Dark");let t=themes[S.monthThemes[month(today())]||S.theme]||themes.sage;['bg','panel','side','ink','muted','line','accent','soft','tint'].forEach((a,i)=>document.documentElement.style.setProperty('--'+a,t[i+1]))}
+const validHex=x=>/^#[0-9a-f]{6}$/i.test(x)
+function mix(a,b,k){
+ return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')
+}
+function paletteList(){
+ let list={...themes}
+ for(let p of S.palettes||[]){
+ if(![p.accent,p.paper,p.detail].every(validHex)||!/^p[a-z0-9]+$/.test(p.id))continue
+ let a=p.accent,b=p.paper,c=p.detail
+ list[p.id]=[p.name,b,mix(b,'#ffffff',.7),mix(b,c,.19),mix(a,'#10131a',.8),mix(a,'#363636',.65),mix(b,a,.25),a,mix(b,a,.17),c]
+ }
+ return list
+}
+function shades(t){
+ if(S.appearance!=='Dark')return t
+ let a=t[7],b=mix(a,'#080911',.79),c=t[9]
+ return [t[0],b,mix(b,a,.16),mix(b,a,.09),mix(a,'#ffffff',.89),mix(a,'#ffffff',.65),mix(b,a,.45),mix(a,'#ffffff',.41),mix(b,a,.32),mix(b,c,.22)]
+}
+function theme(){
+ document.documentElement.classList.toggle('night',S.appearance==='Dark')
+ let t=shades(paletteList()[S.monthThemes[month(today())]||S.theme]||themes.sage)
+ ;['bg','panel','side','ink','muted','line','accent','soft','tint'].forEach((a,i)=>document.documentElement.style.setProperty('--'+a,t[i+1]))
+}
+function makePalette(){
+ let hex=(n,k,v)=>field(n,k,'text',v,'required pattern="#[a-fA-F0-9]{6}" maxlength="7"')
+ modal('Your colour palette',field('Palette name','name','text','','required maxlength="32"')+hex('Accent','accent','#84619b')+hex('Light background','paper','#fff8f5')+hex('Secondary colour','detail','#e9bcab')+'<div class="wide"><p>Use #RRGGBB. Dark mode adapts the accent and secondary colour.</p><div id="previewSwatch" class="swatches"></div></div>',v=>{
+ let p={...v,id:'p'+uid()};(S.palettes??=[]).push(p);S.monthThemes[month(today())]=p.id
+ },'Save and apply')
+ let form=$('modalForm')
+ form.oninput=()=>{$('previewSwatch').innerHTML=['accent','paper','detail'].map(k=>form.elements[k].value).filter(validHex).map(v=>'<i style="background:'+v+'"></i>').join('')}
+ form.oninput()
+}
+
 const navGroups=[['Daily life',[['today','Today','today'],['calendar','Calendar','calendar'],['tasks','Universal list','tasks'],['finance','Money','finance'],['trips','Travel diary','calendar']]],['Your spaces',[['care','Body & habits','wellness'],['wellness','Wellness & care','wellness'],['home','Home projects','home'],['garden','Garden','garden'],['kitchen','Kitchen & meals','kitchen'],['recipes','Recipe book','book'],['creative','Creative studio','creative'],['wardrobe','Wardrobe','book']]],['Growing & remembering',[['learning','Learning & milestones','book'],['creator','Creator studio','camera'],['bucket','Life bucket list','creative'],['vision','Vision board','gallery'],['memories','Memories','gallery'],['reviews','Look back','chart']]],['Make it yours',[['assistant','ChatGPT companion','ai'],['settings','Settings','settings']]]];
-function navLink(a){return '<button class="nav '+(route===a[0]?'active':'')+'" data-go="'+esc(a[0])+'">'+icon(a[2])+'<span>'+esc(a[1])+'</span></button>'}function nav(){return dash.nav()}
+function navLink(a){return '<button class="nav '+(route===a[0]?'active':'')+'" data-go="'+esc(a[0])+'">'+icon(a[2])+'<span>'+esc(a[1])+'</span></button>'}function nav(){return (adminWide()?navLink(['admin','Admin portal','settings']):'')+trialStrip()+dash.nav()}
 function header(title,desc,extra=''){return '<div class="hero"><div><h1>'+esc(title)+'</h1>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div><div class="hero-right">'+extra+'</div></div>'}function card(title,body,action='',cls=''){return '<section class="card '+cls+'"><div class="cardhead"><h2>'+esc(title)+'</h2>'+action+'</div>'+body+'</section>'}function btn(label,act,cls=''){return '<button class="'+cls+'" data-act="'+esc(act)+'">'+esc(label)+'</button>'}function goBtn(label,r){return '<button data-go="'+esc(r)+'">'+esc(label)+'</button>'}function field(label,name,type='text',value='',extra=''){return '<div class="field"><label for="f_'+name+'">'+esc(label)+'</label><input id="f_'+name+'" name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+extra+'></div>'}function textField(label,name,value=''){return '<div class="field wide"><label for="f_'+name+'">'+esc(label)+'</label><textarea id="f_'+name+'" name="'+name+'">'+esc(value)+'</textarea></div>'}function selectField(label,name,opts,value){return '<div class="field"><label for="f_'+name+'">'+esc(label)+'</label><select id="f_'+name+'" name="'+name+'">'+opts.map(o=>'<option '+(o===value?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>'}function empty(t){return '<div class="empty">'+esc(t)+'</div>'}function progress(n,total){let p=total>0?Math.max(0,Math.min(100,n/total*100)):0;return '<div class="track"><div style="width:'+p+'%"></div></div>'}function metric(label,value,desc){return '<div class="card metric"><span class="mini">'+esc(label)+'</span><strong>'+esc(value)+'</strong><span class="mini">'+esc(desc)+'</span></div>'}function photoFile(f,cb){if(!f)return;let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement('canvas'),s=Math.min(1,1600/Math.max(img.width,img.height));canvas.width=img.width*s;canvas.height=img.height*s;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);cb(canvas.toDataURL('image/jpeg',.82))};img.onerror=()=>toast('Could not read image');img.src=reader.result};reader.readAsDataURL(f)}
 function modal(title,fields,fn,saveLabel='Save',onDelete){let root=$('modalroot');root.innerHTML='<div class="modal"><div class="modalpanel" role="dialog" aria-modal="true"><div class="cardhead"><h2>'+esc(title)+'</h2><button class="ghost" id="closeModal" aria-label="Close">✕</button></div><form id="modalForm"><div class="formgrid">'+fields+'</div><div class="formactions"><button type="button" id="cancelModal">Cancel</button><button class="primary" type="submit">'+esc(saveLabel)+'</button></div></form></div></div>';let close=()=>root.innerHTML='';$('closeModal').onclick=close;$('cancelModal').onclick=close;if(onDelete){let b=document.createElement('button');b.type='button';b.className='danger';b.textContent='Delete';b.style.marginRight='auto';b.onclick=()=>{if(confirm('Delete this item?')){onDelete();close();save();render()}};root.querySelector('.formactions').prepend(b)}$('modalForm').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.currentTarget));if(fn(data,e.currentTarget)!==false){close();save();render()}};setTimeout(()=>root.querySelector('input,textarea,select')?.focus(),50)}
 function confirmDelete(fn){if(confirm('Remove this item?'))update(fn)}
@@ -366,19 +413,111 @@ function albumAction(a,id,id2){
 }
 function accountCards(){
  return card('Appearance','<div class="row wrap">'+['Light','Dark'].map(x=>btn(x,'appearance:'+x,(S.appearance||'Light')===x?'primary':'')).join('')+'</div>')+
- (BOOT.creator?card('Cloud access','<p>Approve verified Gmail addresses after confirming payment. Revoking access keeps the journal stored.</p>',btn('Manage access','members')):'')+
- (BOOT.guest?'':card('Delete my profile','<p>Remove your cloud journal, photos and sign-in account permanently. Copies you exported remain separate.</p>',btn('Delete profile','eraseSelf','danger')))
+ (adminWide()?card('Admin portal','Memberships, trials and checkout.',goBtn('Open Admin','admin')):'')+
+ (BOOT.clock?.fresh?card('Previous trial','Export your old trial data to restore it using Import backup.',btn('Export trial JSON','oldTrial')):'')+
+ (BOOT.guest||BOOT.creator?'':card('Delete my profile','<p>Removes your account and journals. A protected identifier remains to prevent repeat trials.</p>',btn('Delete profile','eraseSelf','danger')))
 }
-async function members(address,grant_access){
+let portalData=null,portalOffset=0,inFlight=false
+const adminWide=()=>BOOT.creator&&!matchMedia('(max-width:699px), (max-height:500px) and (pointer:coarse)').matches
+const ist=t=>new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})
+function left(end){
+ let n=Math.max(0,Math.floor((Date.parse(end)-Date.now()-portalOffset)/1000))
+ return [Math.floor(n/86400)+'d',Math.floor(n/3600)%24+'h',Math.floor(n/60)%60+'m',n%60+'s'].join(' ')
+}
+function trialStrip(){
+ if(BOOT.creator)return '<div id="adminAlert" class="banner" '+(BOOT.clock?.soon?'':'hidden')+'>Trial ending within an hour. Check Admin on a laptop or tablet.</div>'
+ if(!BOOT.clock?.ends)return ''
+ return '<div class="banner"><b>7-day free trial</b><p>Started at approval · '+ist(BOOT.clock.started)+' IST</p><b id="remaining">'+left(BOOT.clock.ends)+'</b><p>Ends '+ist(BOOT.clock.ends)+' IST. Export before expiry. Later approval starts a fresh journal.</p>'+btn('Export JSON','backupExport','small')+'</div>'
+}
+function adminPage(){
+ if(!adminWide())return empty('Manage access on a laptop or tablet.')
+ if(!portalData){if(!inFlight)Promise.resolve().then(()=>portal('list'));return header('Admin portal','Loading access cards…',btn('Refresh','adm:list'))}
+ let o=portalData.offer,rows=portalData.members
+ return header('Admin portal','Creator only · Access, payments and notifications',btn('Refresh','adm:list'))+
+ '<div class="grid grid2">'+card('Access requests','<p>Verify the Gmail address and payment screenshot before full approval. Trials start immediately and cannot be repeated.</p><div class="row wrap">'+btn('Approve trial','adm:trial','primary')+btn('Approve paid','adm:paid')+'</div>')+
+ card('Public checkout','<p>'+esc(o.price?rupee(o.price):'Price pending')+' · '+esc(o.upi||'UPI pending')+'</p>'+(o.qr?'<img width="120" src="'+esc(o.qr)+'" alt="UPI QR">':'<p>QR pending</p>'),btn('Edit checkout','adm:offer'))+'</div>'+
+ card('Approval emails','<p>Connect the creator Gmail to send confirmations on approval. Reconnect when Google access expires. Unsent notices can be retried on each card.</p>',btn(BOOT.mailReady?'Reconnect Gmail':'Connect Gmail','adm:connect'))+
+ '<h2>Access cards · '+rows.length+'</h2><div class="grid grid2">'+rows.map((m,i)=>{
+ let time=Date.parse(m.ends)-Date.now()-portalOffset
+ let status=m.revoked?'Revoked':!m.ends?'Full access':time<=0?'Expired':'Trial'
+ let active=['Trial','Full access'].includes(status)
+ return card(m.email,'<b>'+status+'</b><p>Access from '+ist(m.started)+' IST</p>'+(m.ends?'<p>Ends '+ist(m.ends)+' IST</p>':'')+(status==='Trial'?'<strong data-deadline="'+esc(m.ends)+'">'+left(m.ends)+'</strong>':'')+
+ '<p>'+(m.notified?'Approval sent '+ist(m.notified):'Approval email unconfirmed')+'</p><div class="row wrap">'+
+ (active&&!m.notified?btn('Send approval','adm:notify:'+i):'')+
+ (status==='Trial'?(m.reminded?'Reminder sent':'<span data-remind="'+esc(m.ends)+'" '+(time>86400000?'hidden':'')+'>'+btn('Send expiry reminder','adm:warn:'+i,'primary')+'</span>'):'')+
+ (status!=='Full access'?btn('Approve paid','adm:paid:'+i):'')+(active?btn('Revoke','adm:revoke:'+i,'danger'):'')+'</div>')
+ }).join('')+'</div>'
+}
+async function portal(op,address='',details={}){
+ if(inFlight||!adminWide())return
+ inFlight=true
  try{
- let list=await journalRequest('members',address?{address,grant_access}:{})
- modal('Cloud access','<div class="wide">'+(list.map((email,j)=>'<div class="listrow"><span class="detail" style="overflow-wrap:anywhere">'+esc(email)+'</span><button type="button" class="danger" id="revoke'+j+'">Revoke</button></div>').join('')||'No additional accounts approved.')+'</div>'+field('Paid member’s Gmail address','email','email','','required'),v=>{
- if(confirm('Approve cloud access for '+v.email+'?'))members(v.email,true)
- return false
- },'Approve')
- list.forEach((email,j)=>$('revoke'+j).onclick=()=>{if(confirm('Revoke access for '+email+'? Their journal will be retained.'))members(email,false)})
+ let act=['warn','notify'].includes(op)?'list':op
+ let data=await journalRequest('portal',{op:act,address,details})
+ portalData=data;portalOffset=Date.parse(data.now)-Date.now()
+ if(['trial','paid','notify','warn'].includes(op)){
+ let m=data.members.find(a=>a.email===address),warn=op==='warn'
+ let diff=Date.parse(m.ends)-Date.now()-portalOffset
+ if(m.revoked||diff<=0||warn&&(!m.ends||diff>86400000||m.reminded))throw Error('Notice no longer due.')
+ if(!BOOT.mailReady){toast('Access saved. Connect Gmail to send the email.');return}
+ await journalRequest('sendNotice',{m,warn})
+ portalData=await journalRequest('portal',{op:warn?'reminded':'notified',address})
+ toast('Email sent.')
+ }
  }catch(e){toast(e.message)}
+ finally{if(route==='admin')render();inFlight=false}
 }
+function adminAction(op,j){
+ if(!adminWide())return
+ let m=portalData?.members[j]
+ if(op==='connect'){if(!saving&&!saveProblem)journalRequest('connect').catch(e=>toast(e.message));else toast('Finish saving first.');return}
+ if(op==='offer'){
+ let o=portalData.offer
+ modal('Public checkout',field('One-time amount (INR)','price','number',o.price||'','min="1" max="1000000" step=".01" required')+field('UPI ID','upi','text',o.upi||'','required')+'<label class="wide">Payment QR image<input name="qr" type="file" accept="image/*" '+(o.qr?'':'required')+'></label><p class="wide">These details will be public. Verify that the QR belongs to this UPI ID.</p>',(v,f)=>{
+ ;(async()=>{let qr=v.qr.size?await compressShot(v.qr,false):o.qr
+ if(!f.isConnected)return
+ if(!confirm('Publish ₹'+v.price+' and '+v.upi+' with this payment QR?'))return
+ $('modalroot').innerHTML='';portal('offer','',{price:v.price,upi:v.upi,qr})
+ })().catch(()=>toast('Try a smaller PNG or JPEG.'));return false
+ },'Review');return
+ }
+ if(op==='trial'||op==='paid'){
+ modal(op==='trial'?'Approve seven-day trial':'Approve full access',field('Gmail address','email','email',m?.email||'','required')+'<p class="wide">'+(BOOT.mailReady?'An approval email will be sent.':'Gmail is disconnected. You will need to send the approval later.')+'</p>',v=>{
+ let email=v.email.trim().toLowerCase()
+ if(confirm('Approve '+op+' access for '+email+' now?')){$('modalroot').innerHTML='';portal(op,email)}
+ return false
+ },'Approve');return
+ }
+ if(op==='revoke'&&!confirm('Revoke cloud access for '+m.email+'?'))return
+ portal(op,m?.email)
+}
+function initClock(){
+ if(!BOOT.clock)return
+ portalOffset=Date.parse(BOOT.clock.now)-Date.now()
+ const mobile=matchMedia('(max-width:699px), (max-height:500px) and (pointer:coarse)')
+ mobile.addEventListener('change',()=>{if(route==='admin'&&!adminWide()){route='settings';portalData=null}render()})
+ let last=''
+ setInterval(()=>{
+ if($('remaining'))$('remaining').textContent=left(BOOT.clock.ends)
+ if(BOOT.clock.ends&&Date.parse(BOOT.clock.ends)<=Date.now()+portalOffset){location.reload();return}
+ if(route!=='admin')return
+ document.querySelectorAll('[data-deadline]').forEach(e=>{e.textContent=left(e.dataset.deadline);if(Date.parse(e.dataset.deadline)<=Date.now()+portalOffset)render()})
+ document.querySelectorAll('[data-remind]').forEach(e=>e.hidden=Date.parse(e.dataset.remind)-Date.now()-portalOffset>86400000)
+ },1000)
+ async function refresh(){
+ try{
+ let clock=await journalRequest('clock')
+ if(!['member','creator'].includes(clock.role)||clock.ends!==BOOT.clock.ends||clock.fresh!==BOOT.clock.fresh){location.reload();return}
+ portalOffset=Date.parse(clock.now)-Date.now();BOOT.clock=clock
+ if($('adminAlert'))$('adminAlert').hidden=!clock.soon
+ if(BOOT.creator&&!adminWide()&&clock.soon&&last!==String(clock.soon)&&!locked&&!document.hidden){last=String(clock.soon);alert('A trial ends within one hour. Check Admin on your laptop or tablet.')}
+ if(!clock.soon)last=''
+ }catch{}
+ }
+ setInterval(refresh,60000);window.addEventListener('focus',refresh)
+ if(BOOT.creator&&BOOT.clock.soon)refresh()
+}
+
 function eraseSelf(){
  if(saving)return toast('Wait until saving finishes.')
  modal('Permanently delete profile','<p class="wide">This removes your Supabase account, email, entries, settings and photos. There is no undo. Downloaded copies, provider logs and retained backups are separate.</p>'+field('Type DELETE MY JOURNAL','phrase','text','','required pattern="DELETE MY JOURNAL"')+(S.pinHash?field('Current PIN','pin','password','','required'):''),asyncErase,'Delete permanently')
@@ -414,7 +553,7 @@ function settingsPage(){
  let revs=(info.revisions||[]).slice(0,10).map(r=>'<div class="listrow"><div class="detail"><strong>Revision '+esc(r.rev)+'</strong><div class="tiny">'+esc(savedTime(r.saved_at))+'</div></div>'+btn('Restore','desktopRestoreRev:'+r.rev,'small ghost')+'</div>').join('');
  return header('Settings','Make this journal yours. Signed-in records sync across devices.')+card('Views & Daily life','Choose sidebar pages and daily controls. Hidden entries are kept.',btn('Customise','tap:setup','primary'))+
  '<div class="dashboard"><div class="stack">'+
- card('Appearance','<div class="grid">'+Object.entries(themes).map(([k,a])=>'<button class="themebox '+(k===t?'selected':'')+'" data-act="theme:'+k+'"><div class="swatches">'+[a[1],a[3],a[7],a[8],a[9]].map(c=>'<i style="background:'+c+'"></i>').join('')+'</div><strong>'+esc(a[0])+'</strong></button>').join('')+'</div><p class="note">Palette applies to '+monthLabel(month(today()))+'. Future months inherit the default theme until changed.</p>',btn('Default palette','themeDefault','small'))+
+ card('Appearance','<div class="grid">'+Object.entries(paletteList()).map(([k,base])=>{let a=shades(base);return '<button class="themebox '+(k===t?'selected':'')+'" data-act="theme:'+k+'"><div class="swatches">'+[a[1],a[3],a[7],a[8],a[9]].map(c=>'<i style="background:'+c+'"></i>').join('')+'</div><strong>'+esc(a[0])+'</strong></button>'}).join('')+'</div>'+btn('Add your own palette','paletteNew')+'<p class="note">Palette applies to '+monthLabel(month(today()))+'. Future months inherit the default theme until changed.</p>',btn('Default palette','themeDefault','small'))+
  card('Personalisation','<div class="listrow"><div class="detail"><strong>Journal name</strong><div class="tiny">'+esc(S.title)+'</div></div>'+btn('Edit','profileEdit','small')+'</div><div class="listrow"><div class="detail"><strong>Work schedule</strong><div class="tiny">'+esc(S.workDays.join(', ')+' · '+S.workStart+'–'+S.workEnd)+'</div></div>'+btn('Edit','workSettings','small')+'</div><div class="listrow"><div class="detail"><strong>Routines</strong><div class="tiny">Add, pause or edit recurring rituals</div></div>'+btn('Manage','routines','small')+'</div>')+
  card('Import / export','<p class="sub">Bring in a JSON backup of your previous journal, including images. Importing replaces what is saved here. Export a portable copy before travelling or upgrading.</p><div class="row wrap" style="margin-top:12px">'+btn('Export complete JSON','backupExport','primary')+btn('Import old JSON backup','backupImport')+'</div><p class="note">Portable JSON exports contain your private records and photographs. Store them securely.</p>')+
  '</div><div class="stack">'+
@@ -423,7 +562,7 @@ function settingsPage(){
  '</div></div>'
 }
 function customPage(id){let c=S.custom.find(c=>c.id===id);if(!c)return empty('Dashboard not found.');return header(c.title,c.description||'Your custom dashboard.',btn('Add record','customRecord:'+c.id,'primary'))+card(c.title,c.records.length?'<div class="tablewrap"><table><thead><tr>'+c.fields.map(f=>'<th>'+esc(f.label)+'</th>').join('')+'<th></th></tr></thead><tbody>'+c.records.map(r=>'<tr>'+c.fields.map(f=>'<td>'+esc(r[f.key]??'')+'</td>').join('')+'<td>'+btn('Edit','customRecord:'+c.id+':'+r.id,'small')+'</td></tr>').join('')+'</tbody></table></div>':empty('Add your first record.'),'<div class="row wrap">'+btn('Edit dashboard','customEdit:'+c.id,'small')+btn('Remove dashboard','customRemove:'+c.id,'small danger')+'</div>')}
-let lastSection='',navOffset=0;function render(){if(dash.welcome()){dash.setup(true);return}navOffset=$('sidebar')?.scrollTop??navOffset;theme();if(locked){$('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:20px"><div class="card" style="width:min(100%,390px);padding:30px"><div class="mark" style="margin-bottom:16px">✿</div><h1 style="font-size:30px">'+esc(S.title)+'</h1><p style="margin:10px 0 20px">Enter your six-digit PIN.</p><form id="unlock"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required><button class="primary" style="width:100%;margin-top:12px">Unlock</button><button type="button" data-act="leaveAccount">Log out</button></form></div></div>';$('unlock').onsubmit=async e=>{e.preventDefault();if(await hash(new FormData(e.currentTarget).get('pin'))===S.pinHash){locked=false;render()}else toast('Incorrect PIN')};return}let pages={overview:overview.page,care:care.page,recipes:bloom.book,atlas:planner.dashboard,trips:planner.trips,today:todayPage,calendar:calendarPage,tasks:tasksPage,finance:financePage,wellness:wellnessPage,home:homePage,garden:gardenPage,kitchen:kitchenPage,creative:creativePage,wardrobe:()=>listPage('Wardrobe','Only catalogue what is useful to you.','wardrobe','wardrobe',['category','fit','desc']),learning:learningPage,creator:creatorPage,bucket:bucketPage,vision:()=>galleryPage('vision'),memories:()=>galleryPage('memories'),reviews:reviewPage,assistant:assistantPage,settings:settingsPage};let label=route==='overview'?'Year dashboard':route==='atlas'?'Portfolio & ledger':navGroups.flatMap(g=>g[1]).find(x=>x[0]===route)?.[1]||S.custom.find(c=>'custom:'+c.id===route)?.title||'Journal';let content=route.startsWith('custom:')?customPage(route.slice(7)):(pages[route]||todayPage)();$('app').innerHTML='<div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="mark">✿</div><div><strong>'+esc(S.title)+'</strong><div class="tiny">Your personal space</div></div></div>'+nav()+'<div class="sidebottom" id="desktopSaveStrip" aria-live="polite">'+storageStrip()+'</div></aside><main class="main"><div class="top"><div class="crumb"><button class="hamburger ghost" data-act="menu" aria-label="Open navigation">'+icon('menu')+'</button><span>'+esc(label)+'</span></div><div class="topactions">'+dash.workButton()+'<button class="desktoponly"  data-act="mode">'+(S.mode==='creative'?'Everyday mode':'Creative mode')+'</button><button data-act="'+(route==='calendar'?'eventAdd':'todoAdd')+'">'+(route==='calendar'?'＋ New plan':'＋ Quick add')+'</button>'+(S.pinHash?'<button data-act="pinLock" aria-label="Lock">Lock</button>':'')+'</div></div>'+bloom.ribbon()+content+'</main><div class="mobilebar">'+dash.mobile()+'</div></div>';if($('sidebar'))$('sidebar').scrollTop=navOffset;let dt=$('chosenDate');if(dt)dt.onchange=()=>{chosen=dt.value||today();render()};let gy=$('galleryYear');if(gy)gy.onchange=()=>{if(gy.value&&gy.checkValidity()){filterYear=gy.value;render()}};let q=$('quickTask');if(q)q.onsubmit=e=>{e.preventDefault();let text=new FormData(q).get('text').trim();if(text)update(()=>S.todos.push({id:uid(),text,date:chosen,created:today(),done:false}))};if(route!==lastSection){document.querySelector('.main')?.classList.add('arrive');lastSection=route}bindMoneyForms();bloom.bind();care.bind();dash.bind();overview.bind()}
+let lastSection='',navOffset=0;function render(){if(dash.welcome()){dash.setup(true);return}navOffset=$('sidebar')?.scrollTop??navOffset;theme();if(locked){$('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:20px"><div class="card" style="width:min(100%,390px);padding:30px"><div class="mark" style="margin-bottom:16px">✿</div><h1 style="font-size:30px">'+esc(S.title)+'</h1><p style="margin:10px 0 20px">Enter your six-digit PIN.</p><form id="unlock"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required><button class="primary" style="width:100%;margin-top:12px">Unlock</button><button type="button" data-act="leaveAccount">Log out</button></form></div></div>';$('unlock').onsubmit=async e=>{e.preventDefault();if(await hash(new FormData(e.currentTarget).get('pin'))===S.pinHash){locked=false;render()}else toast('Incorrect PIN')};return}let pages={admin:adminPage,overview:overview.page,care:care.page,recipes:bloom.book,atlas:planner.dashboard,trips:planner.trips,today:todayPage,calendar:calendarPage,tasks:tasksPage,finance:financePage,wellness:wellnessPage,home:homePage,garden:gardenPage,kitchen:kitchenPage,creative:creativePage,wardrobe:()=>listPage('Wardrobe','Only catalogue what is useful to you.','wardrobe','wardrobe',['category','fit','desc']),learning:learningPage,creator:creatorPage,bucket:bucketPage,vision:()=>galleryPage('vision'),memories:()=>galleryPage('memories'),reviews:reviewPage,assistant:assistantPage,settings:settingsPage};let label=route==='admin'?'Admin portal':route==='overview'?'Year dashboard':route==='atlas'?'Portfolio & ledger':navGroups.flatMap(g=>g[1]).find(x=>x[0]===route)?.[1]||S.custom.find(c=>'custom:'+c.id===route)?.title||'Journal';let content=route.startsWith('custom:')?customPage(route.slice(7)):(pages[route]||todayPage)();$('app').innerHTML='<div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="mark">✿</div><div><strong>'+esc(S.title)+'</strong><div class="tiny">Your personal space</div></div></div>'+nav()+'<div class="sidebottom" id="desktopSaveStrip" aria-live="polite">'+storageStrip()+'</div></aside><main class="main"><div class="top"><div class="crumb"><button class="hamburger ghost" data-act="menu" aria-label="Open navigation">'+icon('menu')+'</button><span>'+esc(label)+'</span></div><div class="topactions">'+dash.workButton()+'<button class="desktoponly"  data-act="mode">'+(S.mode==='creative'?'Everyday mode':'Creative mode')+'</button><button data-act="'+(route==='calendar'?'eventAdd':'todoAdd')+'">'+(route==='calendar'?'＋ New plan':'＋ Quick add')+'</button>'+(S.pinHash?'<button data-act="pinLock" aria-label="Lock">Lock</button>':'')+'</div></div>'+bloom.ribbon()+content+'</main><div class="mobilebar">'+dash.mobile()+'</div></div>';if($('sidebar'))$('sidebar').scrollTop=navOffset;let dt=$('chosenDate');if(dt)dt.onchange=()=>{chosen=dt.value||today();render()};let gy=$('galleryYear');if(gy)gy.onchange=()=>{if(gy.value&&gy.checkValidity()){filterYear=gy.value;render()}};let q=$('quickTask');if(q)q.onsubmit=e=>{e.preventDefault();let text=new FormData(q).get('text').trim();if(text)update(()=>S.todos.push({id:uid(),text,date:chosen,created:today(),done:false}))};if(route!==lastSection){document.querySelector('.main')?.classList.add('arrive');lastSection=route}bindMoneyForms();bloom.bind();care.bind();dash.bind();overview.bind()}
 async function hash(s){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
 function backedUp(){S.lastBackup=today();save();render()}
 function download(content,name){let f=new File([content],name,{type:'application/json'});if(navigator.maxTouchPoints>1&&navigator.canShare?.({files:[f]})){navigator.share({files:[f]}).then(backedUp).catch(()=>toast('Backup not saved. Please try again.'));return}let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);if(window.prompt("After checking Downloads, type YES to mark this backup as saved.")==="YES")backedUp()}
@@ -478,8 +617,13 @@ if(a==='customRemove'){
  return
 }
 if(a==='appearance')return update(()=>S.appearance=id)
-if(a==='members')return members()
-if(a==='eraseSelf')return eraseSelf()
+if(a==='adm')return adminAction(id,id2)
+if(a==='oldTrial')return journalRequest('oldTrial').then(data=>{
+ if(!data?.state)return toast('No previous trial entries.')
+ let state=data.state;state.pinHash=''
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));link.download='my-trial.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}).catch(e=>toast(e.message))
+if(a==='eraseSelf'&&!BOOT.creator&&!BOOT.guest)return eraseSelf()
 if(['albumYear','shuffle','moreShots','captionEdit','viewShot'].includes(a))return albumAction(a,id,id2)
 if(a==='leaveAccount'){leaveJournal();return}if(a==='desktopRetry'){save();return}
 if(a==='desktopBackup'){desktopBackup();return}
@@ -497,7 +641,7 @@ if(a==='journalEdit'){modal('Write in your journal',textField('Your page','note'
 if(a==='visionAdd'||a==='memoriesAdd')return addShots(a==='visionAdd'?'vision':'memories');if(a==='visionDelete'||a==='memoriesDelete'){let k=a==='visionDelete'?'vision':'memories';confirmDelete(()=>S[k]=S[k].filter(x=>x.id!==id));return}
 if(a==='reviewPrev'||a==='reviewNext'){reviewMonth=nextMonth(reviewMonth,a==='reviewPrev'?-1:1);render();return}if(a==='correction'){modal('Correct a historical check-in',field('Date','date','date',chosen,'min="'+S.start+'" max="'+today()+'" required'),d=>{chosen=d.date;route='today'});return}if(a==='reviewNote'){let k=id+':'+id2;modal('Reflection',textField('Notes','note',S.reviews[k]||''),d=>{S.reviews[k]=d.note});return}
 if(a==='privateLogAdd'&&IS_OFFLINE){modal('Add private log',selectField('Kind','kind',['Weight / movement','Menstrual health','Smoking / fingertip recovery'],'Weight / movement')+field('Date','date','date',today(),'required')+field('Title / value','title','text','','required')+textField('Notes','desc'),d=>{let k=d.kind==='Weight / movement'?'weight':d.kind==='Menstrual health'?'periods':'habits';S[k].push({id:uid(),...d})});return}if(a==='privateLogDelete'&&IS_OFFLINE){confirmDelete(()=>['weight','periods','habits'].forEach(k=>S[k]=S[k].filter(x=>x.id!==id)));return}
-if(a==='theme'){update(()=>S.monthThemes[month(today())]=id);return}if(a==='themeDefault'){modal('Choose default palette',selectField('Default theme','theme',Object.keys(themes),S.theme),d=>S.theme=d.theme);return}if(a==='profileEdit'){modal('Personalise',field('Journal name','title','text',S.title,'required')+field('Your name','name','text',S.name,'required'),d=>Object.assign(S,d));return}if(a==='workSettings'){modal('Work schedule',field('Office days (Mon,Tue,Thu)','days','text',S.workDays.join(','))+field('Usual start','start','time',S.workStart)+field('Usual end','end','time',S.workEnd),d=>{(S.workHistory??=[]).push({until:today(),days:S.workDays});S.workDays=d.days.split(',').map(x=>x.trim()).filter(x=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].includes(x));S.workStart=d.start;S.workEnd=d.end});return}if(a==='pinSet'||a==='pinRemove')return pinEdit(a==='pinRemove');if(a==='pinLock'){locked=true;render();return}if(a==='generalBackup'){if(confirm('Export a general-only backup? Review notes and photos for private information before moving it online.'))backup(true);return}if(a==='backupExport'){if(confirm('Download a backup containing your journal entries? Keep the file private.'))backup();return}if(a==='backupImport'){importBackup();return}
+if(a==='paletteNew')return makePalette();if(a==='theme'){update(()=>S.monthThemes[month(today())]=id);return}if(a==='themeDefault'){modal('Choose default palette',selectField('Default theme','theme',Object.keys(paletteList()),S.theme),d=>S.theme=d.theme);return}if(a==='profileEdit'){modal('Personalise',field('Journal name','title','text',S.title,'required')+field('Your name','name','text',S.name,'required'),d=>Object.assign(S,d));return}if(a==='workSettings'){modal('Work schedule',field('Office days (Mon,Tue,Thu)','days','text',S.workDays.join(','))+field('Usual start','start','time',S.workStart)+field('Usual end','end','time',S.workEnd),d=>{(S.workHistory??=[]).push({until:today(),days:S.workDays});S.workDays=d.days.split(',').map(x=>x.trim()).filter(x=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].includes(x));S.workStart=d.start;S.workEnd=d.end});return}if(a==='pinSet'||a==='pinRemove')return pinEdit(a==='pinRemove');if(a==='pinLock'){locked=true;render();return}if(a==='generalBackup'){if(confirm('Export a general-only backup? Review notes and photos for private information before moving it online.'))backup(true);return}if(a==='backupExport'){if(confirm('Download a backup containing your journal entries? Keep the file private.'))backup();return}if(a==='backupImport'){importBackup();return}
 if(a==='offlineDownload'){if(IS_OFFLINE){toast('You are already using the local desktop edition. Use Settings for backups.');return}let link=document.createElement('a');link.href='journal-offline.html';link.download='My Journal Offline.html';link.click();return}
 if(a==='builderPrompt'){copy('Create a JSON dashboard specification for my personal journal. Ask me what tracker I want, then return only JSON of this format: {"title":"Tracker name","description":"Purpose","fields":[{"label":"Title","type":"text"},{"label":"Date","type":"date"},{"label":"Status","type":"status"},{"label":"Cost","type":"number"}]}. Allowed types: text, number, date, status. Do not add private health or payment details.');return}if(a==='secretaryPrompt'){copy('Act as my personal lifestyle secretary. Based only on the non-sensitive updates I share, turn action items into a plain-text list, one task per line. Avoid duplicates, ask clarification if unclear. I will import the list into my journal.');return}if(a==='creatorPrompt'){copy('Research current public content trends for an amateur Indian lifestyle creator. My style: minimalist soft girl, corporate lifestyle, skincare and beauty, home decor, plants, travel and creative hobbies. Suggest 8 reel ideas with a practical shot list, camera angles, captions and relevant source links. Prioritize free ideas and do not invent trends.');return}
 if(a==='todoImport'){modal('Import a task list',textField('One task per line','text'),d=>{for(let t of d.text.split('\n').map(s=>s.replace(/^[-*\d.)\s]+/,'').trim()).filter(Boolean))if(!S.todos.some(x=>!x.done&&x.text.toLowerCase()===t.toLowerCase()))S.todos.push({id:uid(),text:t,created:today(),date:'',done:false})});return}if(a==='customAdd'||a==='customEdit'){customEdit(S.custom.find(c=>c.id===id));return}if(a==='customImport'){customImport();return}if(a==='customRecord'){let c=S.custom.find(c=>c.id===id),r=c.records.find(r=>r.id===id2);modal(r?'Edit record':'New record',c.fields.map(f=>f.type==='status'?selectField(f.label,f.key,['Not started','In progress','Complete','Paused'],r?.[f.key]||'Not started'):field(f.label,f.key,f.type,r?.[f.key]||'')).join(''),d=>{if(r)Object.assign(r,d);else c.records.push({id:uid(),...d})},'Save',r&&(()=>{c.records=c.records.filter(x=>x!==r)}));return}
@@ -681,7 +825,7 @@ function summary(label,items){
  return '<div class="bstat"><b>'+esc(label)+'</b> <span>'+count+' / '+items.length+(items.length?' · '+Math.round(count/items.length*100)+'%':'')+'</span>'+progress(count,items.length)+'</div>'
 }
 function ribbon(){
- let d=chosen,title='',body='',rows='',tools='',count=0;if(route==='overview')return ''
+ let d=chosen,title='',body='',rows='',tools='',count=0;if(route==='overview'||route==='admin')return ''
  const stat=(label,items)=>body+=summary(label,items)
  const info=(value,desc)=>body+='<div class="vnumber">'+esc(value)+'</div><div class="tiny">'+esc(desc)+'</div>'
  const list=(items,html)=>{count+=items.length;rows+=items.map(html).join('')}
@@ -1514,7 +1658,7 @@ const overview=(()=>{
  return {page,office,learning,pastDue,openDue,medicine,doses,landing,bind,snapshot,handle:(k,a,b,c)=>{if(k==='month'){selected=a;render()}else handle(k,a,b,c)}}
 })()
 
-route=overview.landing();if(!dash.welcome())overview.snapshot();dash.recover();render();
+initClock();route=adminWide()&&BOOT.afterMail?"admin":overview.landing();if(!dash.welcome())overview.snapshot();dash.recover();render();
 if(!BOOT.guest){
  let polling=false;
  async function sync(){
@@ -1532,4 +1676,4 @@ if(!BOOT.guest){
  window.addEventListener('focus',sync);
  window.addEventListener('online',()=>{if(saveProblem&&!saving)save();else sync()});
 }
-</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="login.js?v=albums4"></script></body></html>
+</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="login.js?v=trial8"></script></body></html>

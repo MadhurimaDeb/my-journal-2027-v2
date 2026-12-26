@@ -1,16 +1,36 @@
 (async()=>{
 const root=document.getElementById('app')
-root.innerHTML=`<section style="min-height:100dvh;display:grid;place-items:center;padding:20px">
-<div class="card" style="width:min(100%,410px);padding:30px">
-<div class="mark">✿</div><h1 style="margin:16px 0 6px;font-size:34px">My Journal</h1>
-<p class="sub">Cloud journals require an approved Gmail address. If Google sign-in fails, request approval first.</p>
-<form style="display:grid;gap:12px;margin-top:20px">
+root.innerHTML=`<section class="launch">
+<div class="welcomeCard">
+<div class="mini">A PERSONAL TOUR · 26 SEC</div>
+<h2>Know “My Journal”</h2>
+<video playsinline controls preload="none" aria-label="Animated tour of My Journal" poster="intro.jpg" src="intro.webm"></video>
+<p>Plan your days, track habits and money, split trips, save recipes and memories, build custom trackers and explore your year in colour.</p>
+</div>
+<div class="card signCard">
+<div class="mark">✿</div><h1>My Journal</h1>
+<p>Already approved? Open your journal with Google.</p>
+<form style="display:grid;gap:12px;margin-top:18px">
 <button class="primary" type="submit">Sign in with Google</button>
 <label style="display:flex;gap:9px;align-items:center"><input type="checkbox" style="width:auto;margin:0" id="remember">Keep me signed in on this private device</label>
-</form><p role="status" style="margin:14px 0;line-height:1.5" id="notice"></p>
-<p><a href="mailto:mayurakshideb32@gmail.com?subject=My%20Journal%20access%20request&amp;body=Please%20approve%20my%20Google%20account%20for%20My%20Journal.%20My%20Gmail%20address%20is%20">Request access by email</a></p>
-<button id="guest"  style="width:100%">Continue as guest</button>
-<p class="sub" style="margin-top:10px">Guest entries disappear on refresh or exit.</p></div></section>`
+</form><p role="status" id="notice"></p>
+<button id="guest" style="width:100%">Continue as guest</button>
+<p class="sub">Guest entries disappear on refresh or exit.</p>
+</div>
+<section class="card plans">
+<h2>Choose your access</h2>
+<label for="applicant">Gmail address for approval</label>
+<input id="applicant" type="email" placeholder="you@gmail.com" pattern="[a-zA-Z0-9._+\\-]+@[gG][mM][aA][iI][lL][.][cC][oO][mM]" required>
+<div class="planGrid"><div><h3>7 days free</h3>
+<p>One trial per Gmail account. The countdown starts when Maddy approves access. Export your JSON before expiry. A later purchase starts a fresh journal. You can import a backup.</p>
+<button id="trialRequest">Request trial by email</button>
+</div><div><h3 id="price">One-time access</h3>
+<p id="payTo"></p><img hidden id="qr" width="184" alt="Payment UPI QR code">
+<p hidden id="paymentNote">Verify the payee, pay once and take a screenshot. Attach it to your email before sending. Your email app cannot attach it automatically.</p>
+<button hidden class="primary" id="paidRequest">Request paid access by email</button></div></div>
+<p class="tiny">Both plans require approval. We retain a protected account identifier after deletion to prevent repeated trials. Email drafts must be sent from your email app.</p>
+</section></section>
+`
 const el=id=>document.getElementById(id),form=root.querySelector('form'),notice=el('notice')
 let client,busy=false,entered=false
 function mount(info){
@@ -53,6 +73,48 @@ const authStore={
  }
 }
 client=window.supabase.createClient(url,publishableKey,{auth:{flowType:'pkce',storage:authStore,autoRefreshToken:true,persistSession:true}})
+let offer={}
+const ownerEmail='mayurakshideb32@gmail.com'
+function showOffer(o){
+ if(entered)return
+ offer=o||{}
+ const ready=offer.price&&offer.upi&&offer.qr
+ el('price').textContent=offer.price?'₹'+Number(offer.price).toLocaleString('en-IN')+' · one-time payment':'One-time price coming soon'
+ el('payTo').textContent=ready?'UPI ID · '+offer.upi:'Payments will open when the creator adds the price, UPI ID and QR. Please wait before paying.'
+ if(ready){el('qr').src=offer.qr;el('qr').hidden=false}
+ el('paidRequest').hidden=!ready
+ el('paymentNote').hidden=!ready
+}
+function requestMail(paid){
+ let input=el('applicant'),email=input.value.trim().toLowerCase()
+ if(!input.reportValidity())return
+ let message=paid?'Hi Maddy,\n\nI have completed the one-time payment of ₹'+offer.price+' to the UPI ID '+offer.upi+'. Please approve full access to My Journal for my Gmail address, '+email+'.\n\nI am attaching a screenshot of my completed payment.\n\nThank you!':'Hi Maddy,\n\nPlease approve a seven-day free trial of My Journal for '+email+'.\n\nThank you!'
+ location.href='mailto:'+ownerEmail+'?subject='+encodeURIComponent(paid?'My Journal · Payment completed':'My Journal · 7-day free trial')+'&body='+encodeURIComponent(message)
+}
+el('trialRequest').onclick=()=>requestMail(false)
+el('paidRequest').onclick=()=>requestMail(true)
+showOffer()
+client.rpc('journal_offer').then(r=>showOffer(r.data))
+let gmailToken='',offset=0
+const sender='mayurakshideb32@gmail.com',site='https://madhurimadeb.github.io/my-journal-2027-v2/'
+async function clock(){
+ let data=checked(await client.rpc('journal_clock'));offset=Date.parse(data.now)-Date.now()
+ return data
+}
+function connectMail(){
+ sessionStorage.setItem('journal-mail-connect','yes')
+ return run(async()=>checked(await client.auth.signInWithOAuth({provider:'google',options:{scopes:'https://www.googleapis.com/auth/gmail.send',redirectTo:site,queryParams:{login_hint:sender,prompt:'consent',include_granted_scopes:'false'}}})))
+}
+async function mailTo(member,warn){
+ if(!gmailToken)throw Error('Connect Gmail first.')
+ if(!/^[a-z0-9._+-]+@gmail[.]com$/.test(member.email))throw Error('Invalid recipient')
+ let deadline=member.ends?new Date(member.ends).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST':''
+ let subject=warn?'Your My Journal trial ends soon':'Your My Journal access is enabled'
+ let body=(warn?'Your seven-day trial ends on '+deadline+'. Purchase full access and get approval before then to keep your current journal.':member.ends?'Your seven-day trial is enabled now. Access ends automatically on '+deadline+'.':'Your full My Journal access is enabled now.')+(deadline?' Export your journal JSON before your trial ends. Approval after expiry starts a fresh journal. You can import your backup.':'')+'\n\nOpen My Journal: '+site+'\n\nMaddy'
+ let raw=btoa(Array.from(new TextEncoder().encode('To: '+member.email+'\r\nFrom: '+sender+'\r\nSubject: '+subject+'\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n'+body),x=>String.fromCharCode(x)).join('')).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const result=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',headers:{Authorization:'Bearer '+gmailToken,'Content-Type':'application/json'},body:JSON.stringify({raw})})
+ if(!result.ok){gmailToken='';throw Error('Gmail did not send. Reconnect Gmail and retry.')}
+}
 async function erase(uid,phrase){
  if(checked(await client.auth.getUser()).user.id!==uid)throw Error('Sign in again.')
  if(!checked(await client.rpc('journal_delete_self',{confirmation:phrase})))throw Error('Could not delete account.')
@@ -60,7 +122,9 @@ async function erase(uid,phrase){
 }
 async function openJournal(user,access){
  const uid=user.id
- const table=()=>client.from('journal_2027')
+ const status=await clock()
+ if(status.role!==access)throw Error('Access changed. Refresh to continue.')
+ const table=()=>client.from(status.fresh?'journal_paid_2027':'journal_2027')
  const row=checked(await table().select('state,rev,saved_at').eq('owner',uid).maybeSingle())
  const session=async()=>{
   if(checked(await client.auth.getSession()).session?.user.id!==uid)throw Error('Sign in again to sync.')
@@ -68,7 +132,11 @@ async function openJournal(user,access){
  window.journalRequest=async(action,p)=>{
   if(action==='logout'){checked(await client.auth.signOut({scope:'local'}));localStorage.removeItem(pref);return}
   await session()
-  if(action==='members')return checked(await client.rpc('journal_members',p))
+  if(action==='portal')return checked(await client.rpc('journal_portal',p))
+  if(action==='clock')return clock()
+  if(action==='connect'&&access==='creator')return connectMail()
+  if(action==='sendNotice'&&access==='creator'){try{return await mailTo(p.m,p.warn)}finally{window.__JOURNAL_BOOTSTRAP__.mailReady=!!gmailToken}}
+  if(action==='oldTrial'&&status.fresh)return checked(await client.from('journal_2027').select('state').eq('owner',uid).maybeSingle())
   if(action==='erase')return erase(uid,p)
   if(action==='poll'&&!['creator','member'].includes(checked(await client.rpc('journal_access')))){location.reload();return}
   if(action==='poll')return checked(await table().select('rev').eq('owner',uid).maybeSingle())?.rev
@@ -77,7 +145,10 @@ async function openJournal(user,access){
   if(result.error?.code==='23505'||(!result.error&&!result.data))throw Error('Newer journal on another device. Export your edits before reloading.')
   return checked(result)
  }
- mount({creator:access==='creator',owner:uid,token:'cloud',name:user.user_metadata?.full_name||user.email?.split('@')[0]||'My journal',...row})
+ let afterMail=sessionStorage.getItem('journal-mail-connect')==='yes'
+ sessionStorage.removeItem('journal-mail-connect')
+ if(access==='creator'&&user.email===sender&&afterMail)gmailToken=checked(await client.auth.getSession()).session?.provider_token||''
+ mount({afterMail,mailReady:!!gmailToken,clock:status,creator:access==='creator',owner:uid,token:'cloud',name:user.user_metadata?.full_name||user.email?.split('@')[0]||'My journal',...row})
 }
 form.onsubmit=e=>{
  e.preventDefault()
@@ -96,14 +167,14 @@ await run(async()=>{
    throw Error('Please sign in through Google with a verified @gmail.com address.')
   }
   const access=checked(await client.rpc('journal_access'))
-  if(!['creator','member'].includes(access)){
-   notice.textContent='This account needs approval. Request access by email or use guest mode.'
+  if(access==='pending'){
+   notice.textContent='No active access. If your trial expired, request paid approval. You can also continue as a guest.'
    let remove=document.createElement('button');remove.textContent='Delete my existing profile'
    remove.onclick=()=>{let phrase=prompt('Permanently remove your account, email, journal and photos? This cannot be undone. Type DELETE MY JOURNAL to confirm.');if(phrase==='DELETE MY JOURNAL')run(()=>erase(session.user.id,phrase))}
    notice.after(remove)
    return
   }
-  await openJournal(session.user,access)
+  if(['member','creator'].includes(access))await openJournal(session.user,access);else throw Error('Verify your Google account.')
  }
  else if(/[?#&]error/.test(location.href))notice.textContent='Sign-in failed. Check approval for this Gmail address or try again.'
 })
