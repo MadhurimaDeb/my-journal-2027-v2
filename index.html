@@ -91,6 +91,29 @@ input,textarea,select{min-width:0;max-width:100%;font-size:16px}input[type=date]
 #quickNote{width:100%}#quickNote textarea,#f_suggest{min-height:90px}#f_suggest{min-height:220px}
 #workTap{display:flex;align-items:center;gap:5px}#workTap svg{width:16px;height:16px}
 @media(max-width:760px){.mobilebar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.topactions{gap:4px}.topactions button{padding:8px}.startPanel{margin:10px}.top .crumb{flex:auto}.tapGrid .row{flex-wrap:wrap}.tapGrid button{padding:9px}}
+.yearHero,.yearTile{border:1px solid var(--line);border-radius:23px;background:var(--panel);min-width:0;overflow-wrap:anywhere;padding:clamp(14px,2vw,26px)}
+.yearHero{background:radial-gradient(circle at 90% 5%,#f3ca9266,transparent 45%),linear-gradient(120deg,var(--soft),var(--panel));display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.yearHero h1{margin:8px 0 16px;font:clamp(30px,4vw,56px)/1.07 Georgia,serif;letter-spacing:-.04em}
+.yearTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin:18px 0}
+.yearTiles .yearTile{background:linear-gradient(150deg,color-mix(in srgb,var(--paint) 9%,var(--panel)),var(--panel));border-top:4px solid var(--paint);transition:transform .2s}
+@media(hover:hover){.yearTiles .yearTile:hover{transform:translateY(-3px)}}
+.tileHead,.pieRow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.pieRow{justify-content:flex-start;margin:0}.pieRow h3{margin:0}.pieRow p,.yearTile p{margin:4px 0;color:var(--muted);font-size:13px}
+.wheel{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--paint) var(--p),var(--line) 0);animation:rise .5s both}
+.wheel strong{background:var(--panel);display:grid;place-items:center;border-radius:50%;width:70px;height:70px;font-size:19px}
+.stickerCount{color:var(--paint);font:bold 46px Georgia,serif}
+.mosaicScroll{max-width:100%;overflow:auto;margin-top:14px;max-height:430px}
+.mosaic{display:grid;grid-template-columns:136px repeat(var(--cols),minmax(18px,1fr));align-items:center;gap:4px;font-size:12px}
+.mosaic>span,.mosaic>b{position:sticky;left:0;background:var(--panel);padding:6px 4px;z-index:1}
+.mosaic>button{min-width:0;min-height:0;padding:0;aspect-ratio:1;width:100%;font-size:10px;border-radius:5px;transition:transform .16s}
+.mosaic>button:hover{transform:scale(1.12);border-color:var(--ink)}
+.monthPick{gap:5px}.monthPick button{flex:1;padding:7px 9px}
+.linePlot{padding:10px 0;font-size:13px}.linePlot svg{display:block}.linePlot input{accent-color:var(--paint);padding:0;cursor:ew-resize}
+.linePlot output{display:block;color:var(--paint);font-weight:650}.noPlot{margin:14px 0;padding:20px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.dose{padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:8px}.dose .tiny{margin:6px 0}.quickGroup details{margin:8px 0}.quickGroup summary{cursor:pointer}
+@media(max-width:760px){.mosaic{grid-template-columns:100px repeat(var(--cols),24px)}.yearHero .wheel{width:74px;height:74px}.yearHero .wheel strong{width:56px;height:56px;font-size:15px}}
+.quilt{margin:16px 0}.quilt select{max-width:min(100%,260px)}.pixelLine{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.pixelScroll{flex:1 1 540px;min-width:0;overflow-x:auto}.pixels{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(10px,1fr);gap:3px;min-width:690px}.pixels button{width:100%;padding:0;min-height:0;aspect-ratio:1;border-radius:4px}.pixels button:hover{border-color:var(--ink)}
+@media(max-width:760px){.pixels{min-width:0;grid-template-rows:repeat(14,1fr);grid-auto-columns:minmax(0,1fr);gap:2px}.quilt .pixelScroll{overflow:visible}.yearTiles .pieRow{flex-wrap:nowrap}.yearTiles .wheel{flex:none}.yearHero .pieRow{gap:10px}.yearHero{gap:12px}}
 </style></head><body><div class="welcome" aria-hidden="true"><div class="folio"><i></i><i></i><b>J</b></div><strong>My Journal</strong><small>One day at a time</small></div><div id="app"></div><div id="modalroot"></div><div id="toastroot"></div><script type="text/plain" id="main">
 'use strict';
 const IS_OFFLINE=true;const IS_DESKTOP=true;const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);const dateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'});const weekdayFormatter=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Asia/Kolkata'});const day=(date=new Date())=>dateFormatter.format(date);const parseDay=s=>new Date(s+'T12:00:00+05:30');const today=()=>day();const month=s=>s.slice(0,7);const num=v=>Number(v)||0;const rupee=v=>'₹'+num(v).toLocaleString('en-IN',{maximumFractionDigits:0});const fmtDate=s=>parseDay(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});const weekDay=s=>weekdayFormatter.format(parseDay(s));const nextMonth=(m,n=1)=>{let [y,mo]=m.split('-').map(Number);let d=new Date(Date.UTC(y,mo-1+n,1));return d.toISOString().slice(0,7)};const monthLabel=m=>new Date(m+'-15T00:00:00Z').toLocaleDateString('en-IN',{month:'long',year:'numeric',timeZone:'Asia/Kolkata'});const daysBetween=(a,b)=>Math.round((parseDay(b)-parseDay(a))/864e5);const safeUrl=s=>{try{let u=new URL(s);return /^(https?):$/.test(u.protocol)?esc(u.href):''}catch{return ''}};const icons={today:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18m-14 5 3 3 6-6"/>',calendar:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18"/>',tasks:'<path d="M8 6h13M8 12h13M8 18h13M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',finance:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 15h3"/>',wellness:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',home:'<path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7"/>',garden:'<path d="M12 22V12M12 15C4 15 3 8 3 5c6 0 9 4 9 10zm0-3c0-6 4-9 9-9 0 6-3 9-9 9z"/>',kitchen:'<path d="M4 4v7m4-7v7M4 8h4m-2 3v10M15 3v18m0-18c5 1 5 8 0 9"/>',creative:'<path d="m12 2 2.2 6.8 7.2.1-5.8 4.2 2.1 6.9-5.7-4.2-5.7 4.2 2.1-6.9L2.6 9l7.2-.1z"/>',book:'<path d="M12 5v16M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2z"/>',camera:'<rect x="3" y="6" width="18" height="15" rx="2"/><path d="m8 6 1-3h6l1 3"/><circle cx="12" cy="13" r="3"/>',gallery:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 4 4 4-6 5 7"/>',chart:'<path d="M3 3v18h18M8 17v-6m5 6V7m5 10V4"/>',ai:'<path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3m0-14-3 3m-8 8-3 3"/><circle cx="12" cy="12" r="3"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3 4 0 1 3 3-1 2 3-2 2 2 2-2 4-3-1-1 4h-4l-1-4-3 1-2-4 2-2-2-2 2-3 3 1z"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',plus:'<path d="M12 5v14M5 12h14"/>',moon:'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/>'};const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[k]||icons.creative)+'</svg>';
@@ -122,7 +145,7 @@ function storageStrip(){
 function refreshStorageStrip(){let el=document.getElementById('desktopSaveStrip');if(el)el.innerHTML=storageStrip()}
 let route='today',chosen=today(),calMonth=month(chosen),financeMonth=nextMonth(month(today())),reviewPeriod='month',reviewMonth=month(today()),filterYear=today().slice(0,4),subtabs={},selectedProject=null,locked=!!S.pinHash;
 
-async function save(){
+async function save(){overview.snapshot();
  if(BOOT.guest)return true;
  dirty=true;
  if(saving)return false;
@@ -152,7 +175,7 @@ function routineStats(d){let a=S.routines.filter(r=>activeOn(r,d)),done=a.filter
 function taskRow(r,d){let st=status(r,d);return '<div class="task"><button class="check '+(st==='done'?'checked':'')+'" data-act="routine:'+r.id+':'+(st==='done'?'pending':'done')+'" aria-label="Toggle '+esc(r.title)+'">'+(st==='done'?'✓':'')+'</button><div class="task-title '+st+'">'+esc(r.title)+'<span>'+esc(st==='pending'?'Scheduled':st==='skipped'?'Not required today':st==='done'?'Completed':'Missed')+'</span></div><div class="opts">'+btn(st==='skipped'?'Restore':'Skip today','routine:'+r.id+':'+(st==='skipped'?'pending':'skipped'),'small ghost')+'</div></div>'}
 function todoRow(t){return '<div class="task"><button class="check '+(t.done?'checked':'')+'" data-act="todoToggle:'+t.id+'" aria-label="Toggle task">'+(t.done?'✓':'')+'</button><div class="task-title '+(t.done?'done':'')+'">'+esc(t.text)+'<span>'+esc(t.date?fmtDate(t.date):'Unscheduled')+(!t.done&&daysBetween(t.created,today())>=7?' · Pending over a week':'')+'</span></div>'+(route==='tasks'&&!t.done?btn(t.started?'Pause':'Start','bloom:start:'+t.id,'small'):'')+btn('Edit','todoEdit:'+t.id,'small ghost')+'</div>'}
 function workCard(d){let w=S.work[d],active=w?.start&&!w.end;let label=S.workDays.includes(weekDay(d))?'Office day':weekDay(d)==='Sat'||weekDay(d)==='Sun'?'Weekend':'Flexible / WFH';return card('Work mode','<div class="work-badge"><span class="dot" style="opacity:'+(active?1:.4)+'"></span>'+esc(active?'Workday in progress':label)+'</div><div class="clock">'+(active?esc(w.start)+' – now':w?.end?esc(w.start+' – '+w.end):esc(S.workStart+' – '+S.workEnd))+'</div><p class="sub">'+(active?'Your work block is reserved. You can still add personal plans.':w?.end?'Work session recorded.':'Start or end a work session to update your calendar.')+'</p><div style="margin-top:14px">'+btn(active?'End workday':'Start workday','workToggle','primary')+'</div>','','work')}
-function todayPage(){let d=chosen,stats=routineStats(d),h=Number(new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Kolkata'}).format(new Date())),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';let rs=S.routines.filter(r=>activeOn(r,d)),due=S.todos.filter(t=>!t.done&&(t.date===d)),over=S.todos.filter(t=>!t.done&&daysBetween(t.created,today())>=7);let groups=[...new Set(rs.map(r=>r.group))];let tasks=groups.map(g=>'<div class="sectionlabel">'+esc(g)+'</div>'+rs.filter(r=>r.group===g).map(r=>taskRow(r,d)).join('')).join('');let ev=S.events.filter(e=>e.date===d);let financial=financeCompute(financeMonth);return backupNote()+header(d===today()?g+', '+S.name+'.':fmtDate(d),'Your day, at your own pace.','<div class="row wrap"><button data-act="dayPrev" aria-label="Previous day">‹</button><input style="width:148px" id="chosenDate" type="date" value="'+d+'"><button data-act="dayNext" aria-label="Next day">›</button></div>')+dash.todayContent(d,tasks,due,ev)}
+function todayPage(){let d=chosen,stats=routineStats(d),h=Number(new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Kolkata'}).format(new Date())),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';let rs=S.routines.filter(r=>activeOn(r,d)&&!['done','skipped'].includes(status(r,d))),due=overview.openDue(S.todos,d),over=S.todos.filter(t=>!t.done&&daysBetween(t.created,today())>=7);let groups=[...new Set(rs.map(r=>r.group))];let tasks=groups.map(g=>'<div class="sectionlabel">'+esc(g)+'</div>'+rs.filter(r=>r.group===g).map(r=>taskRow(r,d)).join('')).join('');let ev=overview.openDue(S.events,d);let financial=financeCompute(financeMonth);return backupNote()+header(d===today()?g+', '+S.name+'.':fmtDate(d),'Your day, at your own pace.','<div class="row wrap"><button data-act="dayPrev" aria-label="Previous day">‹</button><input style="width:148px" id="chosenDate" type="date" value="'+d+'"><button data-act="dayNext" aria-label="Next day">›</button></div>')+dash.todayContent(d,tasks,due,ev)}
 function calendarPage(){let [y,m]=calMonth.split('-').map(Number),first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),space=(first+6)%7;let html=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<div class="weekday">'+x+'</div>').join('');html+='<div class="calday blank"></div>'.repeat(space);for(let i=1;i<=n;i++){let d=calMonth+'-'+String(i).padStart(2,'0'),ev=S.events.filter(e=>e.date===d),w=S.work[d];html+='<button class="calday '+(d===today()?'today ':'')+(d===chosen?'sel':'')+'" data-act="selectDate:'+d+'"><strong>'+i+'</strong>'+(w?.start?'<small>Work '+esc(w.start)+'</small>':'')+ev.slice(0,2).map(e=>'<small>'+(e.done?'✓ ':'')+esc(e.title)+'</small>').join('')+'</button>'}let events=S.events.filter(e=>e.date===chosen),w=S.work[chosen];return header('Calendar','Your work and personal plans, together.')+'<div class="dashboard"><div>'+card(monthLabel(calMonth),'<div class="calendar">'+html+'</div>', '<div class="row">'+btn('‹','calPrev','small')+btn('Today','calToday','small')+btn('›','calNext','small')+'</div>')+'</div><div class="stack">'+card(fmtDate(chosen),(w?'<div class="banner">Work '+esc(w.start)+' – '+esc(w.end||'ongoing')+'</div>':'')+(events.length?events.map(e=>'<div class="listrow"><div class="detail"><strong>'+esc(e.title)+'</strong><div class="tiny">'+esc(e.time||'All day')+'</div></div>'+btn(e.done?'Undo':'Done','bloom:event:'+e.id,'small')+btn('Edit','eventEdit:'+e.id,'small')+btn('Remove','eventDelete:'+e.id,'small ghost')+'</div>').join(''):empty('No personal events.')),'<div class="row wrap">'+(events.some(e=>e.office)?'':btn('+ Office day','bloom:office','small'))+btn('+ Plan','eventAdd','small')+'</div>')+'</div></div>'}
 function tasksPage(){let open=S.todos.filter(t=>!t.done&&!t.started),started=S.todos.filter(t=>!t.done&&t.started),done=S.todos.filter(t=>t.done);return header('Universal list','One place for things to do, buy and remember.',btn('Add item','todoAdd','primary'))+'<div class="grid">'+card('In progress · '+started.length,started.map(todoRow).join('')||empty('Choose Start on an open task.'))+card('Open · '+open.length,open.length?open.map(todoRow).join(''):empty('Your list is clear.'))+card('Completed · '+done.length,done.length?done.map(todoRow).join(''):empty('Completed items will appear here.'))+'</div>'}
 function financeSettings(m){let revisions=(S.finance.revisions||[]).filter(x=>x.from<=m).sort((a,b)=>a.from.localeCompare(b.from));let base=revisions.length?revisions.at(-1).settings:S.finance.settings;return {...base,...(S.finance.months[m]?.settings||{})}}function cardAllocation(m){let total=0;for(const c of S.finance.cards){for(const statement of c.statements||[]){if(statement.month===m)total+=num(statement.amount)}if(c.unbilledMonth===m)total+=num(c.unbilled)}return total}
@@ -281,7 +304,7 @@ function settingsPage(){
  '</div></div>'
 }
 function customPage(id){let c=S.custom.find(c=>c.id===id);if(!c)return empty('Dashboard not found.');return header(c.title,c.description||'Your custom dashboard.',btn('Add record','customRecord:'+c.id,'primary'))+card(c.title,c.records.length?'<div class="tablewrap"><table><thead><tr>'+c.fields.map(f=>'<th>'+esc(f.label)+'</th>').join('')+'<th></th></tr></thead><tbody>'+c.records.map(r=>'<tr>'+c.fields.map(f=>'<td>'+esc(r[f.key]??'')+'</td>').join('')+'<td>'+btn('Edit','customRecord:'+c.id+':'+r.id,'small')+'</td></tr>').join('')+'</tbody></table></div>':empty('Add your first record.'),btn('Edit dashboard','customEdit:'+c.id,'small'))}
-let lastSection='',navOffset=0;function render(){if(dash.welcome()){dash.setup(true);return}navOffset=$('sidebar')?.scrollTop??navOffset;theme();if(locked){$('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:20px"><div class="card" style="width:min(100%,390px);padding:30px"><div class="mark" style="margin-bottom:16px">✿</div><h1 style="font-size:30px">'+esc(S.title)+'</h1><p style="margin:10px 0 20px">Enter your six-digit PIN.</p><form id="unlock"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required><button class="primary" style="width:100%;margin-top:12px">Unlock</button><button type="button" data-act="leaveAccount">Log out</button></form></div></div>';$('unlock').onsubmit=async e=>{e.preventDefault();if(await hash(new FormData(e.currentTarget).get('pin'))===S.pinHash){locked=false;render()}else toast('Incorrect PIN')};return}let pages={care:care.page,recipes:bloom.book,atlas:planner.dashboard,trips:planner.trips,today:todayPage,calendar:calendarPage,tasks:tasksPage,finance:financePage,wellness:wellnessPage,home:homePage,garden:gardenPage,kitchen:kitchenPage,creative:creativePage,wardrobe:()=>listPage('Wardrobe','Only catalogue what is useful to you.','wardrobe','wardrobe',['category','fit','desc']),learning:learningPage,creator:creatorPage,bucket:bucketPage,vision:()=>galleryPage('vision'),memories:()=>galleryPage('memories'),reviews:reviewPage,assistant:assistantPage,settings:settingsPage};let label=route==='atlas'?'Portfolio & ledger':navGroups.flatMap(g=>g[1]).find(x=>x[0]===route)?.[1]||S.custom.find(c=>'custom:'+c.id===route)?.title||'Journal';let content=route.startsWith('custom:')?customPage(route.slice(7)):(pages[route]||todayPage)();$('app').innerHTML='<div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="mark">✿</div><div><strong>'+esc(S.title)+'</strong><div class="tiny">Your personal space</div></div></div>'+nav()+'<div class="sidebottom" id="desktopSaveStrip" aria-live="polite">'+storageStrip()+'</div></aside><main class="main"><div class="top"><div class="crumb"><button class="hamburger ghost" data-act="menu" aria-label="Open navigation">'+icon('menu')+'</button><span>'+esc(label)+'</span></div><div class="topactions">'+dash.workButton()+'<button class="desktoponly"  data-act="mode">'+(S.mode==='creative'?'Everyday mode':'Creative mode')+'</button><button data-act="'+(route==='calendar'?'eventAdd':'todoAdd')+'">'+(route==='calendar'?'＋ New plan':'＋ Quick add')+'</button>'+(S.pinHash?'<button data-act="pinLock" aria-label="Lock">Lock</button>':'')+'</div></div>'+bloom.ribbon()+content+'</main><div class="mobilebar">'+dash.mobile()+'</div></div>';if($('sidebar'))$('sidebar').scrollTop=navOffset;let dt=$('chosenDate');if(dt)dt.onchange=()=>{chosen=dt.value||today();render()};let gy=$('galleryYear');if(gy)gy.onchange=()=>{filterYear=gy.value;render()};let q=$('quickTask');if(q)q.onsubmit=e=>{e.preventDefault();let text=new FormData(q).get('text').trim();if(text)update(()=>S.todos.push({id:uid(),text,date:chosen,created:today(),done:false}))};if(route!==lastSection){document.querySelector('.main')?.classList.add('arrive');lastSection=route}bindMoneyForms();bloom.bind();care.bind();dash.bind()}
+let lastSection='',navOffset=0;function render(){if(dash.welcome()){dash.setup(true);return}navOffset=$('sidebar')?.scrollTop??navOffset;theme();if(locked){$('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:20px"><div class="card" style="width:min(100%,390px);padding:30px"><div class="mark" style="margin-bottom:16px">✿</div><h1 style="font-size:30px">'+esc(S.title)+'</h1><p style="margin:10px 0 20px">Enter your six-digit PIN.</p><form id="unlock"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required><button class="primary" style="width:100%;margin-top:12px">Unlock</button><button type="button" data-act="leaveAccount">Log out</button></form></div></div>';$('unlock').onsubmit=async e=>{e.preventDefault();if(await hash(new FormData(e.currentTarget).get('pin'))===S.pinHash){locked=false;render()}else toast('Incorrect PIN')};return}let pages={overview:overview.page,care:care.page,recipes:bloom.book,atlas:planner.dashboard,trips:planner.trips,today:todayPage,calendar:calendarPage,tasks:tasksPage,finance:financePage,wellness:wellnessPage,home:homePage,garden:gardenPage,kitchen:kitchenPage,creative:creativePage,wardrobe:()=>listPage('Wardrobe','Only catalogue what is useful to you.','wardrobe','wardrobe',['category','fit','desc']),learning:learningPage,creator:creatorPage,bucket:bucketPage,vision:()=>galleryPage('vision'),memories:()=>galleryPage('memories'),reviews:reviewPage,assistant:assistantPage,settings:settingsPage};let label=route==='overview'?'Year dashboard':route==='atlas'?'Portfolio & ledger':navGroups.flatMap(g=>g[1]).find(x=>x[0]===route)?.[1]||S.custom.find(c=>'custom:'+c.id===route)?.title||'Journal';let content=route.startsWith('custom:')?customPage(route.slice(7)):(pages[route]||todayPage)();$('app').innerHTML='<div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="mark">✿</div><div><strong>'+esc(S.title)+'</strong><div class="tiny">Your personal space</div></div></div>'+nav()+'<div class="sidebottom" id="desktopSaveStrip" aria-live="polite">'+storageStrip()+'</div></aside><main class="main"><div class="top"><div class="crumb"><button class="hamburger ghost" data-act="menu" aria-label="Open navigation">'+icon('menu')+'</button><span>'+esc(label)+'</span></div><div class="topactions">'+dash.workButton()+'<button class="desktoponly"  data-act="mode">'+(S.mode==='creative'?'Everyday mode':'Creative mode')+'</button><button data-act="'+(route==='calendar'?'eventAdd':'todoAdd')+'">'+(route==='calendar'?'＋ New plan':'＋ Quick add')+'</button>'+(S.pinHash?'<button data-act="pinLock" aria-label="Lock">Lock</button>':'')+'</div></div>'+bloom.ribbon()+content+'</main><div class="mobilebar">'+dash.mobile()+'</div></div>';if($('sidebar'))$('sidebar').scrollTop=navOffset;let dt=$('chosenDate');if(dt)dt.onchange=()=>{chosen=dt.value||today();render()};let gy=$('galleryYear');if(gy)gy.onchange=()=>{filterYear=gy.value;render()};let q=$('quickTask');if(q)q.onsubmit=e=>{e.preventDefault();let text=new FormData(q).get('text').trim();if(text)update(()=>S.todos.push({id:uid(),text,date:chosen,created:today(),done:false}))};if(route!==lastSection){document.querySelector('.main')?.classList.add('arrive');lastSection=route}bindMoneyForms();bloom.bind();care.bind();dash.bind();overview.bind()}
 async function hash(s){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
 function backedUp(){S.lastBackup=today();save();render()}
 function download(content,name){let f=new File([content],name,{type:'application/json'});if(navigator.maxTouchPoints>1&&navigator.canShare?.({files:[f]})){navigator.share({files:[f]}).then(backedUp).catch(()=>toast('Backup not saved. Please try again.'));return}let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);if(window.prompt("After checking Downloads, type YES to mark this backup as saved.")==="YES")backedUp()}
@@ -329,7 +352,7 @@ function desktopBackup(){
  try{let r=desktopRequest('/api/backup','POST',{});backupProblem=r.warning||'';render();toast(r.warning||'Database backup created: '+r.name)}
  catch(e){backupProblem=e.message;render();toast('Backup failed: '+e.message)}
 }
-function handle(act){if(act.startsWith('tap:'))return dash.handle(...act.split(':').slice(1));if(act.startsWith('care:'))return care.handle(...act.split(':').slice(1));if(act.startsWith('bloom:'))return bloom.handle(...act.split(':').slice(1));if(act.startsWith("atlas:"))return planner.handle(...act.split(":").slice(1));let [a,id,id2]=act.split(':');
+function handle(act){if(act.startsWith('yr:'))return overview.handle(...act.split(':').slice(1));if(act.startsWith('tap:'))return dash.handle(...act.split(':').slice(1));if(act.startsWith('care:'))return care.handle(...act.split(':').slice(1));if(act.startsWith('bloom:'))return bloom.handle(...act.split(':').slice(1));if(act.startsWith("atlas:"))return planner.handle(...act.split(":").slice(1));let [a,id,id2]=act.split(':');
 if(a==='leaveAccount'){leaveJournal();return}if(a==='desktopRetry'){save();return}
 if(a==='desktopBackup'){desktopBackup();return}
 if(a==='desktopSecondary'){if(confirm('Create a dedicated backup folder inside the location you choose? The copies include private journal data. If you choose a synced folder, the backups may be uploaded by your sync provider.')){try{let r=desktopRequest('/api/secondary-folder','POST',{});backupProblem='';render();toast('Secondary backup location configured.')}catch(e){render();toast(e.message)}}return}
@@ -433,7 +456,7 @@ function exercise(){
 }
 function dayPanel(){
  let x=log(date),p=profile(),s=sleep(x),c=level(x.smokes)
- return '<div class="agrid">'+card('Daily check-in','<div class="lifeTiles">'+[['Sleep',s==null?'—':s+' h'],['Happiness',x.mood?x.mood+' / 5':'—'],['Food',x.food||'Unlogged'],['Meals',has(x.intake)?x.intake+' kcal':'—'],['Cigarettes',has(x.smokes)?x.smokes+(c==='high'?' · Red alert':c==='watch'?' · Yellow alert':c==='free'?' · Smoke-free':''):'—',c],['Alcohol',has(x.drinks)?+x.drinks?x.drinks+' drinks':'Alcohol-free':'—']].map(([name,val,cls])=>'<div class="'+(cls||'')+'"><small>'+name+'</small><strong>'+esc(val)+'</strong></div>').join('')+'</div>'+row('Calorie log',(x.mealLog||[]).map(i=>i.title+' '+i.amount+' kcal').join(' · '),b('+ Food','calories'))+row('Sleep schedule',x.bed&&x.wake?x.bed+' → '+x.wake:'Enter bedtime and wake time')+row(x.medicineName||p.med||'Medicine',(x.medicine||'Unlogged')+(x.medTime?' · '+x.medTime:''),b('Log','medicine'))+row('Meals',x.food||'Unlogged',b(x.food==='Cheat day'?'Undo cheat day':'Cheat day','cheat'))+(p.cycle==='On'?row('Cycle',cycle(date)+' · '+(x.symptom||'No symptoms logged')):'')+row('Weight',x.weight?x.weight+' kg':'—')+'<p>'+esc(x.notes)+'</p>',b('Edit day','log','primary'))+
+ return '<div class="agrid">'+card('Daily check-in','<div class="lifeTiles">'+[['Sleep',s==null?'—':s+' h'],['Happiness',x.mood?x.mood+' / 5':'—'],['Food',x.food||'Unlogged'],['Meals',has(x.intake)?x.intake+' kcal':'—'],['Cigarettes',has(x.smokes)?x.smokes+(c==='high'?' · Red alert':c==='watch'?' · Yellow alert':c==='free'?' · Smoke-free':''):'—',c],['Alcohol',has(x.drinks)?+x.drinks?x.drinks+' drinks':'Alcohol-free':'—']].map(([name,val,cls])=>'<div class="'+(cls||'')+'"><small>'+name+'</small><strong>'+esc(val)+'</strong></div>').join('')+'</div>'+row('Calorie log',(x.mealLog||[]).map(i=>i.title+' '+i.amount+' kcal').join(' · '),b('+ Food','calories'))+row('Sleep schedule',x.bed&&x.wake?x.bed+' → '+x.wake:'Enter bedtime and wake time')+row('Meals',x.food||'Unlogged',b(x.food==='Cheat day'?'Undo cheat day':'Cheat day','cheat'))+(p.cycle==='On'?row('Cycle',cycle(date)+' · '+(x.symptom||'No symptoms logged')):'')+row('Weight',x.weight?x.weight+' kg':'—')+'<p>'+esc(x.notes)+'</p>',b('Edit day','log','primary'))+
  card('Little rituals',checks().map(([k,label])=>{let v=metricValue(k,date);return row(label,v===null?'Unlogged':v?'Done':'Skipped',k==='journal'&&S.journal[date]?.note?.trim()?b('Read','write'):b(v===1?'Undo':'Done','mark:'+k)+b(v===0?'Clear':'Skip','skip:'+k))}).join('')+numeric().map(t=>row(t.title,x[t.id]||'—',b('Log','number:'+t.id))).join('')+row('Journal',S.journal[date]?.note?.trim()?'Entry saved':'Write a few lines',b('Write','write')),b('+ Tracker','custom'))+'</div>'
 }
 function page(){
@@ -530,7 +553,7 @@ function summary(label,items){
  return '<div class="bstat"><b>'+esc(label)+'</b> <span>'+count+' / '+items.length+(items.length?' · '+Math.round(count/items.length*100)+'%':'')+'</span>'+progress(count,items.length)+'</div>'
 }
 function ribbon(){
- let d=chosen,title='',body='',rows='',tools='',count=0
+ let d=chosen,title='',body='',rows='',tools='',count=0;if(route==='overview')return ''
  const stat=(label,items)=>body+=summary(label,items)
  const info=(value,desc)=>body+='<div class="vnumber">'+esc(value)+'</div><div class="tiny">'+esc(desc)+'</div>'
  const list=(items,html)=>{count+=items.length;rows+=items.map(html).join('')}
@@ -538,10 +561,10 @@ function ribbon(){
  const rituals=date=>S.routines.filter(r=>activeOn(r,date)&&status(r,date)!=='skipped').map(r=>({title:r.title,done:status(r,date)==='done'}))
  if(route==='today'){
  title=fmtDate(d)
- let tasks=S.todos.filter(x=>x.date===d),r=rituals(d)
+ let tasks=S.todos.filter(x=>overview.pastDue(x,d)),r=rituals(d)
  if(dash.daily('tasks'))stat('Tasks',tasks);if(dash.daily('wellness'))stat('Routines',r)
- if(dash.daily('tasks'))list(tasks.filter(x=>!x.done),todoRow)
- if(dash.daily('wellness'))list(r.filter(x=>!x.done),simple)
+ 
+ 
  tools=button('Reset days','resets')+('speechSynthesis' in window?button('Listen to summary','listen'):'')
  }else if(route==='calendar'){
  title=monthLabel(calMonth)
@@ -925,12 +948,12 @@ const log=d=>S.care?.days?.[d]||{}
 const record=d=>{S.care??={};S.care.days??={};return S.care.days[d]??={}}
 const prof=()=>S.care?.profile||{}
 function nav(){
- let morning=[['today','Today','today'],...all().filter(a=>daily(a[0]))]
+ let morning=[['overview','Dashboard','chart'],['today','Today','today'],...all().filter(a=>daily(a[0]))]
  let groups=[['Daily life',morning],...navGroups.map(([title,items])=>[title==='Daily life'?'More views':title,items.filter(a=>a[0]==='settings'||a[0]!=='today'&&shown(a[0])&&!daily(a[0]))])]
  return groups.filter(a=>a[1].length).map(([title,items])=>'<div class="navgroup">'+title+'</div>'+items.map(navLink).join('')).join('')+S.custom.map(c=>navLink(['custom:'+c.id,c.title,'creative'])).join('')
 }
 function mobile(){
- let list=[['today','Today','today'],...all().filter(a=>daily(a[0])).slice(0,3),['settings','More','menu']]
+ let list=[['today','Today','today'],['overview','Year','chart'],...all().filter(a=>daily(a[0])).slice(0,2),['settings','More','menu']]
  return list.map(([k,n,ic])=>'<button '+(k==='settings'?'data-act="menu"':'data-go="'+k+'"')+' class="'+(route===k?'active':'')+'">'+icon(ic)+esc(({care:'Habits',wellness:'Routines',tasks:'List'})[k]||n)+'</button>').join('')
 }
 const check=(name,label,on)=>'<label class="pick"><input type="checkbox" name="'+name+'" '+(on?'checked':'')+'>'+esc(label)+'</label>'
@@ -965,7 +988,7 @@ function setup(first){
  S.name=d.nickname.trim();S.workStart=d.start;S.workEnd=d.end
  S.care??={};S.care.profile={...p,...Object.fromEntries(['gender','cycle','length','height','weight','mode','goal','med'].map(k=>[k,d[k]]))}
  if(first){S.todos=[];S.projects=[];S.goals=[];S.hobbies=[];S.bucket=[];S.learning=[];S.routines=S.routines.filter(r=>!['Water plants as needed','Plan meals and groceries','Review household budget'].includes(r.title))}
- welcome=false;step=0;route='today';chosen=today();subtabs.training=d.mode;save();render();window.scrollTo(0,0)
+ welcome=false;step=0;route=first?overview.landing():'today';chosen=today();subtabs.training=d.mode;save();render();window.scrollTo(0,0)
  }
  draw()
 }
@@ -1038,7 +1061,7 @@ function recover(){
  }else synced()
  }catch{}
 }
-function fieldGroup(title,html){return '<div class="quickGroup"><b>'+title+'</b><div class="row wrap">'+html+'</div></div>'}
+function fieldGroup(title,html){if(!html)return '';return '<div class="quickGroup"><b>'+title+'</b><div class="row wrap">'+html+'</div></div>'}
 function radio(label,k,opts,value){
  return fieldGroup(label,opts.map(v=>'<label class="pill"><input type="radio" name="tap_'+k+'" value="'+esc(v)+'" '+(String(value)===String(v)?'checked':'')+'>'+esc(v)+'</label>').join(''))
 }
@@ -1051,25 +1074,25 @@ function quick(d,allControls=false){
  if(enabled('smokes'))out+=fieldGroup(cigarette+' Cigarettes',click('−','minus')+'<strong class="smokeCount '+c+'">'+esc(x.smokes||'—')+(c==='high'?' · Red alert':c==='watch'?' · Yellow alert':'')+'</strong>'+click('+','plus','primary')+click('Smoke-free','zero'))
  if(enabled('drinks'))out+=radio('Alcohol · drinks','drinks',['0','1','2','3','4','5'],x.drinks)+(num(x.drinks)>=5?fieldGroup('Total '+esc(x.drinks),click('− Drink','less')+click('+ Drink','more')):'')
  if(enabled('mood'))out+=radio('Happiness','mood',[1,2,3,4,5],x.mood)+radio('Energy','energy',['Low','Steady','High'],x.energy)
- if(enabled('medicine'))out+=radio(esc(p.med||'Medicine')+(x.medTime?' · '+esc(x.medTime):''),'medicine',['Taken','Missed','Not due'],x.medicine)
+ if(enabled('medicine'))out+=overview.medicine(d,allControls)
  if(enabled('period')&&p.cycle==='On')out+=radio('Period','period',['Start','Bleeding','No bleeding'],x.period)+radio('Symptoms','symptom',['None','Cramps','Fatigue','Other'],x.symptom)
- if(enabled('ritual'))out+=fieldGroup('Daily care',[['skin','Skincare'],['body','Body care'],...(S.care?.custom||[]).filter(t=>t.kind!=='Number').map(t=>[t.id,t.title])].map(([k,n])=>click((x[k]?'✓ ':'')+n,'check:'+k,x[k]?'primary':'small')).join(''))+(S.care?.custom||[]).filter(t=>t.kind==='Number').map(t=>fieldGroup(esc(t.title),click('−','subtract:'+t.id)+esc(x[t.id]??0)+click('+','add:'+t.id))).join('')
+ if(enabled('ritual'))out+=fieldGroup('Daily care',[['skin','Skincare'],['body','Body care'],...(S.care?.custom||[]).filter(t=>t.kind!=='Number').map(t=>[t.id,t.title])].filter(([k])=>allControls||x[k]!==1).map(([k,n])=>click((x[k]?'✓ ':'')+n,'check:'+k,x[k]?'primary':'small')).join(''))+(S.care?.custom||[]).filter(t=>t.kind==='Number').map(t=>fieldGroup(esc(t.title),click('−','subtract:'+t.id)+esc(x[t.id]??0)+click('+','add:'+t.id))).join('')
  if(enabled('exercise')){
  let target=p.plan?.find(a=>a.day===weekDay(d)),mode=x.quickMode||target?.mode||p.mode||'Walking',goal=target?.minutes||15
  let done=(x.workouts||[]).reduce((a,w)=>a+num(w.minutes),0)
- out+=radio('Workout · '+done+' min logged','quickMode',options,mode)+fieldGroup(target?esc(target.exercise)+' · '+goal+' min':'Quick session', [...new Set([goal,10,20,30])].map(n=>click('+ '+n+' min','move:'+n)).join('')+(x.workouts?.at(-1)?.quick?click('Undo','unmove'):''))
+ if(allControls||!target||done<goal)out+=radio('Workout · '+done+' min logged','quickMode',options,mode)+fieldGroup(target?esc(target.exercise)+' · '+goal+' min':'Quick session', [...new Set([goal,10,20,30])].map(n=>click('+ '+n+' min','move:'+n)).join('')+(x.workouts?.at(-1)?.quick?click('Undo','unmove'):''))
  }
  if(enabled('food'))out+=fieldGroup('Food · '+num(x.intake)+' kcal','<form id="quickCalories" class="row"><input aria-label="Calories to add" required min="0" max="100000" type="number" placeholder="kcal"><button>Add</button></form>')
- if(enabled('note'))out+=fieldGroup('Journal','<form id="quickNote"><textarea aria-label="Daily journal" placeholder="A line about today…">'+esc(S.journal[d]?.note)+'</textarea><button>Save note</button></form>')
+ if(enabled('note')&&(allControls||!S.journal[d]?.note?.trim()))out+=fieldGroup('Journal','<form id="quickNote"><textarea aria-label="Daily journal" placeholder="A line about today…">'+esc(S.journal[d]?.note)+'</textarea><button>Save note</button></form>')
  return out?card('Daily taps','<div class="tapGrid" data-logday="'+d+'">'+out+'</div>',allControls?'':click('Customise','setup')):''
 }
 function todayContent(d,tasks,due,ev){
  let list= daily('tasks')?card('To do',due.map(todoRow).join('')||empty('No unfinished tasks for this date.'),goBtn('All tasks','tasks')):''
- let cal=daily('calendar')?card('Plans',ev.map(e=>'<div class="arow"><div>'+esc(e.title)+' · '+esc(e.time||'All day')+'</div>'+btn(e.done?'Undo':'Done','bloom:event:'+e.id,'small')+'</div>').join('')||empty('No plans for this date.'),goBtn('Calendar','calendar')):''
+ let cal=daily('calendar')?card('Plans',ev.map(e=>'<div class="arow"><div>'+(e.date<d?fmtDate(e.date)+' · ':'')+esc(e.title)+' · '+esc(e.time||'All day')+'</div>'+btn(e.done?'Undo':'Done','bloom:event:'+e.id,'small')+'</div>').join('')||empty('No plans for this date.'),goBtn('Calendar','calendar')):''
  let routines=daily('wellness')?card('Daily routines',tasks||empty('No scheduled routines.'),btn('Manage','routines','small')):''
  let money=daily('finance')?dailyFinanceCard(d):''
- return (d===today()?'<div class="arow"><span id="atlasClock">'+time(stamp())+' IST</span>'+(daily('finance')?btn('+ Entry','atlas:ledger','small'):'')+'</div>'+(daily('work')?workPanel(d):''):'')+
- (daily('care')&&d<=today()?quick(d):'')+'<div class="agrid"><div>'+list+cal+'</div><div>'+routines+'</div></div>'+money+(daily('wellness')?btn('Daily summary','closure'):'')+click('Choose Today sections','setup')
+ return overview.office(d)+(d===today()?'<div class="arow"><span id="atlasClock">'+time(stamp())+' IST</span>'+(daily('finance')?btn('+ Entry','atlas:ledger','small'):'')+'</div>'+(daily('work')?workPanel(d):''):'')+
+ (daily('care')&&d<=today()?quick(d):'')+'<div class="agrid"><div>'+list+cal+overview.learning(d)+'</div><div>'+routines+'</div></div>'+money+(daily('wellness')?btn('Daily summary','closure'):'')+click('Choose Today sections','setup')
 }
 function body(d){
  let p=prof(),latest=Object.keys(S.care?.days||{}).filter(k=>k<=d&&log(k).weight).sort().pop(),weight=latest?log(latest).weight:p.weight
@@ -1123,7 +1146,7 @@ function handle(k,id,delta){
  if(k==='work'){
  let w=work(),dateNow=today(),old=S.work[dateNow]
  if(!w&&old?.end&&!confirm('Replace today’s finished work session?'))return
- update(()=>{if(w){w.end=time(now);w.ended=now}else S.work[dateNow]={start:time(now),started:now,finish:now+dur(S.workStart,S.workEnd),end:null}})
+ update(()=>{if(w){w.end=time(now);w.ended=now}else{S.work[dateNow]={start:time(now),started:now,finish:now+dur(S.workStart,S.workEnd),end:null};S.events.filter(e=>e.date===dateNow&&e.office&&!e.done).forEach(e=>{e.done=true;e.completed=dateNow})}})
  toast(w?'Work ended at '+time(now)+' IST':'Work started · finish '+time(work().finish)+' IST')
  return
  }
@@ -1162,7 +1185,168 @@ function bind(){
 return {synced,welcome:()=>welcome,nav,shown,daily,mobile,setup,workButton,todayContent,handle,quick,bind,coach,recover,readGoals,time,dur,sleepAction}
 })()
 
-dash.recover();render();
+const overview=(()=>{
+ const arr=k=>S[k]||[],sum=(a,f)=>a.reduce((s,x)=>s+num(f(x)),0),days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+ const colors=['#4f836f','#d17b62','#937ab4','#45849c','#be8950','#bb6787']
+ const open=(label,k)=>goBtn(label,k)
+ const btnY=(label,command)=>btn(label,'yr:'+command,'small')
+ const log=d=>S.care?.days?.[d]||{}
+ const current=()=>Number(today().slice(0,4))
+ let year=current(),selected='',metric='weight',habit=0
+ function landing(){return typeof window.matchMedia==='function'&&!(window.matchMedia('(max-width: 699px)').matches||window.matchMedia('(max-height: 500px) and (pointer: coarse)').matches)?'overview':'today'}
+ function snapshot(){
+ let h=S.historyChart??={},d=today(),p=S.care?.profile||{},cap=Math.round(sum(arr('assets'),x=>x.amount)*100)/100
+ let values={capital:cap,height:num(p.height),profileWeight:num(p.weight)}
+ for(let [k,v] of Object.entries(values)){
+ let series=h[k]??={},keys=Object.keys(series).sort()
+ if(!v&&(!keys.length||k!=='capital'))continue
+ if(series[keys.at(-1)]!==v)series[d]=v
+ }
+ }
+ const pastDue=(x,d)=>!!x.date&&x.date<=d&&(!x.done||x.date===d||x.completed===d)
+ const openDue=(items,d)=>items.filter(x=>x.date&&x.date<=d&&!x.done).sort((a,b)=>a.date.localeCompare(b.date))
+ function office(d){
+ let plans=S.events.filter(e=>e.date===d&&(e.office||/\boffice\b/i.test(e.title)))
+ if(!plans.length||plans.every(e=>e.done)||d!==today()||!dash.daily('calendar'))return ''
+ return '<div class="shift"><strong>Today is your office day.</strong>'+(S.work[d]?.start?'Logged in at '+esc(S.work[d].start)+' IST':dash.daily('work')?'Tap Work mode when you’re ready. '+btn('Start work','tap:work','primary'):'')+'</div>'
+ }
+ function learning(d){
+ if(!dash.shown('learning'))return ''
+ let items=S.learning.flatMap(c=>openDue(c.steps||[],d).map(s=>'<div class="arow"><div>'+esc(c.title+' · '+s.title)+'<div class="tiny">'+fmtDate(s.date)+'</div></div>'+btn('Done','atlas:toggle:'+c.id+':'+s.id,'small')+'</div>'))
+ return items.length?card('Learning due',items.join('')):''
+ }
+ function meds(){return S.medicines??(S.care?.profile?.med?[{id:'original',name:S.care.profile.med,from:S.start,days,slots:[''],meal:'As recorded'}]:[])}
+ function doses(d){
+ return meds().filter(m=>!m.archived&&m.from<=d&&(!m.until||m.until>=d)&&m.days.includes(weekDay(d))&&(m.freq!=='Alternate days'||daysBetween(m.from,d)%2===0)).flatMap(m=>m.slots.map(t=>{
+ let key=m.id+'_'+t.replace(':',''),result=log(d).doses?.[key]||(m.id==='original'&&!t&&log(d).medicine?{state:log(d).medicine,time:log(d).medTime}:null)
+ return {...m,key,t,result}
+ }))
+ }
+ function medicine(d,manage){
+ let html=doses(d).filter(x=>manage||!['Taken','Missed','Not due'].includes(x.result?.state)).map(m=>{
+ let result=m.result,when=m.t||'Any time'
+ return '<div class="dose"><b>'+esc(m.name)+'</b><div class="tiny">'+esc([when,m.meal,m.note].filter(Boolean).join(' · '))+'</div><div class="row wrap">'+(result&&result.state!=='Unlogged'?esc(result.state+' '+(result.time||''))+btnY('Undo','dose:'+d+':'+m.key+':Undo'):btnY('Taken','dose:'+d+':'+m.key+':Taken')+btnY('Skip','dose:'+d+':'+m.key+':Missed'))+'</div></div>'
+ }).join('')
+ if(manage)html+='<details><summary>Manage schedules</summary>'+meds().filter(m=>!m.archived).map(m=>'<div class="arow">'+esc(m.name+' · '+(m.freq||'Daily'))+btnY('Edit','med:'+m.id)+'</div>').join('')+'</details>'
+ if(!html&&meds().length)return ''
+ return '<div class="quickGroup"><b>Medicines</b>'+html+btnY('+ Medicine','med')+'</div>'
+ }
+ function editMed(id){
+ let m=meds().find(x=>x.id===id)||{}
+ modal('Medicine schedule',field('Medicine name','name','text',m.name,'required maxlength="70"')+field('Dose or label','note','text',m.note)+selectField('Frequency','freq',['Daily','Alternate days','Selected weekdays'],m.freq)+selectField('Meal timing','meal',['No meal timing','Before food','With food','After food','Empty stomach','As recorded'],m.meal)+field('Start','from','date',m.from||today(),'required')+field('End · optional','until','date',m.until)+field('Times in IST, e.g. 08:00, 20:00','slots','text',m.slots?.join(', '))+'<div class="wide"><p>Leave times blank for one daily check. Choose days below for weekly schedules.</p><div class="row wrap">'+days.map(k=>'<label class="pick"><input type="checkbox" name="'+k+'" '+(m.days?.includes(k)?'checked':'')+'>'+k+'</label>').join('')+'</div><p id="medError" role="alert"></p></div>',v=>{
+ let selected=v.freq==='Selected weekdays'?days.filter(k=>v[k]):days,slots=v.slots.trim()?v.slots.split(',').map(x=>x.trim()).sort():['']
+ if(!v.name.trim()||!selected.length||(v.until&&v.until<v.from)||new Set(slots).size!==slots.length||slots.some(t=>!/^([01]\d|2[0-3]):[0-5]\d$/.test(t)&&!(slots.length===1&&!t))){$('medError').textContent='Check the name, dates and weekdays. Enter unique times as HH:MM, separated by commas.';return false}
+ let a=meds(),next={id:m.id||uid(),name:v.name.trim(),note:v.note,meal:v.meal,from:v.from,until:v.until,days:selected,slots,freq:v.freq}
+ S.medicines=m.id?a.map(x=>x.id===m.id?next:x):a.concat(next)
+ },'Save schedule',m.id&&(()=>{S.medicines=meds().map(x=>x.id===id?{...x,archived:true}:x)}))
+ }
+ function handle(k,a,b,c){
+ if(k==='med')return editMed(a)
+ if(k==='dose')return update(()=>{
+ S.care??={};S.care.days??={};let x=S.care.days[a]??={};x.doses??={}
+ let m=doses(a).find(y=>y.key===b)
+ if(c==='Undo'){delete x.doses[b];if(b==='original_')delete x.medicine}
+ else x.doses[b]={state:c,name:m.name,slot:m.t,time:a===today()?dash.time(Date.now()):''}
+ let all=doses(a)
+ x.medicine=all.every(y=>y.result?.state==='Taken')?'Taken':all.some(y=>y.result?.state==='Missed')?'Missed':'Unlogged'
+ })
+ if(k==='year'){year=Math.min(current(),Math.max(1900,year+Number(a)));selected='';render()}
+ if(k==='date'){
+ let rows=[]
+ if(dash.shown('wellness'))rows.push(...S.routines.filter(r=>S.logs[a]?.[r.id]==='done').map(r=>r.title))
+ if(dash.shown('care'))rows.push(...[['skin','Skincare'],['body','Body care'],['journal','Journal'],['home','Home cooked'],['smokeFree','Smoke-free'],['dry','Alcohol-free'],['medicine','Medicines'],...(S.care?.custom||[]).map(t=>[t.id,t.title])].filter(([k])=>care.metricValue(k,a)>0).map(x=>x[1]),...(log(a).workouts||[]).map(w=>w.mode+' · '+w.minutes+' min'))
+ if(dash.shown('tasks'))rows.push(...S.todos.filter(t=>t.completed===a).map(t=>t.text))
+ if(dash.shown('calendar'))rows.push(...S.events.filter(t=>t.completed===a).map(t=>t.title))
+ modal(fmtDate(a),'<div class="wide"><h3>Completed</h3>'+(rows.map(r=>'<p>✓ '+esc(r)+'</p>').join('')||empty('No completions recorded.'))+'</div>',()=>{$('modalroot').innerHTML='';chosen=a;route='today';render();window.scrollTo(0,0);return false},'Open day')
+ }
+ }
+ function donut(n,t,title,desc,color=colors[0]){
+ let p=t?Math.min(100,Math.floor(100*n/t)):0
+ return '<div class="pieRow"><div class="wheel" style="--p:'+p+'%;--paint:'+color+'"><strong>'+p+'%</strong></div><div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div></div>'
+ }
+ const palette=(i)=>colors[i%colors.length]
+ function graph(points,kind,unit,tint,range){
+ let data=points.filter(a=>a[1]!==null&&a[1]!==undefined&&a[1]!==''&&Number.isFinite(+a[1])).sort((a,b)=>a[0].localeCompare(b[0]))
+ if(!data.length)return '<div class="noPlot">No entries yet</div>'
+ let vals=data.map(x=>+x[1]),min=kind==='bar'?0:Math.min(...vals),max=Math.max(...vals),extent=max-min||1
+ let lo=range?.[0]||data[0][0],hi=range?.[1]||data.at(-1)[0],span=daysBetween(lo,hi)
+ let dots=data.map(([d,n])=>[span?12+336*daysBetween(lo,d)/span:180,min===max&&kind!=='bar'?59:106-90*(+n-min)/extent])
+ let path=dots.map(x=>x.join(',')).join(' ')
+ let desc=i=>fmtDate(data[i][0])+' · '+Number(data[i][1]).toLocaleString('en-IN',{maximumFractionDigits:2})+' '+unit
+ let svg='<svg viewBox="0 0 360 120" width="100%" role="img" aria-label="'+esc(desc(data.length-1))+'"><path d="M8 16H352 M8 61H352 M8 106H352" stroke="currentColor" opacity=".13" stroke-dasharray="4 4"/>'
+ if(kind!=='bar')svg+='<polyline points="'+path+'" stroke="'+tint+'" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+ svg+=dots.map(([x,y],i)=>{
+ let color=kind==='bar'?(vals[i]>7?'#bf394c':vals[i]>5?'#dea72e':vals[i]===0?'#569477':tint):tint
+ return (kind==='bar'?'<rect x="'+(x-4)+'" width="8" y="'+Math.min(y,103)+'" height="'+Math.max(3,106-y)+'" rx="3"':'<circle cx="'+x+'" cy="'+y+'" r="'+(dots.length>60?2:4)+'"')+' fill="'+color+'"><title>'+esc(desc(i))+'</title>'+(kind==='bar'?'</rect>':'</circle>')
+ }).join('')
+ let n=data.length
+ return '<div class="linePlot" style="--paint:'+tint+'"><output>'+esc(desc(n-1))+'</output>'+svg+'</svg>'+(n>1?'<input type="range" aria-label="Explore recorded values" min="0" max="'+(n-1)+'" value="'+(n-1)+'" data-plot="'+esc(JSON.stringify(data.map((_,i)=>desc(i))))+'">':'<div class="tiny">First reading · log another to see a line</div>')+'</div>'
+ }
+ function tile(name,body,k,i=0){
+ return '<section class="yearTile" style="--paint:'+palette(i)+'"><div class="tileHead"><h2>'+esc(name)+'</h2>'+(k?open('Open',k):'')+'</div>'+body+'</section>'
+ }
+ function page(){
+ let start=year+'-01-01',end=year+'-12-31',n=daysBetween(start,end)+1,dates=Array.from({length:n},(_,i)=>day(new Date(+parseDay(start)+i*864e5))),elapsed=dates.filter(d=>d<=today()).length
+ let shown=dash.shown,health=shown('care'),routine=shown('wellness'),out=[],groups=[]
+ if(health)groups.push(['Skincare',d=>log(d).skin===1],['Body care',d=>log(d).body===1],['Journal',d=>care.metricValue('journal',d)===1],['Workout',d=>care.metricValue('minutes',d)>0],['Home cooked',d=>log(d).food==='Home cooked'],['Smoke-free',d=>care.metricValue('smokeFree',d)===1],['Alcohol-free',d=>care.metricValue('dry',d)===1],['Medicines',d=>log(d).medicine==='Taken'],...(S.care?.custom||[]).map(x=>[x.title,d=>+log(d)[x.id]>0]))
+ if(routine)groups.push(...S.routines.map(r=>[r.title,d=>S.logs[d]?.[r.id]==='done']))
+ let tracked=dates.filter(d=>d<=today()&&((health&&Object.keys(log(d)).length>0)||groups.some(g=>g[1](d))||(shown('tasks')&&S.todos.some(t=>t.completed===d))||(shown('calendar')&&S.events.some(e=>e.completed===d))||(shown('finance')&&financialEntries().some(x=>x.date===d)))).length
+ let top='<div class="yearHero"><div><div class="mini">MY JOURNAL · YEAR IN REVIEW</div><h1>'+year+' at a glance</h1><div class="row wrap">'+btnY('‹','year:-1')+btnY('›','year:1')+open('Today','today')+'</div></div>'+donut(elapsed,n,'Year elapsed',elapsed+' of '+n+' days')+donut(tracked,n,'Days logged',tracked+' of '+n+' days',colors[1])+'</div>'
+ let monthIndex=selected===''?(year===current()?+today().slice(5,7)-1:0):+selected
+ let months=Array.from({length:12},(_,i)=>year+'-'+String(i+1).padStart(2,'0')),md=dates.filter(d=>month(d)===months[monthIndex])
+ let picker='<div class="row wrap monthPick">'+months.map((m,i)=>btn(monthLabel(m).slice(0,3),'yr:month:'+i,i===monthIndex?'primary small':'small')).join('')+'</div>'
+ if(habit>=groups.length)habit=0
+ let quilt=''
+ if(groups.length){
+ let test=groups[habit][1],filled=dates.filter(test).length
+ quilt='<section class="yearTile quilt"><div class="tileHead"><h2>A year in pixels</h2><select id="habitPick" aria-label="Annual habit">'+groups.map(([k],i)=>'<option value="'+i+'" '+(i===habit?'selected':'')+'>'+esc(k)+'</option>').join('')+'</select></div><div class="pixelLine">'+donut(filled,n,groups[habit][0],filled+' of '+n+' days',palette(habit))+'<div class="pixelScroll"><div class="pixels">'+dates.map(d=>'<button aria-label="'+esc(fmtDate(d)+(test(d)?' complete':' blank'))+'" title="'+fmtDate(d)+'" data-act="yr:date:'+d+'" style="background:'+(test(d)?palette(habit):'var(--bg)')+'"></button>').join('')+'</div></div></div></section>'
+ }
+ let grid=groups.length?'<section class="yearTile trackerField"><div class="tileHead"><h2>Daily mosaic</h2><span class="tiny">Filled = done · skipped and missing days stay blank</span></div>'+picker+'<div class="mosaicScroll"><div class="mosaic" style="--cols:'+md.length+'"><b>'+monthLabel(months[monthIndex])+'</b>'+md.map(d=>'<button data-act="yr:date:'+d+'" title="Open '+fmtDate(d)+'">'+Number(d.slice(-2))+'</button>').join('')+groups.map(([name,test],i)=>'<span>'+esc(name)+'</span>'+md.map(d=>'<button data-act="yr:date:'+d+'" aria-label="'+esc(name+' · '+fmtDate(d)+(test(d)?' done':' blank'))+'" style="background:'+(test(d)?palette(i):'var(--bg)')+'"></button>').join('')).join('')+'</div></div></section>':''
+ if(health){
+ let measures=[['weight','Weight','kg'],['height','Height','cm'],['sleep','Sleep','h'],['mood','Happiness','/ 5'],['intake','Food','kcal'],['minutes','Movement','min'],['drinks','Alcohol','drinks'],...(S.care?.custom||[]).filter(t=>t.kind==='Number').map(t=>[t.id,t.title,'units'])]
+ let choice=measures.find(x=>x[0]===metric)||measures[0]
+ let series=dates.map(d=>[d,metric==='height'?S.historyChart?.height?.[d]:care.metricValue(metric,d)])
+ if(metric==='weight')series=dates.map(d=>[d,care.metricValue('weight',d)??S.historyChart?.profileWeight?.[d]])
+ out.push(tile('Body & habits','<select id="yearMeasure" aria-label="Choose health graph">'+measures.map(([k,v])=>'<option value="'+esc(k)+'" '+(metric===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'+graph(series,'line',choice[2],palette(2)),'care',2))
+ out.push(tile('Cigarettes · '+monthLabel(months[monthIndex]),graph(md.map(d=>[d,care.metricValue('smokes',d)]),'bar','cigarettes',palette(3),[md[0],md.at(-1)])+'<p class="tiny">Green 0 · Yellow 6–7 · Red 8+ · gaps are unlogged</p>','care',3))
+ }
+ if(shown('finance')){
+ let series=dates.map(d=>[d,S.historyChart?.capital?.[d]])
+ out.push(tile('Invested principal',graph(series,'line','INR',palette(0))+'<h3>Planned SIP</h3>'+graph(months.map(m=>{let a=planItems(financeSettings(m)).filter(x=>/sip/i.test(x.category+' '+x.label));return [m+'-01',a.length?sum(a,x=>x.amount):null]}),'line','INR / month',palette(1)),'finance'))
+ out.push(tile('Savings jars',S.goals.map(g=>'<div class="listrow">'+care.jar(g)+'<div class="detail"><b>'+esc(g.title)+'</b><div class="tiny">'+rupee(g.saved)+' of '+rupee(g.target)+'</div></div>'+btn('+ Save','atlas:fund:'+g.id,'small')+'</div>').join('')+btn('+ Goal','goalAdd','small'),'finance',4))
+ }
+ const ratio=(k,name,a,test=x=>x.done,desc='complete')=>{if(shown(k)){let done=a.filter(test).length;out.push(tile(name,donut(done,a.length,name,done+' / '+a.length+' '+desc,palette(out.length)),k,out.length))}}
+ ratio('tasks','Universal list',S.todos)
+ ratio('calendar','Calendar',S.events.filter(x=>x.date?.startsWith(String(year))))
+ ratio('learning','Learning',S.learning.flatMap(x=>x.steps||[]))
+ ratio('bucket','Wishlist',S.bucket)
+ ratio('home','Home projects',S.projects.flatMap(x=>x.tasks))
+ ratio('garden','Garden',S.plants,x=>!!x.watered,'watered at least once')
+ ratio('creative','Creative studio',S.hobbies,x=>x.status==='Completed')
+ ratio('creator','Creator studio',S.creator,x=>x.status==='Published','published')
+ ratio('wardrobe','Wardrobe',S.wardrobe,x=>x.fit==='Fits','fit')
+ ratio('trips','Travel diary',arr('trips'),x=>x.end<today(),'finished')
+ ratio('recipes','Recipe book',arr('recipes'),x=>x.photo&&x.ingredients&&x.method,'with photo, ingredients & method')
+ ratio('kitchen','Meals planned',md.flatMap(d=>[S.meals[d]?.lunch,S.meals[d]?.dinner]),Boolean,'lunches & dinners · '+monthLabel(months[monthIndex]))
+ if(shown('wellness'))ratio('wellness','Routines',S.routines,x=>md.some(d=>S.logs[d]?.[x.id]==='done'),'active this month')
+ for(let [k,label,a] of [['vision','Vision board',S.vision],['memories','Memories',S.memories.filter(x=>x.date?.startsWith(String(year)))]]){
+ if(shown(k))out.push(tile(label,'<div class="stickerCount">'+a.length+'</div><p>Saved pictures</p>',k,out.length))
+ }
+ if(shown('reviews'))out.push(tile('Look back',donut(tracked,elapsed,'Days recorded',tracked+' logged through '+fmtDate(dates[Math.max(0,elapsed-1)]),palette(5)),'reviews',5))
+ if(shown('assistant'))out.push(tile('ChatGPT companion','<div class="stickerCount">'+S.custom.length+'</div><p>Custom dashboards</p>','assistant',3))
+ for(let x of S.custom)out.push(tile(x.title,'<div class="stickerCount">'+x.records.length+'</div><p>Records</p>','custom:'+x.id,out.length))
+ return top+quilt+(grid||picker)+'<div class="yearTiles">'+out.join('')+'</div><p class="tiny">Dated charts follow the selected year. Collections and savings show current totals. Investment and height history begins with recorded snapshots.</p>'
+ }
+ function bind(){
+ if(route!=='overview')return
+ if($('habitPick'))$('habitPick').onchange=e=>{habit=+e.target.value;render()}
+ if($('yearMeasure'))$('yearMeasure').onchange=e=>{metric=e.target.value;render()}
+ document.querySelectorAll?.('[data-plot]').forEach(x=>x.oninput=()=>x.parentElement.querySelector('output').textContent=JSON.parse(x.dataset.plot)[+x.value])
+ }
+ return {page,office,learning,pastDue,openDue,medicine,doses,landing,bind,snapshot,handle:(k,a,b,c)=>{if(k==='month'){selected=a;render()}else handle(k,a,b,c)}}
+})()
+
+route=overview.landing();if(!dash.welcome())overview.snapshot();dash.recover();render();
 if(!BOOT.guest){
  let polling=false;
  async function sync(){
