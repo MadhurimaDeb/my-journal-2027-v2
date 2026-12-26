@@ -1192,7 +1192,7 @@ const overview=(()=>{
  const btnY=(label,command)=>btn(label,'yr:'+command,'small')
  const log=d=>S.care?.days?.[d]||{}
  const current=()=>Number(today().slice(0,4))
- let year=current(),selected='',metric='weight',habit=0
+ let year=current(),selected='',habit=0
  function landing(){return typeof window.matchMedia==='function'&&!(window.matchMedia('(max-width: 699px)').matches||window.matchMedia('(max-height: 500px) and (pointer: coarse)').matches)?'overview':'today'}
  function snapshot(){
  let h=S.historyChart??={},d=today(),p=S.care?.profile||{},cap=Math.round(sum(arr('assets'),x=>x.amount)*100)/100
@@ -1250,7 +1250,15 @@ const overview=(()=>{
  let all=doses(a)
  x.medicine=all.every(y=>y.result?.state==='Taken')?'Taken':all.some(y=>y.result?.state==='Missed')?'Missed':'Unlogged'
  })
- if(k==='year'){year=Math.min(current(),Math.max(1900,year+Number(a)));selected='';render()}
+ if(k==='panel'){mosaic=a==='grid';render()}
+ if(k==='export')return exportReport()
+ if(k==='period'||k==='move'){
+ if(k==='period')mode=a
+ else anchor=range(+a)[0]
+ if(anchor>today())anchor=today()
+ year=+anchor.slice(0,4);selected=+anchor.slice(5,7)-1;render()
+ }
+ if(k==='year'){year=Math.min(current(),Math.max(1900,year+Number(a)));anchor=year===current()?today():year+'-01-01';selected='';render()}
  if(k==='date'){
  let rows=[]
  if(dash.shown('wellness'))rows.push(...S.routines.filter(r=>S.logs[a]?.[r.id]==='done').map(r=>r.title))
@@ -1265,25 +1273,60 @@ const overview=(()=>{
  return '<div class="pieRow"><div class="wheel" style="--p:'+p+'%;--paint:'+color+'"><strong>'+p+'%</strong></div><div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div></div>'
  }
  const palette=(i)=>colors[i%colors.length]
- function graph(points,kind,unit,tint,range){
- let data=points.filter(a=>a[1]!==null&&a[1]!==undefined&&a[1]!==''&&Number.isFinite(+a[1])).sort((a,b)=>a[0].localeCompare(b[0]))
- if(!data.length)return '<div class="noPlot">No entries yet</div>'
- let vals=data.map(x=>+x[1]),min=kind==='bar'?0:Math.min(...vals),max=Math.max(...vals),extent=max-min||1
- let lo=range?.[0]||data[0][0],hi=range?.[1]||data.at(-1)[0],span=daysBetween(lo,hi)
- let dots=data.map(([d,n])=>[span?12+336*daysBetween(lo,d)/span:180,min===max&&kind!=='bar'?59:106-90*(+n-min)/extent])
- let path=dots.map(x=>x.join(',')).join(' ')
- let desc=i=>fmtDate(data[i][0])+' · '+Number(data[i][1]).toLocaleString('en-IN',{maximumFractionDigits:2})+' '+unit
- let svg='<svg viewBox="0 0 360 120" width="100%" role="img" aria-label="'+esc(desc(data.length-1))+'"><path d="M8 16H352 M8 61H352 M8 106H352" stroke="currentColor" opacity=".13" stroke-dasharray="4 4"/>'
- if(kind!=='bar')svg+='<polyline points="'+path+'" stroke="'+tint+'" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
- svg+=dots.map(([x,y],i)=>{
- let color=kind==='bar'?(vals[i]>7?'#bf394c':vals[i]>5?'#dea72e':vals[i]===0?'#569477':tint):tint
- return (kind==='bar'?'<rect x="'+(x-4)+'" width="8" y="'+Math.min(y,103)+'" height="'+Math.max(3,106-y)+'" rx="3"':'<circle cx="'+x+'" cy="'+y+'" r="'+(dots.length>60?2:4)+'"')+' fill="'+color+'"><title>'+esc(desc(i))+'</title>'+(kind==='bar'?'</rect>':'</circle>')
- }).join('')
- let n=data.length
- return '<div class="linePlot" style="--paint:'+tint+'"><output>'+esc(desc(n-1))+'</output>'+svg+'</svg>'+(n>1?'<input type="range" aria-label="Explore recorded values" min="0" max="'+(n-1)+'" value="'+(n-1)+'" data-plot="'+esc(JSON.stringify(data.map((_,i)=>desc(i))))+'">':'<div class="tiny">First reading · log another to see a line</div>')+'</div>'
+ let mode='Year',anchor=today(),mosaic=false,reports=[]
+ const shift=(d,i)=>day(new Date(+parseDay(d)+i*864e5))
+ function range(offset=0){
+ let start,end
+ if(mode==='Week'){start=shift(anchor,offset*7-days.indexOf(weekDay(anchor)));end=shift(start,6)}
+ else if(mode==='Month'){start=nextMonth(month(anchor),offset)+'-01';end=shift(nextMonth(month(start))+'-01',-1)}
+ else {start=(year+offset)+'-01-01';end=(year+offset)+'-12-31'}
+ return Array.from({length:daysBetween(start,end)+1},(_,i)=>shift(start,i))
+ }
+ const label=a=>mode==='Year'?a[0].slice(0,4):mode==='Month'?monthLabel(month(a[0])):fmtDate(a[0])+' – '+fmtDate(a.at(-1))
+ function compare(name,read,unit,i,kind='line',stock=false){
+ let now=range(),prev=range(-1),size=Math.max(now.length,prev.length)
+ let sets=[now,prev].map(ds=>ds.map((d,j)=>[j,d,d<=today()?read(d):null]).filter(p=>p[2]!=null&&p[2]!==''&&Number.isFinite(+p[2])))
+ let compact=new Intl.NumberFormat('en-IN',{notation:'compact',maximumFractionDigits:1})
+ let vals=sets.flat().map(p=>+p[2]),lo=stock&&vals.length?Math.min(...vals):0,hi=Math.max(lo,...vals)
+ if(hi===lo){lo=Math.max(0,lo-1);hi++}
+ const x=j=>44+322*j/(size-1),y=v=>119-100*(v-lo)/(hi-lo)
+ let svg='<svg viewBox="0 0 376 147" width="100%" style="font:10px system-ui;fill:currentColor" role="img" aria-label="'+esc(name+' in '+unit)+'">'
+ for(let j=0;j<=4;j++){
+ let v=lo+(hi-lo)*j/4
+ svg+='<path d="M44 '+y(v)+'H368" stroke="currentColor" opacity=".1"/><text x="39" text-anchor="end" y="'+(y(v)+3)+'">'+compact.format(v)+'</text>'
+ }
+ for(let j=0;j<size;j+=mode==='Week'?1:mode==='Month'?5:60)svg+='<text x="'+x(j)+'" y="138" text-anchor="middle">'+(mode==='Week'?days[j]:j+1)+'</text>'
+ let key='',details=[],tint=palette(i)
+ sets.forEach((points,h)=>{
+ let color=h?'#978ea8':tint
+ let summary=points.length?(stock?'Last ':'Avg ')+(stock?+points.at(-1)[2]:sum(points,p=>p[2])/points.length).toLocaleString('en-IN',{maximumFractionDigits:2})+' '+unit+' · '+points.length+' readings':'No readings'
+ key+='<p><b style="color:'+color+'">'+(h?'┄ Previous':'● Selected')+'</b> · '+esc(summary)+'</p>'
+ details.push(label(h?prev:now)+' '+summary+'\n'+points.map(([,d,v])=>d+' '+v).join(', '))
+ })
+ for(let h of [1,0]){
+ let color=h?'#978ea8':tint,points=sets[h],bar=kind==='bar'&&!h
+ if(!bar&&points.length)svg+='<path d="'+points.map(([j,d,v],k)=>(!k||(!stock&&points[k-1][0]+1!==j)?'M':'L')+x(j)+' '+y(v)).join(' ')+'" stroke="'+color+'" stroke-width="2" fill="none" '+(h?'stroke-dasharray="4 3" opacity=".65"':'')+'/>'
+ for(let [j,d,v] of points){
+ let w=Math.min(16,255/size),c=bar?(v>7?'#bd4554':v>5?'#dda42a':v==0?colors[0]:color):color
+ svg+=(bar?'<rect x="'+(x(j)-w/2)+'" width="'+w+'" y="'+(y(v)-1)+'" height="'+(120-y(v))+'"':'<circle cx="'+x(j)+'" cy="'+y(v)+'" r="'+(points.length>80?1:h?4:2.8)+'"')+' fill="'+(h?'none':c)+'" stroke="'+c+'" stroke-width=".7"><title>'+esc(fmtDate(d)+' · '+v+' '+unit)+'</title>'+(bar?'</rect>':'</circle>')
+ }
+ }
+ reports.push([name,name+' ('+unit+')\n'+details.join('\n')])
+ let rows=Array.from({length:size},(_,j)=>sets.map(a=>a.find(p=>p[0]===j)).filter(Boolean).map(p=>fmtDate(p[1])+' · '+p[2]+' '+unit).join(' vs ')).filter(Boolean)
+ return tile(name,key+'<div class="linePlot"><div class="tiny">'+esc(unit)+' by '+(mode==='Week'?'weekday':'day of '+mode.toLowerCase())+'</div>'+svg+'</svg><output>'+esc(rows.at(-1)||'No entries yet')+'</output>'+(rows.length>1?'<input type="range" aria-label="Explore '+esc(name)+'" min="0" max="'+(rows.length-1)+'" value="'+(rows.length-1)+'" data-plot="'+esc(JSON.stringify(rows))+'">':'')+'</div>',null,i)
+ }
+ function exportReport(){
+ let list=reports.slice()
+ modal('Choose what to copy','<div class="wide"><p>Includes dates and readings for both periods. Only selected items go to your clipboard.</p>'+list.map(([name],j)=>'<label class="pick"><input type="checkbox" name="r'+j+'">'+esc(name)+'</label>').join('')+'</div>',v=>{
+ let chosen=list.filter((_,j)=>v['r'+j])
+ if(!chosen.length){toast('Select a category first');return false}
+ $('modalroot').innerHTML=''
+ copy('Compare these journal periods. Identify patterns, gaps and practical changes. Treat missing dates as unknown, and compare only matching elapsed days for partial periods.\n'+chosen.map(x=>x[1]).join('\n'))
+ return false
+ },'Copy for ChatGPT')
  }
  function tile(name,body,k,i=0){
- return '<section class="yearTile" style="--paint:'+palette(i)+'"><div class="tileHead"><h2>'+esc(name)+'</h2>'+(k?open('Open',k):'')+'</div>'+body+'</section>'
+ return '<section class="yearTile" style="--paint:'+palette(i)+'"><div class="tileHead"><h2>'+esc(name)+'</h2>'+'</div>'+body+'</section>'
  }
  function page(){
  let start=year+'-01-01',end=year+'-12-31',n=daysBetween(start,end)+1,dates=Array.from({length:n},(_,i)=>day(new Date(+parseDay(start)+i*864e5))),elapsed=dates.filter(d=>d<=today()).length
@@ -1302,19 +1345,22 @@ const overview=(()=>{
  quilt='<section class="yearTile quilt"><div class="tileHead"><h2>A year in pixels</h2><select id="habitPick" aria-label="Annual habit">'+groups.map(([k],i)=>'<option value="'+i+'" '+(i===habit?'selected':'')+'>'+esc(k)+'</option>').join('')+'</select></div><div class="pixelLine">'+donut(filled,n,groups[habit][0],filled+' of '+n+' days',palette(habit))+'<div class="pixelScroll"><div class="pixels">'+dates.map(d=>'<button aria-label="'+esc(fmtDate(d)+(test(d)?' complete':' blank'))+'" title="'+fmtDate(d)+'" data-act="yr:date:'+d+'" style="background:'+(test(d)?palette(habit):'var(--bg)')+'"></button>').join('')+'</div></div></div></section>'
  }
  let grid=groups.length?'<section class="yearTile trackerField"><div class="tileHead"><h2>Daily mosaic</h2><span class="tiny">Filled = done · skipped and missing days stay blank</span></div>'+picker+'<div class="mosaicScroll"><div class="mosaic" style="--cols:'+md.length+'"><b>'+monthLabel(months[monthIndex])+'</b>'+md.map(d=>'<button data-act="yr:date:'+d+'" title="Open '+fmtDate(d)+'">'+Number(d.slice(-2))+'</button>').join('')+groups.map(([name,test],i)=>'<span>'+esc(name)+'</span>'+md.map(d=>'<button data-act="yr:date:'+d+'" aria-label="'+esc(name+' · '+fmtDate(d)+(test(d)?' done':' blank'))+'" style="background:'+(test(d)?palette(i):'var(--bg)')+'"></button>').join('')).join('')+'</div></div></section>':''
+ let panel=groups.length?'<div class="row wrap" style="margin:16px 0 8px">'+btn('Year in pixels','yr:panel:year',mosaic?'small':'primary small')+btn('Daily mosaic','yr:panel:grid',mosaic?'primary small':'small')+'</div>'+(mosaic?grid:quilt):''
+ reports=[]
+ let band='<div class="yearTile" style="margin-top:18px"><div class="tileHead"><h2>Progress over time</h2><div class="row wrap">'+['Week','Month','Year'].map(k=>btn(k,'yr:period:'+k,k===mode?'primary small':'small')).join('')+'</div></div><div class="row wrap">'+btnY('Earlier','move:-1')+'<b>'+label(range())+'</b>'+(range(1)[0]<=today()?btnY('Later','move:1'):'')+'</div><p>Compared with '+label(range(-1))+' · Gaps are unlogged. Averages use recorded days only.</p></div>'
  if(health){
- let measures=[['weight','Weight','kg'],['height','Height','cm'],['sleep','Sleep','h'],['mood','Happiness','/ 5'],['intake','Food','kcal'],['minutes','Movement','min'],['drinks','Alcohol','drinks'],...(S.care?.custom||[]).filter(t=>t.kind==='Number').map(t=>[t.id,t.title,'units'])]
- let choice=measures.find(x=>x[0]===metric)||measures[0]
- let series=dates.map(d=>[d,metric==='height'?S.historyChart?.height?.[d]:care.metricValue(metric,d)])
- if(metric==='weight')series=dates.map(d=>[d,care.metricValue('weight',d)??S.historyChart?.profileWeight?.[d]])
- out.push(tile('Body & habits','<select id="yearMeasure" aria-label="Choose health graph">'+measures.map(([k,v])=>'<option value="'+esc(k)+'" '+(metric===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'+graph(series,'line',choice[2],palette(2)),'care',2))
- out.push(tile('Cigarettes · '+monthLabel(months[monthIndex]),graph(md.map(d=>[d,care.metricValue('smokes',d)]),'bar','cigarettes',palette(3),[md[0],md.at(-1)])+'<p class="tiny">Green 0 · Yellow 6–7 · Red 8+ · gaps are unlogged</p>','care',3))
+ let metrics=[['sleep','Sleep','hours'],['mood','Happiness','/ 5'],['minutes','Movement','min'],['weight','Weight','kg'],['height','Height','cm'],['intake','Food','kcal'],['burn','Active energy','kcal'],['smokes','Cigarettes','cigarettes'],['drinks','Alcohol','drinks'],...(S.care?.custom||[]).filter(t=>t.kind==='Number').map(t=>[t.id,t.title,'units'])]
+ metrics.forEach(([k,name,u],i)=>out.push(compare(name,d=>k==='height'?S.historyChart?.height?.[d]:care.metricValue(k,d)??(k==='weight'?S.historyChart?.profileWeight?.[d]:null),u,i+2,k==='smokes'?'bar':'line',['height','weight'].includes(k))))
  }
  if(shown('finance')){
- let series=dates.map(d=>[d,S.historyChart?.capital?.[d]])
- out.push(tile('Invested principal',graph(series,'line','INR',palette(0))+'<h3>Planned SIP</h3>'+graph(months.map(m=>{let a=planItems(financeSettings(m)).filter(x=>/sip/i.test(x.category+' '+x.label));return [m+'-01',a.length?sum(a,x=>x.amount):null]}),'line','INR / month',palette(1)),'finance'))
- out.push(tile('Savings jars',S.goals.map(g=>'<div class="listrow">'+care.jar(g)+'<div class="detail"><b>'+esc(g.title)+'</b><div class="tiny">'+rupee(g.saved)+' of '+rupee(g.target)+'</div></div>'+btn('+ Save','atlas:fund:'+g.id,'small')+'</div>').join('')+btn('+ Goal','goalAdd','small'),'finance',4))
+ out.push(compare('Invested principal',d=>S.historyChart?.capital?.[d],'INR',0,'line',true))
+ out.push(compare('Planned SIP',d=>{if(!d.endsWith('-01'))return null;let a=planItems(financeSettings(month(d))).filter(x=>/sip/i.test(x.category+' '+x.label));return a.length?sum(a,x=>x.amount):null},'INR / month',1,'line',true))
+ let active=S.goals.filter(g=>num(g.target)>0&&num(g.saved)<num(g.target))
+ if(active.length)out.push(tile('Savings jars',active.map(g=>'<div class="listrow">'+care.jar(g)+'<div class="detail"><b>'+esc(g.title)+'</b><div class="tiny">'+rupee(g.saved)+' of '+rupee(g.target)+'</div></div></div>').join(''),null,4))
  }
+ let plots=out.join('');out=[]
+ if(reports.length)band+= '<div style="margin-top:10px">'+btnY('Copy progress for ChatGPT','export')+'</div>'
+ for(let [name,test] of groups)reports.push([name+' · habit',name+' completed dates (blank = unknown or skipped) '+[range(),range(-1)].map(ds=>label(ds)+' '+ds.filter(test).join(', ')).join(' vs ')])
  const ratio=(k,name,a,test=x=>x.done,desc='complete')=>{if(shown(k)){let done=a.filter(test).length;out.push(tile(name,donut(done,a.length,name,done+' / '+a.length+' '+desc,palette(out.length)),k,out.length))}}
  ratio('tasks','Universal list',S.todos)
  ratio('calendar','Calendar',S.events.filter(x=>x.date?.startsWith(String(year))))
@@ -1328,19 +1374,12 @@ const overview=(()=>{
  ratio('trips','Travel diary',arr('trips'),x=>x.end<today(),'finished')
  ratio('recipes','Recipe book',arr('recipes'),x=>x.photo&&x.ingredients&&x.method,'with photo, ingredients & method')
  ratio('kitchen','Meals planned',md.flatMap(d=>[S.meals[d]?.lunch,S.meals[d]?.dinner]),Boolean,'lunches & dinners · '+monthLabel(months[monthIndex]))
- if(shown('wellness'))ratio('wellness','Routines',S.routines,x=>md.some(d=>S.logs[d]?.[x.id]==='done'),'active this month')
- for(let [k,label,a] of [['vision','Vision board',S.vision],['memories','Memories',S.memories.filter(x=>x.date?.startsWith(String(year)))]]){
- if(shown(k))out.push(tile(label,'<div class="stickerCount">'+a.length+'</div><p>Saved pictures</p>',k,out.length))
- }
- if(shown('reviews'))out.push(tile('Look back',donut(tracked,elapsed,'Days recorded',tracked+' logged through '+fmtDate(dates[Math.max(0,elapsed-1)]),palette(5)),'reviews',5))
- if(shown('assistant'))out.push(tile('ChatGPT companion','<div class="stickerCount">'+S.custom.length+'</div><p>Custom dashboards</p>','assistant',3))
- for(let x of S.custom)out.push(tile(x.title,'<div class="stickerCount">'+x.records.length+'</div><p>Records</p>','custom:'+x.id,out.length))
- return top+quilt+(grid||picker)+'<div class="yearTiles">'+out.join('')+'</div><p class="tiny">Dated charts follow the selected year. Collections and savings show current totals. Investment and height history begins with recorded snapshots.</p>'
+ return top+panel+(plots?band+'<div class="yearTiles">'+plots+'</div>':'')+'<h2>Collections & milestones</h2><p class="tiny">Current totals · Calendar follows '+year+' · Savings show active goals only.</p><div class="yearTiles">'+out.join('')+'</div>'
  }
  function bind(){
  if(route!=='overview')return
  if($('habitPick'))$('habitPick').onchange=e=>{habit=+e.target.value;render()}
- if($('yearMeasure'))$('yearMeasure').onchange=e=>{metric=e.target.value;render()}
+ 
  document.querySelectorAll?.('[data-plot]').forEach(x=>x.oninput=()=>x.parentElement.querySelector('output').textContent=JSON.parse(x.dataset.plot)[+x.value])
  }
  return {page,office,learning,pastDue,openDue,medicine,doses,landing,bind,snapshot,handle:(k,a,b,c)=>{if(k==='month'){selected=a;render()}else handle(k,a,b,c)}}
