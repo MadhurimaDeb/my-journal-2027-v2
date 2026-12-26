@@ -139,7 +139,7 @@ async function openJournal(user,access){
   await session()
   if(action==='preference')return checked(await client.rpc('journal_preference',{action_name:p}))
   if(action==='campaign'&&access==='creator'){
-   try{return await sendEmail(p,p.subject,p.body+'\n\nMy Journal: '+site+'\nTo unsubscribe, sign in and choose Unsubscribe in Settings or on the paused access screen.')}
+   try{return await sendEmail(p,p.subject,p.body+'\n\nMy Journal: '+site+(p.service?'\nThis service notice is for active members.':'\nTo unsubscribe, sign in and choose Unsubscribe in Settings or on the paused access screen.'))}
    finally{window.__JOURNAL_BOOTSTRAP__.mailReady=!!gmailToken}
   }
   if(action==='portal')return checked(await client.rpc('journal_portal',p))

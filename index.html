@@ -444,7 +444,8 @@ async function preference(op){
  BOOT.clock=await journalRequest('clock');render();toast('Email preference saved.')
  }catch(e){toast(e.message)}
 }
-const campaigns=[['Updates','What’s new in My Journal'],['Festive sale','A festive offer from My Journal'],['Referrals','Invite a friend to My Journal'],['Custom','']]
+const activeMember=m=>!m.revoked&&(!m.ends||Date.parse(m.ends)>Date.now()+portalOffset)
+const campaigns=[['Service update','My Journal service notice'],['Product updates','What’s new in My Journal'],['Festive sale','A festive offer from My Journal'],['Referrals','Invite a friend to My Journal'],['Custom','']]
 function adminPage(){
  if(!adminWide())return empty('Manage access on a laptop or tablet.')
  if(!portalData){if(!inFlight)Promise.resolve().then(()=>portal('list'));return header('Admin portal','Loading members…',btn('Refresh','adm:list'))}
@@ -463,18 +464,18 @@ function adminPage(){
  }).join('')
  return header('Admin portal','Members and payments',btn('Grant access','adm:grant','primary'))+
  card('Members · '+list.length,'<p>'+list.filter(x=>x.rank<2).length+' full access · '+list.filter(x=>x.rank===2).length+' on trial · '+list.filter(x=>x.rank===3).length+' expired or paused</p><p>'+(BOOT.mailReady?'Gmail connected.':'Connect Gmail for approval emails and reminders. '+btn('Connect Gmail','adm:connect'))+'</p>'+(rows?'<div style="overflow:auto"><table style="width:100%;min-width:680px;text-align:left"><thead><tr><th>Gmail</th><th>Access</th><th>Approved · IST</th><th>Ends · IST</th><th>Actions</th></tr></thead><tbody>'+rows+'</tbody></table></div>':empty('No memberships yet.')),btn('Refresh','adm:list'))+
- card('Community emails','<p>'+count+' subscribed across current and former members. Review each message before sending. Each recipient gets a separate email.</p><div class="row wrap">'+campaigns.map(([label],i)=>btn(label,'adm:compose:'+i)).join('')+'</div>')+
- card('Checkout & feedback','<p>₹199 per month · ₹3,999 one time · '+esc(portalData.offer.upi||'UPI setup needed')+'</p>'+btn('Set up UPI','adm:offer')+' <a href="https://docs.google.com/forms/d/1ZE-RzXrRHzoexwMXDR0T1l3e60sq1zJQpLHUBnBvCJ8/edit#responses" target="_blank" rel="noopener">Feedback responses</a>')
+ card('Community emails','<p><b>'+list.filter(x=>activeMember(x.m)).length+' active members</b> · Service notices about access, maintenance and account changes.</p><p><b>'+count+' promotional subscribers</b> · Members can opt in under Settings → My membership. Each person receives a separate email.</p><div class="row wrap">'+campaigns.map(([label],i)=>btn(label,'adm:compose:'+i)).join('')+'</div>')+
+ card('Checkout & feedback','<p>₹199 per month · ₹3,999 one time · '+esc(portalData.offer.upi||'UPI setup needed')+'</p>'+(portalData.offer.qr?'<details><summary>Preview payment QR</summary><img width="184" alt="Payment QR" src="'+esc(portalData.offer.qr)+'"></details>':'')+btn(portalData.offer.upi?'Edit UPI':'Set up UPI','adm:offer')+' <a href="https://docs.google.com/forms/d/1ZE-RzXrRHzoexwMXDR0T1l3e60sq1zJQpLHUBnBvCJ8/edit#responses" target="_blank" rel="noopener">Feedback responses</a>')
 }
-async function broadcast(to,v){
+async function broadcast(to,v,service){
  if(inFlight)return
  inFlight=true
  let sent=0
  try{
  const current=await journalRequest('portal',{op:'list'})
  for(const m of current.members){
- if(!m.news||!to.includes(m.email))continue
- await journalRequest('campaign',{email:m.email,subject:v.subject,body:v.body});sent++
+ if(!(service?activeMember(m):m.news)||!to.includes(m.email))continue
+ await journalRequest('campaign',{email:m.email,service,subject:v.subject,body:v.body});sent++
  }
  toast('Sent '+sent+' emails.')
  }catch(e){alert('Stopped after '+sent+' emails. '+e.message)}
@@ -486,7 +487,7 @@ async function portal(op,address='',details={}){
  try{
  let act=['warn','notify','closed'].includes(op)?'list':op
  let data=await journalRequest('portal',{op:act,address,details})
- portalData=data;portalOffset=Date.parse(data.now)-Date.now()
+ if(op==='offer')toast('UPI ID and QR saved.');portalData=data;portalOffset=Date.parse(data.now)-Date.now()
  if(['trial','monthly','paid','notify','warn','closed','revoke'].includes(op)){
  let m=data.members.find(a=>a.email===address),warn=op==='warn',closed=op==='revoke'||op==='closed'
  let diff=Date.parse(m.ends)-Date.now()-portalOffset
@@ -515,12 +516,12 @@ function adminAction(op,j){
  }
 
  if(op==='compose'){
- let to=portalData.members.filter(x=>x.news).map(x=>x.email)
- if(!to.length)return toast('No subscribers yet.')
+ let service=Number(j)===0,to=portalData.members.filter(x=>service?activeMember(x):x.news).map(x=>x.email)
+ if(!to.length)return toast(service?'No active members.':'Members can subscribe in Settings → My membership. Use Service update for account notices.')
  if(!BOOT.mailReady)return toast('Connect Gmail first.')
- modal(campaigns[j][0],field('Subject','subject','text',campaigns[j][1],'required maxlength="80"')+textField('Message','body')+'<p class="wide">A journal link and unsubscribe instructions will be added.</p>',v=>{
+ modal(campaigns[j][0],field('Subject','subject','text',campaigns[j][1],'required maxlength="80"')+textField('Message','body')+'<p class="wide">'+(service?'Active members only. Keep this message about their service. No promotions.':'Only people who opted in will receive this. Unsubscribe instructions are included.')+'</p>',v=>{
  if(!v.subject.trim()||!v.body.trim()){toast('Add a subject and message.');return false}
- if(confirm('Send this to '+to.length+' subscribers?')){$('modalroot').innerHTML='';broadcast(to,v)}
+ if(confirm('Send this to '+to.length+(service?' active members?':' subscribers?'))){$('modalroot').innerHTML='';broadcast(to,v,service)}
  return false
  },'Send to '+to.length);return
  }
@@ -1693,4 +1694,4 @@ if(!BOOT.guest){
  window.addEventListener('focus',sync);
  window.addEventListener('online',()=>{if(saveProblem&&!saving)save();else sync()});
 }
-</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="login.js?v=plans2"></script></body></html>
+</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="login.js?v=community3"></script></body></html>
