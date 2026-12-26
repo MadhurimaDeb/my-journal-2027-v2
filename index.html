@@ -414,7 +414,7 @@ function albumAction(a,id,id2){
 function accountCards(){
  return card('Appearance','<div class="row wrap">'+['Light','Dark'].map(x=>btn(x,'appearance:'+x,(S.appearance||'Light')===x?'primary':'')).join('')+'</div>')+
  (adminWide()?card('Admin portal','Memberships, trials and checkout.',goBtn('Open Admin','admin')):'')+
- (BOOT.guest||BOOT.creator?'':card('Delete my profile','<p>Removes your account and journals. A protected identifier remains to prevent repeat trials.</p>',btn('Delete profile','eraseSelf','danger')))
+ (BOOT.guest||BOOT.creator?'':membershipCard()+card('Delete my profile','<p>Removes your account and journals. A protected identifier remains to prevent repeat trials.</p>',btn('Delete profile','eraseSelf','danger')))
 }
 let portalData=null,portalOffset=0,inFlight=false
 const adminWide=()=>BOOT.creator&&!matchMedia('(max-width:699px), (max-height:500px) and (pointer:coarse)').matches
@@ -424,29 +424,61 @@ function left(end){
  return [Math.floor(n/86400)+'d',Math.floor(n/3600)%24+'h',Math.floor(n/60)%60+'m',n%60+'s'].join(' ')
 }
 function trialStrip(){
- if(BOOT.creator)return '<div id="adminAlert" class="banner" '+(BOOT.clock?.soon?'':'hidden')+'>Trial ending within an hour. Check Admin on a laptop or tablet.</div>'
+ if(BOOT.creator)return '<div id="adminAlert" class="banner" '+(BOOT.clock?.soon?'':'hidden')+'>Access ending within an hour. Check Admin on a laptop or tablet.</div>'
  if(!BOOT.clock?.ends)return ''
- return '<div class="banner"><b>7-day free trial</b><p>Started at approval · '+ist(BOOT.clock.started)+' IST</p><b id="remaining">'+left(BOOT.clock.ends)+'</b><p>Ends '+ist(BOOT.clock.ends)+' IST. Your saved entries stay in your profile while access is paused. Resume with the same Gmail after approval.</p></div>'
+ return '<div class="banner"><b>'+(BOOT.clock.plan==='monthly'?'Monthly access':'7-day free trial')+'</b><p>Started at approval · '+ist(BOOT.clock.started)+' IST</p><b id="remaining">'+left(BOOT.clock.ends)+'</b><p>Ends '+ist(BOOT.clock.ends)+' IST. Your saved entries stay in your profile while access is paused. Resume with the same Gmail after approval.</p></div>'
 }
+
+const planNames={paid:'One-time · ₹3,999',monthly:'Monthly · ₹199',trial:'7-day trial'}
+const feedbackURL='https://docs.google.com/forms/d/e/1FAIpQLSfzSC5KGuzPFpwSodB0w9dLpW2TdT65TNctuISmmCwaUdTEQQ/viewform'
+function membershipCard(){
+ let c=BOOT.clock||{}
+ return card('My membership','<h3>'+planNames[c.plan||'paid']+'</h3><p>'+(c.ends?'Available until '+ist(c.ends)+' IST. No automatic debit.':'No expiry.')+'</p>'+
+ (c.cancelled?'Cancelled at the end of this billing period.':btn(c.plan==='trial'?'End trial':'Cancel plan','cancelPlan'))+
+ ' <a target="_blank" rel="noopener" href="'+feedbackURL+'">Share feedback</a><hr><p>Optional emails from Maddy about updates, festive offers and referrals, including after access ends.</p>'+btn(c.news?'Unsubscribe':'Subscribe to updates','news:'+(c.news?'unsubscribe':'subscribe')))
+}
+async function preference(op){
+ try{
+ if(!await journalRequest('preference',op))throw Error('Refresh and try again.')
+ if(op==='cancel'){location.replace(feedbackURL);return}
+ BOOT.clock=await journalRequest('clock');render();toast('Email preference saved.')
+ }catch(e){toast(e.message)}
+}
+const campaigns=[['Updates','What’s new in My Journal'],['Festive sale','A festive offer from My Journal'],['Referrals','Invite a friend to My Journal'],['Custom','']]
 function adminPage(){
  if(!adminWide())return empty('Manage access on a laptop or tablet.')
- if(!portalData){if(!inFlight)Promise.resolve().then(()=>portal('list'));return header('Admin portal','Loading access cards…',btn('Refresh','adm:list'))}
- let o=portalData.offer,rows=portalData.members
- return header('Admin portal','Creator only · Access, payments and notifications',btn('Refresh','adm:list'))+
- '<div class="grid grid2">'+card('Access requests','<p>Verify the Gmail address and payment screenshot before full approval. Trials start immediately and cannot be repeated.</p><div class="row wrap">'+btn('Approve trial','adm:trial','primary')+btn('Approve paid','adm:paid')+'</div>')+
- card('Public checkout','<p>'+esc(o.price?rupee(o.price):'Price pending')+' · '+esc(o.upi||'UPI pending')+'</p>'+(o.qr?'<img width="120" src="'+esc(o.qr)+'" alt="UPI QR">':'<p>QR pending</p>'),btn('Edit checkout','adm:offer'))+'</div>'+
- card('Approval emails','<p>Connect the creator Gmail to send confirmations when approving or revoking access. For expired trials, use the access-ended email button. Reconnect when Google access expires. Unsent notices can be retried on each card.</p>',btn(BOOT.mailReady?'Reconnect Gmail':'Connect Gmail','adm:connect'))+
- '<h2>Access cards · '+rows.length+'</h2><div class="grid grid2">'+rows.map((m,i)=>{
- let time=Date.parse(m.ends)-Date.now()-portalOffset
- let status=m.revoked?'Revoked':!m.ends?'Full access':time<=0?'Expired':'Trial'
- let active=['Trial','Full access'].includes(status)
- return card(m.email,'<b>'+status+'</b><p>Access from '+ist(m.started)+' IST</p>'+(m.ends?'<p>Ends '+ist(m.ends)+' IST</p>':'')+(status==='Trial'?'<strong data-deadline="'+esc(m.ends)+'">'+left(m.ends)+'</strong>':'')+
- '<p>'+(m.notified?'Approval sent '+ist(m.notified):'Approval email unconfirmed')+'</p><div class="row wrap">'+
- (!active?(m.revoked_notice?'Access notice sent '+ist(m.revoked_notice):btn('Send access-ended email','adm:closed:'+i)):'')+
- (active&&!m.notified?btn('Send approval','adm:notify:'+i):'')+
- (status==='Trial'?(m.reminded?'Reminder sent':'<span data-remind="'+esc(m.ends)+'" '+(time>86400000?'hidden':'')+'>'+btn('Send expiry reminder','adm:warn:'+i,'primary')+'</span>'):'')+
- (status!=='Full access'?btn('Approve paid','adm:paid:'+i):'')+(active?btn('Revoke','adm:revoke:'+i,'danger'):'')+'</div>')
- }).join('')+'</div>'
+ if(!portalData){if(!inFlight)Promise.resolve().then(()=>portal('list'));return header('Admin portal','Loading members…',btn('Refresh','adm:list'))}
+ const list=portalData.members.map((m,j)=>{
+ let plan=m.plan||(m.ends?'trial':'paid'),closed=!!m.revoked||Date.parse(m.ends)<=Date.now()+portalOffset
+ return {m,j,plan,rank:closed?3:['paid','monthly','trial'].indexOf(plan)}
+ }).sort((a,b)=>a.rank-b.rank||Date.parse(a.m.ends)-Date.parse(b.m.ends)||a.m.email.localeCompare(b.m.email))
+ let count=list.filter(x=>x.m.news).length
+ let rows=list.map(({m,j,plan,rank})=>{
+ let closed=rank===3,action=(label,key)=>btn(label,'adm:'+key+':'+j,'small')
+ let tools=(!closed&&plan==='paid'?'':action(closed?'Reactivate':plan==='trial'?'Upgrade':'Renew or upgrade','grant'))+
+ (closed?(m.revoked_notice?'Notice sent':action('Send access-ended email','closed')):
+ ((!m.notified?action('Send approval email','notify'):'')+
+ (m.ends&&!m.cancelled&&!m.reminded?'<span data-remind="'+esc(m.ends)+'" '+(Date.parse(m.ends)-Date.now()-portalOffset>86400000?'hidden':'')+'>'+action('Send expiry reminder','warn')+'</span>':'')+action('Pause access','revoke')))
+ return '<tr><td>'+esc(m.email)+'<br><small>'+(m.news?'Subscribed':'Service emails only')+'</small></td><td><b style="border-left:5px solid '+['#409777','#628ccc','#dfaa42','#a19ba1'][rank]+';padding-left:7px">'+(closed?'Expired · ':'')+planNames[plan]+'</b>'+(m.cancelled?'<br>Cancelled':m.revoked?'<br>Paused':'')+'</td><td>'+ist(m.started)+'</td><td>'+(closed?ist(m.revoked||m.ends):m.ends?ist(m.ends)+'<br><b data-deadline="'+esc(m.ends)+'">'+left(m.ends)+'</b>':'No expiry')+'</td><td><details><summary style="cursor:pointer">Manage</summary>'+tools+'</details></td></tr>'
+ }).join('')
+ return header('Admin portal','Members and payments',btn('Grant access','adm:grant','primary'))+
+ card('Members · '+list.length,'<p>'+list.filter(x=>x.rank<2).length+' full access · '+list.filter(x=>x.rank===2).length+' on trial · '+list.filter(x=>x.rank===3).length+' expired or paused</p><p>'+(BOOT.mailReady?'Gmail connected.':'Connect Gmail for approval emails and reminders. '+btn('Connect Gmail','adm:connect'))+'</p>'+(rows?'<div style="overflow:auto"><table style="width:100%;min-width:680px;text-align:left"><thead><tr><th>Gmail</th><th>Access</th><th>Approved · IST</th><th>Ends · IST</th><th>Actions</th></tr></thead><tbody>'+rows+'</tbody></table></div>':empty('No memberships yet.')),btn('Refresh','adm:list'))+
+ card('Community emails','<p>'+count+' subscribed across current and former members. Review each message before sending. Each recipient gets a separate email.</p><div class="row wrap">'+campaigns.map(([label],i)=>btn(label,'adm:compose:'+i)).join('')+'</div>')+
+ card('Checkout & feedback','<p>₹199 per month · ₹3,999 one time · '+esc(portalData.offer.upi||'UPI setup needed')+'</p>'+btn('Set up UPI','adm:offer')+' <a href="https://docs.google.com/forms/d/1ZE-RzXrRHzoexwMXDR0T1l3e60sq1zJQpLHUBnBvCJ8/edit#responses" target="_blank" rel="noopener">Feedback responses</a>')
+}
+async function broadcast(to,v){
+ if(inFlight)return
+ inFlight=true
+ let sent=0
+ try{
+ const current=await journalRequest('portal',{op:'list'})
+ for(const m of current.members){
+ if(!m.news||!to.includes(m.email))continue
+ await journalRequest('campaign',{email:m.email,subject:v.subject,body:v.body});sent++
+ }
+ toast('Sent '+sent+' emails.')
+ }catch(e){alert('Stopped after '+sent+' emails. '+e.message)}
+ finally{inFlight=false;if(route==='admin')render()}
 }
 async function portal(op,address='',details={}){
  if(inFlight||!adminWide())return
@@ -455,10 +487,10 @@ async function portal(op,address='',details={}){
  let act=['warn','notify','closed'].includes(op)?'list':op
  let data=await journalRequest('portal',{op:act,address,details})
  portalData=data;portalOffset=Date.parse(data.now)-Date.now()
- if(['trial','paid','notify','warn','closed','revoke'].includes(op)){
+ if(['trial','monthly','paid','notify','warn','closed','revoke'].includes(op)){
  let m=data.members.find(a=>a.email===address),warn=op==='warn',closed=op==='revoke'||op==='closed'
  let diff=Date.parse(m.ends)-Date.now()-portalOffset
- if(!m||(closed?(!(m.revoked||diff<=0)||m.revoked_notice):(m.revoked||diff<=0||warn&&(!m.ends||diff>86400000||m.reminded))))throw Error('Notice no longer due.')
+ if(!m||(closed?(!(m.revoked||diff<=0)||m.revoked_notice):(m.revoked||diff<=0||warn&&(m.cancelled||!m.ends||diff>86400000||m.reminded))))throw Error('Notice no longer due.')
  if(!BOOT.mailReady){toast('Access saved. Connect Gmail to send the email.');return}
  await journalRequest('sendNotice',{m,warn,closed})
  portalData=await journalRequest('portal',{op:closed?'closed_notice':warn?'reminded':'notified',address})
@@ -473,18 +505,29 @@ function adminAction(op,j){
  if(op==='connect'){if(!saving&&!saveProblem)journalRequest('connect').catch(e=>toast(e.message));else toast('Finish saving first.');return}
  if(op==='offer'){
  let o=portalData.offer
- modal('Public checkout',field('One-time amount (INR)','price','number',o.price||'','min="1" max="1000000" step=".01" required')+field('UPI ID','upi','text',o.upi||'','required')+'<label class="wide">Payment QR image<input name="qr" type="file" accept="image/*" '+(o.qr?'':'required')+'></label><p class="wide">These details will be public. Verify that the QR belongs to this UPI ID.</p>',(v,f)=>{
+ modal('Public checkout','<p class="wide">₹199 monthly · ₹3,999 one time</p>'+field('UPI ID','upi','text',o.upi||'','required')+'<label class="wide">Payment QR image<input name="qr" type="file" accept="image/*" '+(o.qr?'':'required')+'></label><p class="wide">These details will be public. Verify that the QR belongs to this UPI ID.</p>',(v,f)=>{
  ;(async()=>{let qr=v.qr.size?await compressShot(v.qr,false):o.qr
  if(!f.isConnected)return
- if(!confirm('Publish ₹'+v.price+' and '+v.upi+' with this payment QR?'))return
- $('modalroot').innerHTML='';portal('offer','',{price:v.price,upi:v.upi,qr})
+ if(!confirm('Publish '+v.upi+' with this payment QR?'))return
+ $('modalroot').innerHTML='';portal('offer','',{upi:v.upi,qr})
  })().catch(()=>toast('Try a smaller PNG or JPEG.'));return false
  },'Review');return
  }
- if(op==='trial'||op==='paid'){
- modal(op==='trial'?'Approve seven-day trial':'Approve full access',field('Gmail address','email','email',m?.email||'','required')+'<p class="wide">'+(BOOT.mailReady?'An approval email will be sent.':'Gmail is disconnected. You will need to send the approval later.')+'</p>',v=>{
+
+ if(op==='compose'){
+ let to=portalData.members.filter(x=>x.news).map(x=>x.email)
+ if(!to.length)return toast('No subscribers yet.')
+ if(!BOOT.mailReady)return toast('Connect Gmail first.')
+ modal(campaigns[j][0],field('Subject','subject','text',campaigns[j][1],'required maxlength="80"')+textField('Message','body')+'<p class="wide">A journal link and unsubscribe instructions will be added.</p>',v=>{
+ if(!v.subject.trim()||!v.body.trim()){toast('Add a subject and message.');return false}
+ if(confirm('Send this to '+to.length+' subscribers?')){$('modalroot').innerHTML='';broadcast(to,v)}
+ return false
+ },'Send to '+to.length);return
+ }
+ if(op==='grant'){
+ modal('Grant access',field('Gmail address','email','email',m?.email||'',m?'readonly':'required')+'<label>Plan<select name="plan" required><option value="">Choose a plan</option>'+Object.entries(planNames).filter(([k])=>!m||k!=='trial').map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select></label><p class="wide">Verify paid transfers before approval. Monthly renewals add one month to active monthly access. '+(BOOT.mailReady?'An approval email will be sent.':'Connect Gmail to send approval emails.')+'</p>',v=>{
  let email=v.email.trim().toLowerCase()
- if(confirm('Approve '+op+' access for '+email+' now?')){$('modalroot').innerHTML='';portal(op,email)}
+ if(confirm('Grant '+planNames[v.plan]+' to '+email+'?')){$('modalroot').innerHTML='';portal(v.plan,email)}
  return false
  },'Approve');return
  }
@@ -510,7 +553,7 @@ function initClock(){
  if(!['member','creator'].includes(clock.role)||clock.ends!==BOOT.clock.ends||clock.fresh!==BOOT.clock.fresh){location.reload();return}
  portalOffset=Date.parse(clock.now)-Date.now();BOOT.clock=clock
  if($('adminAlert'))$('adminAlert').hidden=!clock.soon
- if(BOOT.creator&&!adminWide()&&clock.soon&&last!==String(clock.soon)&&!locked&&!document.hidden){last=String(clock.soon);alert('A trial ends within one hour. Check Admin on your laptop or tablet.')}
+ if(BOOT.creator&&!adminWide()&&clock.soon&&last!==String(clock.soon)&&!locked&&!document.hidden){last=String(clock.soon);alert('Access ends within one hour. Check Admin on your laptop or tablet.')}
  if(!clock.soon)last=''
  }catch{}
  }
@@ -555,7 +598,7 @@ function settingsPage(){
  '<div class="dashboard"><div class="stack">'+
  card('Appearance','<div class="grid">'+Object.entries(paletteList()).map(([k,base])=>{let a=shades(base);return '<button class="themebox '+(k===t?'selected':'')+'" data-act="theme:'+k+'"><div class="swatches">'+[a[1],a[3],a[7],a[8],a[9]].map(c=>'<i style="background:'+c+'"></i>').join('')+'</div><strong>'+esc(a[0])+'</strong></button>'}).join('')+'</div>'+btn('Add your own palette','paletteNew')+'<p class="note">Palette applies to '+monthLabel(month(today()))+'. Future months inherit the default theme until changed.</p>',btn('Default palette','themeDefault','small'))+
  card('Personalisation','<div class="listrow"><div class="detail"><strong>Journal name</strong><div class="tiny">'+esc(S.title)+'</div></div>'+btn('Edit','profileEdit','small')+'</div><div class="listrow"><div class="detail"><strong>Work schedule</strong><div class="tiny">'+esc(S.workDays.join(', ')+' · '+S.workStart+'–'+S.workEnd)+'</div></div>'+btn('Edit','workSettings','small')+'</div><div class="listrow"><div class="detail"><strong>Routines</strong><div class="tiny">Add, pause or edit recurring rituals</div></div>'+btn('Manage','routines','small')+'</div>')+
- card('Restore a previous backup','<p>Import an existing journal backup only if you want to replace the current journal.</p>',btn('Import previous backup','backupImport'))+
+
  '</div><div class="stack">'+
  card('Where your entries live','<p>Signed-in entries stay saved when access ends. Sign in with the same Gmail after reapproval to resume. Guest entries are temporary.</p>')+
  accountCards()+card('Privacy','<p class="sub">Signed-in entries and photos are stored in the cloud. A six-digit PIN is just a convenience lock, not database encryption. Use your Mac account protection and FileVault if appropriate. Anyone with access to your account or backups could read the files.</p><div class="row wrap" style="margin-top:12px">'+btn(S.pinHash?'Change PIN':'Enable PIN','pinSet')+(S.pinHash?btn('Remove PIN','pinRemove','danger'):'')+(S.pinHash?btn('Lock','pinLock'):'')+'</div>')+
@@ -579,21 +622,6 @@ function editProject(p){modal(p?'Edit project':'New home project',field('Corner 
 function customEdit(c){modal(c?'Edit dashboard':'Create dashboard',field('Dashboard name','title','text',c?.title||'','required')+textField('Description','description',c?.description||'')+textField('Fields, one per line (Label | text, number, date, status)', 'fields',c?c.fields.map(f=>f.label+' | '+f.type).join('\n'):'Title | text\nDate | date\nStatus | status\nNotes | text'),d=>{let fields=d.fields.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{let [label,type]=l.split('|').map(s=>s.trim());return {key:c?.fields[i]?.key||'f'+i,label,type:['number','date','status','text'].includes(type)?type:'text'}});if(!fields.length){toast('Add at least one field.');return false}if(c)Object.assign(c,{title:d.title,description:d.description,fields});else S.custom.push({id:uid(),title:d.title,description:d.description,fields,records:[]})})}
 function customImport(){modal('Import a dashboard specification',textField('Paste JSON from ChatGPT','json'),d=>{try{let c=JSON.parse(d.json);if(typeof c.title!=='string'||!Array.isArray(c.fields)||!c.fields.length||c.fields.length>30)throw Error('invalid');let fields=c.fields.map((f,i)=>({key:'f'+i,label:String(f.label||'Field '+(i+1)).slice(0,100),type:['number','date','status','text'].includes(f.type)?f.type:'text'}));S.custom.push({id:uid(),title:c.title.slice(0,100),description:String(c.description||''),fields,records:[]});toast('Dashboard added to navigation.')}catch{toast('Invalid specification. Use the builder prompt.');return false}})}
 
-function importBackup(){if(saving||saveProblem)return toast('Finish saving before importing.');
- modal('Import or restore portable JSON','<div class="wide banner warning">Import replaces everything in this journal. Choose a journal JSON exported from Settings, not the HTML file.</div><div class="field wide"><label>Choose JSON backup</label><input type="file" name="backup" accept=".json,application/json" required></div>',d=>{
-  let file=d.backup;if(!file)return false;
-  file.text().then(txt=>{
-   let previous=S,previousProblem=saveProblem;
-   try{
-    let obj=JSON.parse(txt);if(obj.version!==1||!Array.isArray(obj.routines)||typeof obj.logs!=='object'||obj.logs===null)throw new Error('This is not a recognised journal backup.');
-    const restored=hydrate({...obj,pinHash:S.pinHash||''});
-    S=restored;
-    render();save().then(ok=>{if(ok)toast('Journal restored.')})
-   }catch(err){S=previous;render();toast(err.message)}
-  }).catch(e=>toast('Unable to read the selected backup.'));
-  return true
- },'Import and replace')
-}
 function desktopBackup(){
  if(saving||saveProblem)return toast('Finish saving before importing.');
  try{let r=desktopRequest('/api/backup','POST',{});backupProblem=r.warning||'';render();toast(r.warning||'Database backup created: '+r.name)}
@@ -606,6 +634,11 @@ if(a==='customRemove'){
  return
 }
 if(a==='appearance')return update(()=>S.appearance=id)
+if(a==='news')return preference(id)
+if(a==='cancelPlan'){
+ if(saving||saveProblem)return toast('Finish saving first.')
+ return modal('Cancel membership?','<p class="wide">'+(BOOT.clock.plan==='monthly'?'Access continues until '+ist(BOOT.clock.ends)+' IST.':'Access pauses immediately. You will need approval to return.')+' Your journal stays saved. An optional feedback form will open.</p>',()=>{$('modalroot').innerHTML='';preference('cancel');return false},'Confirm cancellation')
+}
 if(a==='adm')return adminAction(id,id2)
 if(a==='eraseSelf'&&!BOOT.creator&&!BOOT.guest)return eraseSelf()
 if(['albumYear','shuffle','moreShots','captionEdit','viewShot'].includes(a))return albumAction(a,id,id2)
@@ -625,7 +658,7 @@ if(a==='journalEdit'){modal('Write in your journal',textField('Your page','note'
 if(a==='visionAdd'||a==='memoriesAdd')return addShots(a==='visionAdd'?'vision':'memories');if(a==='visionDelete'||a==='memoriesDelete'){let k=a==='visionDelete'?'vision':'memories';confirmDelete(()=>S[k]=S[k].filter(x=>x.id!==id));return}
 if(a==='reviewPrev'||a==='reviewNext'){reviewMonth=nextMonth(reviewMonth,a==='reviewPrev'?-1:1);render();return}if(a==='correction'){modal('Correct a historical check-in',field('Date','date','date',chosen,'min="'+S.start+'" max="'+today()+'" required'),d=>{chosen=d.date;route='today'});return}if(a==='reviewNote'){let k=id+':'+id2;modal('Reflection',textField('Notes','note',S.reviews[k]||''),d=>{S.reviews[k]=d.note});return}
 if(a==='privateLogAdd'&&IS_OFFLINE){modal('Add private log',selectField('Kind','kind',['Weight / movement','Menstrual health','Smoking / fingertip recovery'],'Weight / movement')+field('Date','date','date',today(),'required')+field('Title / value','title','text','','required')+textField('Notes','desc'),d=>{let k=d.kind==='Weight / movement'?'weight':d.kind==='Menstrual health'?'periods':'habits';S[k].push({id:uid(),...d})});return}if(a==='privateLogDelete'&&IS_OFFLINE){confirmDelete(()=>['weight','periods','habits'].forEach(k=>S[k]=S[k].filter(x=>x.id!==id)));return}
-if(a==='paletteNew')return makePalette();if(a==='theme'){update(()=>S.monthThemes[month(today())]=id);return}if(a==='themeDefault'){modal('Choose default palette',selectField('Default theme','theme',Object.keys(paletteList()),S.theme),d=>S.theme=d.theme);return}if(a==='profileEdit'){modal('Personalise',field('Journal name','title','text',S.title,'required')+field('Your name','name','text',S.name,'required'),d=>Object.assign(S,d));return}if(a==='workSettings'){modal('Work schedule',field('Office days (Mon,Tue,Thu)','days','text',S.workDays.join(','))+field('Usual start','start','time',S.workStart)+field('Usual end','end','time',S.workEnd),d=>{(S.workHistory??=[]).push({until:today(),days:S.workDays});S.workDays=d.days.split(',').map(x=>x.trim()).filter(x=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].includes(x));S.workStart=d.start;S.workEnd=d.end});return}if(a==='pinSet'||a==='pinRemove')return pinEdit(a==='pinRemove');if(a==='pinLock'){locked=true;render();return}if(a==='backupImport'){importBackup();return}
+if(a==='paletteNew')return makePalette();if(a==='theme'){update(()=>S.monthThemes[month(today())]=id);return}if(a==='themeDefault'){modal('Choose default palette',selectField('Default theme','theme',Object.keys(paletteList()),S.theme),d=>S.theme=d.theme);return}if(a==='profileEdit'){modal('Personalise',field('Journal name','title','text',S.title,'required')+field('Your name','name','text',S.name,'required'),d=>Object.assign(S,d));return}if(a==='workSettings'){modal('Work schedule',field('Office days (Mon,Tue,Thu)','days','text',S.workDays.join(','))+field('Usual start','start','time',S.workStart)+field('Usual end','end','time',S.workEnd),d=>{(S.workHistory??=[]).push({until:today(),days:S.workDays});S.workDays=d.days.split(',').map(x=>x.trim()).filter(x=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].includes(x));S.workStart=d.start;S.workEnd=d.end});return}if(a==='pinSet'||a==='pinRemove')return pinEdit(a==='pinRemove');if(a==='pinLock'){locked=true;render();return}
 if(a==='offlineDownload'){if(IS_OFFLINE){toast('You are already using the local desktop edition. Use Settings for backups.');return}let link=document.createElement('a');link.href='journal-offline.html';link.download='My Journal Offline.html';link.click();return}
 if(a==='builderPrompt'){copy('Create a JSON dashboard specification for my personal journal. Ask me what tracker I want, then return only JSON of this format: {"title":"Tracker name","description":"Purpose","fields":[{"label":"Title","type":"text"},{"label":"Date","type":"date"},{"label":"Status","type":"status"},{"label":"Cost","type":"number"}]}. Allowed types: text, number, date, status. Do not add private health or payment details.');return}if(a==='secretaryPrompt'){copy('Act as my personal lifestyle secretary. Based only on the non-sensitive updates I share, turn action items into a plain-text list, one task per line. Avoid duplicates, ask clarification if unclear. I will import the list into my journal.');return}if(a==='creatorPrompt'){copy('Research current public content trends for an amateur Indian lifestyle creator. My style: minimalist soft girl, corporate lifestyle, skincare and beauty, home decor, plants, travel and creative hobbies. Suggest 8 reel ideas with a practical shot list, camera angles, captions and relevant source links. Prioritize free ideas and do not invent trends.');return}
 if(a==='todoImport'){modal('Import a task list',textField('One task per line','text'),d=>{for(let t of d.text.split('\n').map(s=>s.replace(/^[-*\d.)\s]+/,'').trim()).filter(Boolean))if(!S.todos.some(x=>!x.done&&x.text.toLowerCase()===t.toLowerCase()))S.todos.push({id:uid(),text:t,created:today(),date:'',done:false})});return}if(a==='customAdd'||a==='customEdit'){customEdit(S.custom.find(c=>c.id===id));return}if(a==='customImport'){customImport();return}if(a==='customRecord'){let c=S.custom.find(c=>c.id===id),r=c.records.find(r=>r.id===id2);modal(r?'Edit record':'New record',c.fields.map(f=>f.type==='status'?selectField(f.label,f.key,['Not started','In progress','Complete','Paused'],r?.[f.key]||'Not started'):field(f.label,f.key,f.type,r?.[f.key]||'')).join(''),d=>{if(r)Object.assign(r,d);else c.records.push({id:uid(),...d})},'Save',r&&(()=>{c.records=c.records.filter(x=>x!==r)}));return}
@@ -1660,4 +1693,4 @@ if(!BOOT.guest){
  window.addEventListener('focus',sync);
  window.addEventListener('online',()=>{if(saveProblem&&!saving)save();else sync()});
 }
-</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="login.js?v=resume1"></script></body></html>
+</script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="login.js?v=plans2"></script></body></html>
