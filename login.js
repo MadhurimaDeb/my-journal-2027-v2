@@ -22,7 +22,7 @@ root.innerHTML=`<section class="launch">
 <label for="applicant">Gmail address for approval</label>
 <input id="applicant" type="email" placeholder="you@gmail.com" pattern="[a-zA-Z0-9._+\\-]+@[gG][mM][aA][iI][lL][.][cC][oO][mM]" required>
 <div class="planGrid"><div><h3>7 days free</h3>
-<p>One trial per Gmail account. The countdown starts when Maddy approves access. Export your JSON before expiry. A later purchase starts a fresh journal. You can import a backup.</p>
+<p>One trial per Gmail account. The countdown starts when Maddy approves access. Your entries stay saved when the trial ends. Once approved again, sign in with the same Gmail to continue.</p>
 <button id="trialRequest">Request trial by email</button>
 </div><div><h3 id="price">One-time access</h3>
 <p id="payTo"></p><img hidden id="qr" width="184" alt="Payment UPI QR code">
@@ -105,12 +105,12 @@ function connectMail(){
  sessionStorage.setItem('journal-mail-connect','yes')
  return run(async()=>checked(await client.auth.signInWithOAuth({provider:'google',options:{scopes:'https://www.googleapis.com/auth/gmail.send',redirectTo:site,queryParams:{login_hint:sender,prompt:'consent',include_granted_scopes:'false'}}})))
 }
-async function mailTo(member,warn){
+async function mailTo(member,warn,closed){
  if(!gmailToken)throw Error('Connect Gmail first.')
  if(!/^[a-z0-9._+-]+@gmail[.]com$/.test(member.email))throw Error('Invalid recipient')
  let deadline=member.ends?new Date(member.ends).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST':''
- let subject=warn?'Your My Journal trial ends soon':'Your My Journal access is enabled'
- let body=(warn?'Your seven-day trial ends on '+deadline+'. Purchase full access and get approval before then to keep your current journal.':member.ends?'Your seven-day trial is enabled now. Access ends automatically on '+deadline+'.':'Your full My Journal access is enabled now.')+(deadline?' Export your journal JSON before your trial ends. Approval after expiry starts a fresh journal. You can import your backup.':'')+'\n\nOpen My Journal: '+site+'\n\nMaddy'
+ let subject=closed?'Your My Journal access is paused':warn?'Your My Journal trial ends soon':'Your My Journal access is enabled'
+ let body=(closed?'Hi,\n\nYour access to My Journal has ended. Thank you for giving me the opportunity to serve you. Your saved entries will remain in your profile. When we meet again, sign in with the same Gmail address once access is restored, and you can pick up right where you left off.':warn?'Your seven-day trial ends on '+deadline+'. Request full access to continue without interruption. If your trial expires, your entries will stay saved until you return.':member.ends?'Your seven-day trial is enabled now. Access pauses automatically on '+deadline+'. Your entries will remain saved.':'Your full My Journal access is enabled. Sign in with this Gmail address to open your journal.')+'\n\nOpen My Journal: '+site+'\n\nWarmly,\nMaddy'
  let raw=btoa(Array.from(new TextEncoder().encode('To: '+member.email+'\r\nFrom: '+sender+'\r\nSubject: '+subject+'\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n'+body),x=>String.fromCharCode(x)).join('')).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
  const result=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',headers:{Authorization:'Bearer '+gmailToken,'Content-Type':'application/json'},body:JSON.stringify({raw})})
  if(!result.ok){gmailToken='';throw Error('Gmail did not send. Reconnect Gmail and retry.')}
@@ -124,7 +124,7 @@ async function openJournal(user,access){
  const uid=user.id
  const status=await clock()
  if(status.role!==access)throw Error('Access changed. Refresh to continue.')
- const table=()=>client.from(status.fresh?'journal_paid_2027':'journal_2027')
+ const table=()=>client.from('journal_2027')
  const row=checked(await table().select('state,rev,saved_at').eq('owner',uid).maybeSingle())
  const session=async()=>{
   if(checked(await client.auth.getSession()).session?.user.id!==uid)throw Error('Sign in again to sync.')
@@ -135,14 +135,13 @@ async function openJournal(user,access){
   if(action==='portal')return checked(await client.rpc('journal_portal',p))
   if(action==='clock')return clock()
   if(action==='connect'&&access==='creator')return connectMail()
-  if(action==='sendNotice'&&access==='creator'){try{return await mailTo(p.m,p.warn)}finally{window.__JOURNAL_BOOTSTRAP__.mailReady=!!gmailToken}}
-  if(action==='oldTrial'&&status.fresh)return checked(await client.from('journal_2027').select('state').eq('owner',uid).maybeSingle())
+  if(action==='sendNotice'&&access==='creator'){try{return await mailTo(p.m,p.warn,p.closed)}finally{window.__JOURNAL_BOOTSTRAP__.mailReady=!!gmailToken}}
   if(action==='erase')return erase(uid,p)
   if(action==='poll'&&!['creator','member'].includes(checked(await client.rpc('journal_access')))){location.reload();return}
   if(action==='poll')return checked(await table().select('rev').eq('owner',uid).maybeSingle())?.rev
   const query=p.rev?table().update({state:p.state}).eq('owner',uid).eq('rev',p.rev):table().insert({state:p.state})
   const result=await query.select('rev,saved_at').maybeSingle()
-  if(result.error?.code==='23505'||(!result.error&&!result.data))throw Error('Newer journal on another device. Export your edits before reloading.')
+  if(result.error?.code==='23505'||(!result.error&&!result.data))throw Error('Newer journal on another device. Check your unsaved edits before reloading.')
   return checked(result)
  }
  let afterMail=sessionStorage.getItem('journal-mail-connect')==='yes'
@@ -168,7 +167,7 @@ await run(async()=>{
   }
   const access=checked(await client.rpc('journal_access'))
   if(access==='pending'){
-   notice.textContent='No active access. If your trial expired, request paid approval. You can also continue as a guest.'
+   notice.textContent='Your access is paused. Thank you for giving me the opportunity to serve you. Your entries are safe in your profile. Once access is restored, sign in with this same Gmail address to pick up where you left off. — Maddy'
    let remove=document.createElement('button');remove.textContent='Delete my existing profile'
    remove.onclick=()=>{let phrase=prompt('Permanently remove your account, email, journal and photos? This cannot be undone. Type DELETE MY JOURNAL to confirm.');if(phrase==='DELETE MY JOURNAL')run(()=>erase(session.user.id,phrase))}
    notice.after(remove)
