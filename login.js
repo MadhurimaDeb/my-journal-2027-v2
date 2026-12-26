@@ -68,7 +68,7 @@ async function openJournal(user){
   if(result.error?.code==='23505'||(!result.error&&!result.data))throw Error('Newer journal on another device. Export your edits before reloading.')
   return checked(result)
  }
- mount({token:'cloud',name:user.user_metadata?.full_name||user.email?.split('@')[0]||'My journal',...row})
+ mount({owner:uid,token:'cloud',name:user.user_metadata?.full_name||user.email?.split('@')[0]||'My journal',...row})
 }
 form.onsubmit=e=>{
  e.preventDefault()
