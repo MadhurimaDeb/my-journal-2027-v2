@@ -41,3 +41,11 @@ Test Student alone and combined roles, trial and unpaid rejection, expiration be
 - Inspect network responses and direct database/API requests. Swapping item or child IDs, requesting journal state, accessing another trip, changing roles or writing as Viewer must fail. No private fields in HTML, browser storage, share previews or errors.
 - Exercise forwarded, expired, reused, revoked and concurrently redeemed links, mismatched email, resend, cancellation, plan expiry, renewal, duplicate invitations and simultaneous edits.
 - Verify owner and guest see the same changes. Test revoked access in an already open tab, offline retries, sign-out, backup, reset and deletion. Run existing journal regression tests. No live user data in tests.
+
+## Save links where they belong
+
+- Trips and itinerary stops: save a place name, address or map link, with Open map beside the stop. Attach stay options (Airbnb, hotel or other listing), transport, tickets and restaurant links to the relevant day or the whole trip. Let people compare multiple stays with optional dates, price, currency and notes. Mark a stay Shortlisted or Booked manually.
+- Wishlist (S.bucket) and shopping tasks: keep multiple buying links per item, each with an optional store, price, currency and label. Mark purchased without losing the links. Reuse the same Add link control on projects, study notes and other relevant items.
+- Show a compact label and hostname with Open, Copy, Edit and Remove. Preserve the original URL including query parameters. Accept only valid HTTP(S) web links without embedded credentials. Render labels as text and open external links without sending a referrer. No automatic fetching, tracking or paid preview service.
+- Keep links private by default. In the sharing preview allow explicit selection of public listings or maps. Never automatically share reservation management links, booking confirmations, payment links, personal addresses or private notes. Warn that anyone who receives a copied link may retain access outside the app. Apply the parent item's permissions and subscription rules to shared links.
+- Implement as optional links with stable IDs. Preserve them on edit, sync, backup and restore. Test older records without links, long URLs on mobile, unsafe schemes, multiple sellers, private versus shared copies, and access after membership changes.
