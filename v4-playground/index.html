@@ -24,12 +24,12 @@ nav{position:sticky;top:0;background:var(--paper);border-radius:20px;gap:4px;pad
 #adminSections{display:flex;flex-wrap:wrap;gap:6px}#adminSections button{border:1px solid #8885}#adminSections [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #adminRecords{padding:4%;margin:24px 0;border:1px solid #8885;border-radius:var(--radius)}#adminRecords div{border-top:1px solid #8885;padding:20px 0}#adminRecords p{color:var(--accent)}
 .item6{padding:18px 0;border-top:1px solid #8885;overflow-wrap:anywhere}.item6 h3{margin:6px 0;font-size:22px}.out6{display:inline-block;max-width:100%;color:var(--ink);background:var(--wash);border-radius:18px;font-size:14px;padding:10px 13px;overflow-wrap:anywhere;margin:3px 0;text-decoration:underline;text-underline-offset:3px}#plan6{min-height:145px}#body .filters5 [aria-pressed=true]{background:var(--ink);color:var(--paper)}@container(max-width:850px){#links6{display:none}}.ins8{display:grid;gap:16px;min-width:0}.tools8,.summary8{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools8 span,.chart8 p{font-size:14px}.tools8 button,.metrics8 button{border:1px solid #8886}.ins8 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.summary8{background:var(--wash);padding:4%;border-radius:var(--radius);justify-content:space-between}.summary8 h2{font-size:clamp(28px,4cqw,48px);margin:8px 0}.ring8{background:conic-gradient(var(--accent) var(--arc),#8883 0);border-radius:50%;padding:10px}.ring8 b{display:grid;place-items:center;background:var(--wash);width:86px;height:86px;border-radius:50%;font-size:22px}.metrics8{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px}.metrics8 button{text-align:left;border-radius:16px;padding:14px;overflow-wrap:anywhere}.metrics8 strong{display:block;margin-top:8px;font-size:18px}.chart8{padding:3%;background:var(--card);border:1px solid #8884;border-radius:var(--radius)}.grid8{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.grid8 button{display:grid;grid-template-rows:24px 82px auto;align-items:end;justify-items:center;background:var(--wash);border-radius:10px;padding:8px 0;opacity:1;font-size:14px;overflow-wrap:anywhere}.grid8 b{max-width:100%;line-height:1}.grid8 i{width:40%;background:var(--accent);border-radius:6px 6px 0 0}.grid8 button:enabled:hover{outline:2px solid var(--accent)}@container(max-width:700px){.grid8{grid-template-columns:repeat(4,minmax(0,1fr))}.grid8 button{font-size:12px}.summary8{gap:18px}.metrics8{grid-template-columns:repeat(2,minmax(0,1fr))}#insights8{display:none}}.compact8 button{grid-template-rows:26px 42px auto}.compact8 i{max-height:42px;transform-origin:bottom}.compact8 button i{height:var(--small-bar)!important}</style>
-<p id="privateGate">Open the signed-in journal to continue.</p><template id="privateJournal"><header><b>✳ &nbsp; Insights &nbsp; <small>V4</small></b><label>Demo account<select id=plan><option>Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
+<p id="privateGate">Open the signed-in journal to continue.</p><template id="privateJournal"><header><b>✳ &nbsp; Journal &nbsp; <small>V4</small></b><label>Profile<select id=plan><option>Personal · Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=state9 aria-live=polite style="background:#275348;color:white">Loading journal…</button><button id=backups9 onclick="if(ready9)backup9()">Backups</button></div></header>
 <div class=bar id=themes></div><div id=frame><main id=page><section id=portal hidden><div class=row><span class=logo>My Journal</span><button class=solid onclick="exitAdmin()">Back to journal</button></div><div id=portalHead><small>Administrator · Preview</small><h1 tabindex="-1" id=portalTitle>Admin portal</h1>Sample records are read-only. <a href="/manage" target="_blank" rel=noopener>Manage collaboration plans</a></div><div id=adminSections role=group aria-label="Admin sections"></div><section id=adminRecords aria-live=polite></section></section>
 <nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=calLink onclick="openView(4)">Calendar</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button class=solid onclick="window.open('/shared','_blank','noopener')">Collaborate</button><button id=insights8 onclick="openView(11)">Insights</button><button id=links6 onclick="shelf6()">Saved links</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
 <div id=menu hidden></div><button id=fab aria-label="My spaces" aria-expanded=false>✦</button>
 <div id=trail></div><div id=directory></div><div id=notice role=status></div><section id=hero></section><div id=week></div><div id=dailyBar><h2 id=dailyTitle></h2><select id=scene aria-label="Scenery"><option>Auto</option><option>Morning</option><option>Afternoon</option><option>Rain</option><option>Sunset</option><option>Night</option></select><label class=photoPick>Cover photo<input aria-label="Cover photo" type=file accept="image/*" onchange="photoFile(this,true)"></label><button id=coverOff>Use illustration</button><button class=solid onclick="editPage()">Arrange cards</button></div><div id=workspace><section id=cards></section><aside id=scratch hidden><div class=row><h3>Scratchpad</h3><button onclick="$('split').click()">Close</button></div><textarea id=pad aria-label="Scratchpad" placeholder="Take a note while you browse…"></textarea></aside></div></main></div>
-<footer>Phase 8 · Personal demo entries and photos stay in memory until reload. Layout preferences stay in this browser.</footer>
+<footer>Phase 9 · Personal autosave · Shared spaces have separate storage.</footer>
 <script>
 const $=s=>document.getElementById(s),themes=[
 ['Petal & Paper','fdf9f4','472e36','974660','f6dfdd','de8e94','b65376','68816a','Georgia',24],
@@ -68,7 +68,7 @@ function buttons(list,sel,fn){return list.map((x,i)=>'<button aria-pressed="'+(s
 function choose(i){theme=i;draw()}
 function resize(i){device=i;draw()}
 function date(i){day=weekOf(day)+i;draw()}
-const now=new Date(),todayIndex=(now.getDay()+6)%7
+const now=new Date(),todayIndex=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2000,0,3))/86400000)
 function dateAt(i){return new Date(now.getFullYear(),now.getMonth(),now.getDate()-todayIndex+i,12)}
 const stamp=i=>dateAt(i).toLocaleDateString('en-GB',{day:'numeric',month:'short'})
 const labels={note:'My intention',tasks:'Priorities',care:'Mood & water',food:'Meals',photo:'Little moments',cash:'Expenses',habits:'Daily rituals',letter:'Gratitude',sleep:'Rest & reflection'}
@@ -117,14 +117,16 @@ function banner(t){
  const hello={Morning:'Good morning',Afternoon:'Good afternoon',Sunset:'Good evening',Night:'Good evening',Rain:'A rainy day'}[period]
  $('hero').innerHTML=scene+'<div class=greet><small>'+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</small><h1>'+hello+', Mira</h1><p>'+['A little room to bloom.','One quiet moment at a time.','Make a little joy today.','Let the day unfold.','A moment under the stars.','Slow down and settle in.'][theme]+'</p></div>'
  $('week').innerHTML=buttons(days.map((d,i)=>'<small>'+d+'</small><strong>'+dateAt(weekOf(day)+i).getDate()+'</strong>'),day-weekOf(day),'date')
- if(!weekOf(day))$('week').children[todayIndex].setAttribute('aria-current','date')
+ if(weekOf(day)===weekOf(todayIndex))$('week').children[todayIndex%7].setAttribute('aria-current','date')
  $('dailyBar').hidden=!!view
  $('scene').value=sky;$('coverOff').hidden=!pic
  $('dailyTitle').textContent=day===todayIndex?'Today’s page':weekday(day)+' · '+stamp(day)
 }
 function entry(){
- const sample=day===todayIndex
- return entries[day]??={note:sample?'Slow coffee, an open window, and a little time to paint before dinner.':'',intent:sample?'Make time for the little things':'',tasks:sample?[['Water the balcony plants',true],['Sketch by the lake',false],['Call Tara after dinner',false]]:[],water:sample?4:0,mood:sample?3:-1,breakfast:sample?'Poha & chai':'',lunch:'',dinner:'',snack:'',caption:'',photo:'',cash:sample?[['Flowers',120],['Coffee',90]]:[],habits:[['A little movement',sample],['Read ten pages',false]],thanks:'',reflection:'',bed:sample?'23:15':'',wake:sample?'07:00':'',draft:'',cost:'',purchase:'',habit:''}
+ return entries[day]??=empty9(account!==0&&day===todayIndex)
+}
+function empty9(sample){
+ return {note:sample?'Slow coffee, an open window, and a little time to paint before dinner.':'',intent:sample?'Make time for the little things':'',tasks:sample?[['Water the balcony plants',true],['Sketch by the lake',false],['Call Tara after dinner',false]]:[],water:sample?4:0,mood:sample?3:-1,breakfast:sample?'Poha & chai':'',lunch:'',dinner:'',snack:'',caption:'',photo:'',cash:sample?[['Flowers',120],['Coffee',90]]:[],habits:sample?[['A little movement',true],['Read ten pages',false]]:[],thanks:'',reflection:'',bed:sample?'23:15':'',wake:sample?'07:00':'',draft:'',cost:'',purchase:'',habit:''}
 }
 function photoFile(input,cover){
  const file=input.files[0],s=entry(),owner=settings()
@@ -406,7 +408,7 @@ function dayIndex(d){
  const base=dateAt(0)
  return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(base.getFullYear(),base.getMonth(),base.getDate()))/86400000)
 }
-const calendarState=()=>settings().planner??={range:0,snap:15,seq:0,notes:{},undo:[],events:[
+const calendarState=()=>settings().planner??={range:0,snap:15,seq:0,notes:{},undo:[],events:account===0?[]:[
  {title:'Morning walk',d:todayIndex,start:480,end:540,c:0},
  {title:'Pottery workshop',lock:true,countdown:true,sticker:'🌷',d:todayIndex,start:960,end:1050,c:1},
  {title:'Project review',d:todayIndex-1,start:630,end:690,c:2},
@@ -718,7 +720,7 @@ const esc5=escapeCal,rupees5=x=>'₹'+Number(x).toLocaleString('en-IN',{maximumF
 function space5(i=view){
  const bank=settings().spaces??={}
  if(!bank[i]){
- const cfg=library5[i],rows=cfg?cfg[4].split(';').map((line,j)=>{
+ const cfg=library5[i],rows=cfg&&account!==0?cfg[4].split(';').map((line,j)=>{
  const [icon,name,type,a,b,text]=line.split('|')
  return {icon,name,type,a:+a||0,b:+b||0,text:text||'',details:'',state:i===43&&+b?1:0,date:todayIndex+(i===18?7+j*4:i===7?j:0),links:[],photo:''}
  }):[]
@@ -1105,7 +1107,7 @@ function report5(){
  return `<div class=ins8>
  <div class=tools8>${[7,30,90].map(n=>pick(n+' days','span',n,n===span)).join('')}${act5('Earlier',"set8('end',day-"+span+")")}${act5('End today',"set8('end',todayIndex)")}${act5('Later',"set8('end',day+"+span+")")}<button onclick="csv8()">Download CSV</button></div>
  <section class=summary8><div><small>${sample?'ILLUSTRATIVE DATA':'PERSONAL PREVIEW'} · ${stamp(rows[0].n)} – ${stamp(day)} ${dateAt(day).getFullYear()}</small><h2>${daysLogged} day${daysLogged===1?'':'s'} logged</h2>Longest streak in this period · ${best} day${best===1?'':'s'}</div><div class=ring8 style="--arc:${daysLogged/span*360}deg"><b>${Math.round(daysLogged/span*100)}%</b></div></section>
- <div class=tools8>${pick('Journal entries','sample',false,!sample)}${pick('Example trends','sample',true,sample)}<span>${sample?'Illustrative values only. Your journal is unchanged.':'Includes today’s demo entry when in range. Personal entries reset on reload.'}</span></div>
+ <div class=tools8>${pick('Journal entries','sample',false,!sample)}${pick('Example trends','sample',true,sample)}<span>${sample?'Illustrative values only. Your journal is unchanged.':'Includes recorded days in this profile.'}</span></div>
  <div class=metrics8>${metrics8.map((label,i)=>pick(label+'<strong>'+show8(roll8(rows,i),i)+'</strong>', 'metric',i,m===i)).join('')}</div>
  <section class=chart8><small>${desc}</small><h2>${metrics8[m]} · ${show8(nowVal,m)}</h2><p>Previous ${span} days · ${show8(oldVal,m)}${diff}</p>
  <div class="grid8 ${span>7?'compact8':''}">${rows.map(({n,values})=>{
@@ -1312,8 +1314,303 @@ document.onkeydown=e=>{
  if(e.key==='Escape')toggle(false)
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('sheet').open){e.preventDefault();searchAll()}
 }
-$('reset').onclick=()=>{try{localStorage.removeItem(key());localStorage.removeItem(key()+'.daily')}catch{}delete prefs[account];switchPlan(account)}
+const vault9='journal-v4-OWNER_SCOPE_9',tab9=crypto.randomUUID()
+let rev9=0,ready9=false,dirty9=false,baseline9='',writing9=false,locked9=false,check9=false,saveTimer9,cache9,conflict9=false,other9=0,localFail9=false
+const status9=t=>{$('state9').textContent=t}
+const digest9=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),x=>x.toString(16).padStart(2,'0')).join('')
+function snapshot9(){
+ const all={}
+ for(const [id,p] of Object.entries(prefs)){
+ const copy={...p}
+ if(p.planner){
+ const refs=new Map()
+ for(const [n,e] of Object.entries(p.entries))e.tasks.forEach((t,i)=>refs.set(t,[n,i]))
+ copy.planner={...p.planner,undo:[],events:p.planner.events.map(({task,...e})=>({...e,ref:refs.get(task)}))}
+ }
+ all[id]=copy
+ }
+ return JSON.stringify({format:'my-journal-v4',version:1,theme,night,profiles:all},(k,v)=>v instanceof Set?[...v]:v)
+}
+function parse9(raw){
+ const s=JSON.parse(raw)
+ if(s.format!=='my-journal-v4'||s.version!==1||!s.profiles?.[0]?.entries)throw Error('Invalid journal')
+ for(const p of Object.values(s.profiles)){
+ for(const k of ['roles','hidden','selected'])p[k]=new Set(p[k])
+ if(p.daily)for(const k of ['fold','off'])p.daily[k]=new Set(p.daily[k])
+ if(p.planner)for(const e of p.planner.events){
+ if(e.ref)e.task=p.entries[e.ref[0]]?.tasks[e.ref[1]]
+ delete e.ref
+ }
+ }
+ return s
+}
+function apply9(raw,rev){
+ const s=parse9(raw)
+ prefs=s.profiles;theme=s.theme;night=s.night;rev9=rev
+ if(!prefs[account])account=0
+ $('plan').selectedIndex=account
+ entries=settings().entries;mode=settings().mode;$('pad').value=settings().pad||''
+ draw();baseline9=snapshot9()
+}
+function openCache9(){
+ return new Promise((ok,no)=>{
+ const r=indexedDB.open(vault9,1)
+ r.onupgradeneeded=()=>r.result.createObjectStore('drafts')
+ r.onerror=()=>no(r.error);r.onsuccess=()=>ok(r.result)
+ })
+}
+async function cacheOp9(fn){
+ if(!cache9)throw Error('Device storage unavailable')
+ return new Promise((ok,no)=>{
+ const t=cache9.transaction('drafts','readwrite'),r=fn(t.objectStore('drafts'))
+ t.oncomplete=()=>ok(r?.result);t.onabort=()=>no(t.error)
+ })
+}
+function remember9(){
+ const item={raw:baseline9,rev:rev9,time:Date.now(),key:tab9}
+ return cacheOp9(s=>{
+ if(dirty9)s.put(item,tab9)
+ else{s.delete(tab9);s.put({...item,key:'latest'},'latest')}
+ }).catch(()=>{localFail9=true;if(dirty9)status9('Device save failed · keep open')})
+}
+async function api9(op,body){
+ const r=await fetch('/api/personal?op='+op,{method:'POST',headers:{'x-journal':'7'},body,signal:AbortSignal.timeout(30000)})
+ if(!r.ok)throw Object.assign(Error(r.status===409?'Newer version available':r.status===413?'Over 12 MB · reduce photos':r.status===403?'Sign in again':'Sync unavailable'),{code:r.status})
+ if(op.startsWith('read')){
+ const raw=await r.text()
+ if(await digest9(raw)!==r.headers.get('x-digest'))throw Error('Version could not be verified')
+ return {rev:Number(r.headers.get('x-revision')),raw}
+ }
+ return r.json()
+}
+function capture9(){
+ if(!ready9||locked9)return
+ const raw=snapshot9()
+ if(raw===baseline9)return
+ dirty9=true;baseline9=raw;remember9()
+ status9(conflict9?'Resolve changes':navigator.onLine?'Saving…':'Offline · pending')
+ clearTimeout(saveTimer9);saveTimer9=setTimeout(sync9,1200)
+}
+async function sync9(){
+ if(!ready9||locked9||writing9||check9||conflict9)return
+ capture9()
+ if(!dirty9&&rev9)return
+ writing9=true
+ const raw=baseline9
+ try{
+ const saved=await api9('save&rev='+rev9,raw)
+ rev9=saved.rev;dirty9=baseline9!==raw
+ await remember9()
+ status9(dirty9?'Saving…':'Saved · v'+rev9)
+ }catch(e){
+ if(e.code===409){conflict9=true;status9('Resolve changes')}
+ else status9(localFail9?'Unsaved · keep open':(e.code?e.message:'Offline · pending'))
+ }finally{writing9=false}
+}
+async function poll9(){
+ if(!ready9||locked9||writing9||check9||conflict9||document.hidden)return
+ capture9()
+ if(dirty9)return sync9()
+ check9=true
+ try{
+ const head=await api9('status')
+ if(head.rev>rev9){
+ const next=await api9('read&rev='+head.rev)
+ capture9()
+ if(locked9)return
+ if(dirty9||$('sheet').open||document.activeElement?.matches('input,textarea,select,[contenteditable]')){
+ other9=head.rev;status9('New version · review')
+ }else{
+ apply9(next.raw,next.rev);other9=0;await remember9();status9('Synced · v'+rev9)
+ }
+ }else status9('Saved · v'+rev9)
+ }catch{status9('Offline · retrying')}finally{check9=false}
+}
+function export9(raw=baseline9){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
+ a.download='My-Journal-V4-'+dateKey(new Date())+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+async function boot9(){
+ $('page').inert=true;$('plan').disabled=true;$('light').disabled=true
+ let latest,drafts=[]
+ try{cache9=await openCache9();const saved=await cacheOp9(s=>s.getAll());latest=saved.find(x=>x.key==='latest');drafts=saved.filter(x=>x.key!=='latest').sort((a,b)=>b.time-a.time)}catch{localFail9=true}
+ try{
+ const head=await api9('status')
+ if(head.rev){
+ const next=await api9('read&rev='+head.rev)
+ apply9(next.raw,next.rev)
+ }else{draw();baseline9=snapshot9()}
+ status9(head.rev?'Saved · v'+rev9:'Ready · cloud autosave')
+ }catch{
+ if(!latest&&!drafts.length){status9('Could not load · retry');$('state9').onclick=()=>location.reload();return}
+ const item=latest||drafts[0];apply9(item.raw,item.rev)
+ if(!latest)dirty9=true
+ status9('Offline · cached journal')
+ }
+ ready9=true;$('page').inert=false;$('plan').disabled=false;$('light').disabled=false;routeAdmin()
+ await remember9()
+ if(drafts.some(d=>d.raw!==baseline9))status9('Review device drafts')
+ $('state9').onclick=backup9
+ for(const event of ['input','change','click','submit','pointerup'])document.addEventListener(event,()=>{clearTimeout(pending9);pending9=setTimeout(capture9,180)},true)
+ window.addEventListener('online',poll9)
+ window.addEventListener('beforeunload',e=>{capture9();if(dirty9||writing9){e.preventDefault();e.returnValue=''}})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){capture9();sync9()}else poll9()})
+ setInterval(poll9,20000);setInterval(capture9,6000)
+}
+let pending9
+function migrate9(a){
+ const s=parse9(baseline9),p=s.profiles[0],v=a.state,counts={notes:0,photos:0,tasks:0,events:0,wellness:0,meals:0,projects:0,plants:0,memories:0,books:0,skipped:0}
+ const index=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;const x=new Date(d+'T12:00:00');return dateKey(x)===d?dayIndex(x):null}
+ const text=x=>typeof x==='string'?x.trim():''
+ const time=x=>typeof x==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x)
+ const record=n=>p.entries[n]??=empty9(false)
+ for(const [date,j] of Object.entries(v.journal||{})){
+ const n=index(date);if(n==null||!j){counts.skipped++;continue}
+ const e=record(n),note=text(j.note)
+ if(note&&!e.note){e.note=note;counts.notes++}else if(note)counts.skipped++
+ if(j.photo){
+ if(!e.photo&&typeof j.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/]+=*$/.test(j.photo)){e.photo=j.photo;counts.photos++}else counts.skipped++
+ }
+ }
+ for(const [date,x] of Object.entries(v.care?.days||{})){
+ const n=index(date);if(n==null||!x)continue
+ const e=record(n)
+ for(const k of ['bed','wake'])if(!e[k]&&time(x[k])){e[k]=x[k];counts.wellness++}
+ if(e.mood<0&&Number.isInteger(+x.mood)&&+x.mood>=1&&+x.mood<=5){e.mood=+x.mood-1;counts.wellness++}
+ }
+ for(const [date,meals] of Object.entries(v.meals||{})){
+ const n=index(date);if(n==null||!meals)continue
+ const e=record(n)
+ for(const k of ['breakfast','lunch','snack','dinner'])if(!e[k]&&text(meals[k])){e[k]=text(meals[k]);counts.meals++}
+ }
+ const image=x=>typeof x==='string'&&/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/]+=*$/.test(x)?x:''
+ for(const [id,key] of [[32,'projects'],[33,'plants'],[10,'memories'],[43,'books']]){
+ const cfg=library5[id]
+ for(const x of v[key]||[]){
+ const title=text(x.title)||text(x.caption)||(id===10?'Memory':'')
+ const z=(p.spaces??={})[id]??={rows:[],filter:'All',index:0}
+ const date=index(x.date)??todayIndex,photo=image(x.photo)||image(x.src)
+ if(!title||z.rows.some(y=>y.name===title&&(id!==10||y.date===date&&photo===y.photo))){counts.skipped++;continue}
+ let a=0,b=0,details=text(x.desc),state=0,watered=[]
+ if(id===32){
+ const tasks=Array.isArray(x.tasks)?x.tasks:[]
+ a=tasks.length||1;b=tasks.filter(t=>t.done).length
+ details=[details,...tasks.map(t=>(t.done?'✓ ':'○ ')+(text(t.text)||text(t.title)))].filter(Boolean).join('\n')
+ }
+ if(id===33){a=Math.max(1,Math.min(3650,parseInt(x.interval)||7));details=text(x.location);if(index(x.watered)!=null)watered.push(index(x.watered));if(x.kind==='Artificial')state=1}
+ if(id===43){a=Math.max(1,parseInt(x.pages)||1);b=Math.max(0,Math.min(a,parseInt(x.read)||0));state=b===a?2:b?1:0}
+ z.rows.push({name:title,photo,date,icon:cfg[0],type:cfg[2].split('|')[0],state,details,links:[],text:text(x.author),a,b,watered})
+ counts[key]++
+ }
+ }
+ for(const t of v.todos||[]){
+ const n=index(t.date),name=text(t.text)
+ if(n==null||!name||record(n).tasks.some(x=>x[0]===name)){counts.skipped++;continue}
+ record(n).tasks.push([name,!!t.done,!!t.started]);counts.tasks++
+ }
+ p.planner??={range:0,snap:15,seq:0,notes:{},undo:[],events:[]}
+ for(const e of v.events||[]){
+ const d=index(e.date),title=text(e.title)
+ if(d==null||!title||!time(e.time)){counts.skipped++;continue}
+ const start=+e.time.slice(0,2)*60+ +e.time.slice(3),end=Math.min(1440,start+30)
+ if(p.planner.events.some(x=>x.d===d&&start<x.end&&end>x.start)){counts.skipped++;continue}
+ p.planner.events.push({title,d,start,end,c:0});counts.events++
+ }
+ return {counts,raw:JSON.stringify(s,(k,x)=>x instanceof Set?[...x]:x)}
+}
+function say9(t){if($('response9'))$('response9').textContent=t}
+async function perform9(fn){
+ try{await fn()}catch(e){say9(e.message||'Could not complete operation')}
+}
+async function replace9(raw,label,base){
+ if(writing9||locked9||check9)throw Error('A sync is in progress. Try again shortly.')
+ parse9(raw)
+ if(new Blob([raw]).size>12*1024*1024)throw Error('This journal exceeds the 12 MB preview limit.')
+ capture9()
+ if(base!=null&&baseline9!==base)throw Error('Journal changed. Choose the file again.')
+ if(!confirm(label+' Save this version? The prior profiles will be in history. Shared spaces are unaffected.'))return
+ locked9=true
+ try{
+ const head=await api9('status')
+ if(head.rev!==rev9)throw Error('A newer version exists. Review it first.')
+ if(dirty9||!rev9){
+ const prior=await api9('save&rev='+rev9,baseline9);rev9=prior.rev
+ }
+ const saved=await api9('save&rev='+rev9,raw)
+ view=0;account=0;day=todayIndex;apply9(raw,saved.rev);dirty9=conflict9=false;other9=0
+ await remember9();$('sheet').close();status9('Restored · v'+rev9)
+ }finally{locked9=false}
+}
+async function resolve9(local){
+ if(writing9||locked9||check9)throw Error('Please wait for sync to finish.')
+ capture9()
+ const head=await api9('status')
+ if(head.rev!==other9)throw Error('Another update arrived. Reopen Backups.')
+ if(!confirm(local?'Save this device as the newest version? The cloud copy will be in history.':'Download this device’s copy and load the cloud version?'))return
+ locked9=true
+ try{
+ if(local){
+ const saved=await api9('save&rev='+head.rev,baseline9);rev9=saved.rev
+ }else{
+ export9()
+ const next=await api9('read&rev='+head.rev);view=0;apply9(next.raw,next.rev)
+ }
+ other9=0;dirty9=conflict9=false;await remember9();$('sheet').close();status9('Synced · v'+rev9)
+ }finally{locked9=false}
+}
+async function backup9(){
+ capture9()
+ popup('Backups & recovery',`<p>Personal profiles, photos, calendar and settings · 12 MB total. Shared spaces are separate. Downloaded files are unencrypted.</p><div class=row><button class=solid id=save9>Save now</button><button id=download9>Download backup</button></div>
+ <p role=status id=response9></p><div id=resolve9></div>
+ <h3>Restore or import</h3><p>Choose a V4 backup previously saved to this account or a V3 backup. V3 imports add supported items to the personal profile. Keep the original file for other records.</p>
+ <label>Choose backup file<input style="display:block;max-width:100%;padding:12px 0" type=file id=load9></label><div id=preview9></div>
+ <div id=drafts9></div><h3>Version history</h3><p>Up to 15 cloud saves, newest first. Restore an earlier version to undo a deletion.</p><div id=history9>Loading…</div>`)
+ $('save9').onclick=async()=>{await sync9();say9($('state9').textContent)}
+ $('download9').onclick=()=>perform9(async()=>{
+ await sync9()
+ if(dirty9)throw Error('Save online before downloading a restorable backup. Your draft stays on this device if storage is available.')
+ const copy=await api9('read&rev='+rev9)
+ export9(copy.raw);say9('Backup ready · version '+copy.rev)
+ })
+ $('load9').onchange=e=>perform9(async()=>{
+ const file=e.target.files[0];if(!file)return
+ $('preview9').replaceChildren();say9('Checking file…')
+ if(file.size>24*1024*1024)throw Error('File too large for this preview.')
+ const raw=await file.text(),a=JSON.parse(raw)
+ let result=raw,base=baseline9,label
+ if(a.format==='my-journal-backup'&&a.archiveVersion===1&&a.state){
+ if(await digest9(JSON.stringify(a.state))!==a.checksum)throw Error('V3 checksum mismatch.')
+ const m=migrate9(a);result=m.raw
+ label='V3 import · '+Object.entries(m.counts).map(([k,v])=>v+' '+k).join(' · ')+'. Timed events use 30 minutes. Projects include task summaries, not budgets or galleries. Imported items use default categories. Existing entries are preserved. Other sections stay in your V3 backup.'
+ }else{
+ if(a.format!=='my-journal-v4'||!(await api9('verify&digest='+await digest9(raw))).valid)throw Error('Backup changed or not saved to this account.')
+ parse9(raw);label='Verified V4 backup · '+Object.keys(a.profiles[0].entries).length+' personal day records'
+ }
+ say9(label)
+ const button=document.createElement('button');button.className='solid';button.textContent=a.format==='my-journal-v4'?'Restore backup':'Import supported items'
+ button.onclick=()=>perform9(()=>replace9(result,label,base));$('preview9').replaceChildren(button)
+ })
+ const drafts=await cacheOp9(s=>s.getAll()).catch(()=>[])
+ if(!$('drafts9'))return
+ if(localFail9)say9('Device storage unavailable. Keep this tab open until cloud save completes.')
+ for(const d of drafts.filter(x=>x.key!==tab9&&x.key!=='latest'&&x.raw!==baseline9)){
+ const row=document.createElement('div'),b=document.createElement('button'),remove=document.createElement('button')
+ b.textContent='Recover device draft · '+new Date(d.time).toLocaleString()
+ b.onclick=()=>perform9(()=>replace9(d.raw,'Recover this draft?'))
+ remove.textContent='Discard';remove.onclick=()=>perform9(async()=>{if(confirm('Discard this device draft?')){await cacheOp9(s=>s.delete(d.key));row.remove()}})
+ row.append(b,remove);$('drafts9').append(row)
+ }
+ try{
+ const versions=await api9('history')
+ if(!$('history9'))return
+ if(versions[0]?.rev>rev9){
+ other9=versions[0].rev
+ $('resolve9').innerHTML='<section class=panel5><h3>Another device saved changes</h3><p>Cloud version '+other9+' · this device started at '+rev9+'. Choose the copy to keep.</p><button onclick="perform9(()=>resolve9(false))">Use cloud copy</button><button onclick="perform9(()=>resolve9(true))">Keep this device</button></section>'
+ }
+ $('history9').innerHTML=versions.map(v=>'<div class=row><span>v'+v.rev+' · '+new Date(v.saved).toLocaleString()+'</span><button onclick="perform9(async()=>replace9((await api9(\'read&rev='+v.rev+'\')).raw,\'Restore version '+v.rev+'?\'))">Restore</button></div>').join('')||'No cloud saves yet.'
+ }catch{if($('history9'))$('history9').textContent='Connect to the internet to see history.'}
+}
+
 day=todayIndex;mode=settings().mode;entries=settings().entries
-draw()
-routeAdmin()
+boot9().catch(e=>{status9('Load failed · retry');$('state9').onclick=()=>location.reload()})
 </script></template></html>
