@@ -6,10 +6,11 @@
 @container(max-width:950px){#cards{grid-template-columns:1fr 1fr}article:last-child{grid-column:1/-1}.moods,.drops{max-width:320px}nav{gap:1px}.greet{padding-top:52px}}
 @container(max-width:650px){nav button{display:none}#cards{grid-template-columns:1fr;gap:15px}#hero{height:265px}#hero svg{width:100%;height:68%;bottom:0}#hero:before{background:linear-gradient(var(--wash) 32%,transparent 65%)}.greet{padding:20px 6%}.greet p{font-size:14px}#week button{padding:8px 4px;flex:1}#week small{font-size:11px}#fab{display:block;position:fixed;bottom:22px;right:max(6%,calc(50vw - 170px));width:54px;height:54px;font-size:23px;border-radius:50%;z-index:5;box-shadow:0 3px 16px #0003}#menu{position:fixed;right:max(6%,calc(50vw - 170px));bottom:84px;top:auto;max-height:65vh;overflow:auto}main{padding-bottom:82px}.logo{font-size:23px}}
 @media(max-width:710px){header{justify-content:center;gap:5px;padding:9px}header b{display:none}.seg button,header button{padding:8px}.bar{flex-wrap:nowrap;overflow:auto;justify-content:start;padding:10px;white-space:nowrap}.bar button{padding:8px}#frame{width:100%}main{border-radius:0}}
+[hidden]{display:none!important}select,input[type=search]{font:inherit;font-size:16px;border:1px solid #8886;border-radius:12px;background:inherit;color:inherit;padding:9px;max-width:100%}header label{font-size:14px;padding:0}#admin,#edit{display:block;border:1px solid #8886}#admin{font-weight:650;color:var(--accent)}#pins{display:flex;overflow:auto;white-space:nowrap;margin:0 3% 10px;gap:6px}#pins:empty{display:none}#pins button{background:var(--wash)}#menu{max-height:66vh;overflow:auto}dialog{background:var(--paper);color:var(--ink);width:min(660px,94vw,96cqw);padding:0;border:1px solid #8884;border-radius:20px;max-height:85dvh;overscroll-behavior:contain}dialog::backdrop{background:#1d172766;backdrop-filter:blur(4px)}dialog .row{position:sticky;top:0;background:var(--paper);padding:16px 5%;border-bottom:1px solid #8883;z-index:2}dialog h2{margin:0;font-size:23px}#body{padding:18px 5%}details,.suggest{padding:14px;background:var(--wash);margin-bottom:12px;border-radius:14px}summary{cursor:pointer;font-weight:600}.tools,.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools>*{min-width:0;width:100%}.grid{margin:10px 0 22px}.grid button{border:1px solid #8885;text-align:left;display:flex;align-items:center;justify-content:space-between;border-radius:12px;padding:12px;background:var(--card);gap:5px}.grid span{white-space:nowrap;font-size:13px}.grid [aria-pressed=true]{background:var(--ink);color:var(--paper)}#count{font-size:14px}dialog option{background:var(--paper)}@container(max-width:650px){.grid,.tools{grid-template-columns:1fr}nav{gap:5px}nav button{padding:8px}.logo{font-size:19px}dialog h2{font-size:19px}}@media(max-width:650px){.grid,.tools{grid-template-columns:1fr}}
 </style>
-<header><b>✳ &nbsp; Design studio &nbsp; <small>V4</small></b><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
+<header><b>✳ &nbsp; Design studio &nbsp; <small>V4</small></b><label>Demo account<select id=plan><option>Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
 <div class=bar id=themes></div><div id=frame><main id=page>
-<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><button id=home>Today</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button class=solid id=add>＋ Quick add</button></nav>
+<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><button id=home>Today</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
 <div id=menu hidden></div><button id=fab aria-label="My spaces" aria-expanded=false>✦</button>
 <section id=hero></section><div id=week></div><section id=cards></section></main></div>
 <footer>Phase 1 · Fictional journal · Changes last until you reload.</footer>
@@ -56,6 +57,74 @@ function toggle(v){$('menu').hidden=!v;for(let id of ['spaces','fab'])$(id).setA
 function layout(i){mode=i;openView(0)}
 function entry(){return entries[day]??={note:day===2?'Slow coffee, an open window, and a little time to paint before dinner.':'',tasks:day===2?[['Water the balcony plants',true],['Sketch by the lake',false],['Call Tara after dinner',false]]:[],water:day===2?4:0,mood:day===2?3:-1}}
 function quick(){openView(2);$('newtask').focus()}
+const groups={
+'Daily life':['Journal notes','Priorities','Wellness','Calendar','Universal list','Money','Travel diary','Body & habits','Wishlist','Memories','Look back','Vision board','Life bucket list','ChatGPT companion','Couple Corner'],
+'Student':['Study notes','Timetable','Exam planner','Flashcards','Learning & milestones','Study partners'],
+'Working professional':['Work planner','Meetings','Focus timer','Achievements','Leave tracker'],
+'Business owner':['Clients','Appointments','Invoices','Inventory','Business expenses'],
+'Homemaker':['Home projects','Garden','Kitchen & meals','Recipe book','Wardrobe','Home maintenance'],
+'Freelancer & creator':['Creative studio','Creator studio','Portfolio','Client projects','Card Studio','Bookshelf']}
+const tabs=Object.values(groups).flat(),profiles=Object.keys(groups),plans=['Administrator','Monthly','Yearly','Lifetime']
+let account=0,prefs={},panel='',filter='',category='All'
+function settings(){return prefs[account]??={selected:new Set(tabs.slice(0,3)),roles:new Set(['Working professional']),smart:true,notes:{}}}
+function admin(){return account===0}
+function tabButton(name){return '<button onclick="visit('+tabs.indexOf(name)+')">'+name+'</button>'}
+function visit(i){if(!settings().selected.has(tabs[i]))return;openView(i+1)}
+function shortcuts(){
+$('admin').hidden=!admin()
+$('menu').innerHTML=(admin()?'<button class=solid onclick="manage()">Admin portal</button>':'')+'<button onclick="customize()">⚙ Settings · My tabs</button><button onclick="openView(0)">Daily entry</button><button onclick="quick()">＋ Quick add</button><hr><small>My tabs</small>'+Array.from(settings().selected,tabButton).join('')+'<hr><small>Layout</small>'+buttons(['Focus · daily entry','Smart · priorities first','Max · all panels'],mode,'layout')
+$('pins').innerHTML=mode===2?Array.from(settings().selected,tabButton).join(''):''
+}
+function popup(title,body){
+toggle(false);$('title').textContent=title;$('body').innerHTML=body
+if(!$('sheet').open)$('sheet').showModal()
+$('sheet').scrollTop=0
+}
+function customize(){
+panel='tabs';filter='';category='All'
+popup('Make it yours','<small>'+plans[account]+' demo</small><p>Explore every profession. Removing a tab only hides its shortcut. Your demo notes stay here until reload.</p><details><summary>Profile & suggestions</summary><label><input type=checkbox id=smart>Suggest tabs based on my interests</label><div id=roles></div></details><div class=tools><input type=search id=find placeholder="Search all tabs" aria-label="Search all tabs"><select aria-label="Filter by profession" id=category>'+['All',...profiles].map(x=>'<option>'+x+'</option>').join('')+'</select></div><p id=count aria-live=polite></p><div id=choices></div>')
+$('smart').checked=settings().smart
+$('smart').onchange=e=>{settings().smart=e.target.checked;list()}
+for(let role of profiles.slice(1)){
+let label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=settings().roles.has(role);box.onchange=()=>{settings().roles[box.checked?'add':'delete'](role);list()};label.append(box,role);$('roles').append(label)}
+$('find').oninput=e=>{filter=e.target.value.trim().toLowerCase();list()}
+$('category').onchange=e=>{category=e.target.value;list()}
+list()
+}
+function list(){
+let s=settings(),n=0,html=''
+for(let [role,names] of Object.entries(groups)){
+if(category!=='All'&&role!==category)continue
+let shown=names.filter(x=>(role+' '+x).toLowerCase().includes(filter));if(!shown.length)continue
+n+=shown.length;html+='<h3>'+role+'</h3><div class=grid>'+shown.map(x=>'<button aria-pressed="'+s.selected.has(x)+'" onclick="flip('+tabs.indexOf(x)+')">'+x+'<span>'+(s.selected.has(x)?'✓ Added':'+ Add')+'</span></button>').join('')+'</div>'
+}
+let ideas=Array.from(s.roles).flatMap(role=>groups[role]).filter(x=>!s.selected.has(x)).slice(0,3)
+$('count').textContent=s.selected.size+' tabs in My spaces · '+n+' available here'
+$('choices').innerHTML=(s.smart&&ideas.length&&!filter&&category==='All'?'<div class=suggest><small>Suggested for you</small><div>'+ideas.map(x=>'<button onclick="flip('+tabs.indexOf(x)+')">＋ '+x+'</button>').join('')+'</div></div>':'')+(html||'<p>No matches. Try another profession or search term.</p>')
+}
+function flip(i){
+let s=settings(),x=tabs[i],was=s.selected.has(x);s.selected[was?'delete':'add'](x)
+if(was&&view===i+1)view=0
+draw();list()
+}
+function manage(){
+if(!admin())return
+panel='admin'
+popup('Admin portal','<small>Preview only · Fictional records</small><p>Review memberships, payments and messages. Live controls are disconnected.</p>'+[
+['Members & approvals','2 requests awaiting review','Anya · Monthly request','Kabir · Yearly request'],
+['Trials & renewals','1 trial ending soon','Riya · Trial ends tomorrow','Sam · Monthly renewal next week'],
+['Payments & plans','Monthly · Yearly · Lifetime','2 payments awaiting verification','Checkout and pricing settings'],
+['Community emails','1 draft','Welcome message · Draft','Service reminders · No scheduled messages'],
+['Feedback','1 new message','“I’d love a shortcut to Study notes.”']
+].map(([title,summary,...rows])=>'<details><summary>'+title+'<div class=meta>'+summary+'</div></summary>'+rows.map(r=>'<p>'+r+'</p>').join('')+'</details>').join(''))
+}
+function switchPlan(i){
+$('sheet').close();account=i;entries={};mode=0;day=2;openView(0)
+}
+$('plan').onchange=e=>switchPlan(e.target.selectedIndex)
+$('admin').onclick=manage;$('edit').onclick=customize
+$('done').onclick=()=>$('sheet').close()
+
 function draw(){
 let t=themes[theme],s=entry(),p=$('page')
 p.className=['petal','matcha','cherry','coast','stars','cottage'][theme]
@@ -68,7 +137,12 @@ $('frame').style.maxWidth=[1270,820,390][device]+'px'
 $('light').textContent=night?'☀ Day':'☾ Night'
 $('hero').innerHTML=art(t)+'<div class=greet><small>'+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][day]+' · May '+(10+day)+', 2027</small><h1>Good '+(night?'evening':'morning')+', Mira</h1><p>'+['A little room to bloom.','One quiet moment at a time.','Make a little joy today.','Let the day unfold.','A moment under the stars.','Slow down and settle in.'][theme]+'</p></div>'
 $('week').innerHTML=buttons(days.map((d,i)=>'<small>'+d+'</small><strong>'+(i+10)+'</strong>'),day,'date')
-$('menu').innerHTML='<small>My spaces</small>'+buttons(views,view,'openView')+'<button onclick="quick()">＋ Quick add</button><hr><small>Layout</small>'+buttons(['Focus · daily entry','Smart · priorities first','Max · all panels'],mode,'layout')
+shortcuts()
+if(view>3){
+let x=tabs[view-1];$('cards').className='single'
+$('cards').innerHTML='<article><small>Tab preview · '+profiles.find(role=>groups[role].includes(x))+'</small><h2>'+x+'</h2><textarea aria-label="Sample note" placeholder="Try a note in this space…"></textarea><button class=solid onclick="openView(0)">Daily entry</button> <button onclick="customize()">Edit tabs</button></article>'
+let field=$('cards').querySelector('textarea');field.value=settings().notes[x]||'';field.oninput=()=>settings().notes[x]=field.value;return
+}
 let parts=['<article><h2>Daily thoughts</h2><textarea aria-label="Daily thoughts" placeholder="What’s on your mind?" oninput="entry().note=this.value"></textarea></article>',
 '<article><h2>Priorities <span class=meta>'+s.tasks.filter(x=>x[1]).length+' / '+s.tasks.length+'</span></h2><div id=tasks></div><form class=row id=taskform><input type=text required maxlength=100 aria-label="New task" id=newtask placeholder="Add a task"><button class=solid>Add</button></form></article>',
 '<article><h2>How do you feel?</h2><div class=moods>'+buttons(['😞','😕','😐','🙂','🥰'],s.mood,'mood')+'</div><hr><div class=row><h3>Water</h3><span class="push meta">'+s.water+' / 8 glasses</span></div><div class=drops>'+Array.from({length:8},(_,i)=>'<button aria-label="Set '+(i+1)+' glasses" class="'+(s.water>i?'filled':'')+'" onclick="water('+(i+1)+')"><i></i></button>').join('')+'</div></article>']
@@ -88,6 +162,6 @@ $('add').onclick=quick
 for(let id of ['spaces','fab'])$(id).onclick=()=>toggle($('menu').hidden)
 document.addEventListener('click',e=>{if(!e.target.closest('#menu,#spaces,#fab'))toggle(false)})
 document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}
-$('reset').onclick=()=>{entries={};day=2;mode=0;openView(0)}
+$('reset').onclick=()=>{prefs={};entries={};day=2;mode=0;openView(0)}
 draw()
 </script></html>
