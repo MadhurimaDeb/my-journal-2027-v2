@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Memberships</title><style>body{max-width:850px;margin:5vh auto;padding:20px;font:17px/1.6 system-ui;color:#263e36;background:#fbf8f2}article,input,button,select{padding:14px;border:1px solid #ccd9ce;background:white;border-radius:12px;font:inherit;max-width:100%;overflow-wrap:anywhere}button{background:#275348;color:white;cursor:pointer}</style><a href="/#admin">Back to Admin</a><div id=msg role=status></div><main id=main></main><script>
+const $=s=>document.getElementById(s),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const options=a=>a.map(v=>'<option>'+esc(v)+'</option>').join('')
+let me,room='',data,filter='All',version=0,last='',busy=false
+const query=new URLSearchParams(location.search),token=location.hash.slice(1)
+async function api(op,body={}){
+ const form=body instanceof FormData
+ if(form){body.set('op',op);body.set('room',room)}
+ const res=await fetch('/api/shared',{method:'POST',headers:{'x-journal':'7'},body:form?body:JSON.stringify({...body,op,room})})
+ if(!res.ok){const message=await res.text();if(res.status===403&&room){version++;room='';data=null;$('main').textContent='Space closed. Return to shared spaces to check your access.'}throw Error(message)}
+ return op==='download'?res.blob():res.json()
+}
+async function act(fn){
+ if(busy)return
+ busy=true;$('msg').textContent=''
+ try{await fn()}catch(e){$('msg').textContent=e.message}finally{busy=false}
+}
+
+async function plans(){
+
+ room='';version++
+ const rows=await api('plans')
+ $('main').innerHTML='<section><h1>Preview plans</h1><p>Separate from live billing. Assign access after verifying a subscription. Monthly lasts 30 days and yearly lasts 365 days from today.</p><form id=grant class=row><input type=email name=email required placeholder="Member email"><select name=plan>'+options(['Monthly','Yearly','Lifetime','Revoke'])+'</select><button class=primary>Apply</button></form></section>'+rows.map(r=>'<article>'+esc(r.email)+' · '+r.plan+' · '+(r.until_ms<=Date.now()?'Inactive':r.plan==='Lifetime'?'Active':new Date(r.until_ms).toLocaleString())+'</article>').join('')
+ $('grant').onsubmit=e=>{e.preventDefault();const body=Object.fromEntries(new FormData(e.target));if(confirm('Apply '+body.plan+' to '+body.email+'?'))act(async()=>{await api('grant',body);await plans()})}
+}
+
+act(plans)
+</script></html>
