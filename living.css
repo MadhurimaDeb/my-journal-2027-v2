@@ -1,0 +1,209 @@
+.lvNav,.lvNav>div,.lvOrder>div,.lvBranch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lvNav{margin:14px 0;justify-content:space-between;font-size:13px}
+.lvNav>div{border-radius:24px;padding:4px;background:var(--soft);gap:0}
+.lvNav button[data-lens]{padding:8px clamp(9px,2cqw,20px);font-size:13px;color:var(--ink);background:none;border:0;border-radius:20px;min-height:32px}
+.lvNav button[aria-pressed=true]{background:var(--panel);box-shadow:0 2px 5px #0001;font-weight:600}
+.lvNav summary{cursor:pointer;padding:8px}
+.lvOrder>div{padding:3px 0}.lvOrder button:first-child{margin-left:auto}
+.lvSheet,.lvTrips button{position:relative;isolation:isolate;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:clamp(16px,3cqw,32px);border-radius:24px;margin:0 0 16px;overflow-wrap:anywhere}
+.lvSheet h2,.lvTrips b,.shell .lifeBoard .tileHead h2{font:normal clamp(23px,3cqw,32px)/1.18 Georgia,serif;letter-spacing:-.025em;margin:6px 0 15px}
+.lvSheet small,.lvTrips small{display:block;color:var(--muted);font:13px/1.6 system-ui}
+.lifeBoard>[data-module]{margin:0 0 18px;min-width:0}
+.lvGarden{background:linear-gradient(165deg,var(--panel) 24%,var(--soft))}
+.lvPots,.lvShelf,.lvTrips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:15px}
+.lvPots>div{text-align:center;font-size:14px;position:relative}
+.lvArt{display:block;aspect-ratio:1;width:min(100%,160px);margin:auto;background:url(assets/garden.png) no-repeat 0 0/300% 300%;filter:drop-shadow(0 6px 5px #462b1115)}
+.lvPots .lvArt{margin-bottom:13px;border-bottom:2px solid #b394614a}
+.lvMarks{display:flex;justify-content:center;gap:4px;margin-top:9px}
+.lvMarks i{width:9px;height:9px;border-radius:50%;border:1px solid var(--muted)}.lvMarks .m2{background:var(--accent)}.lvMarks .m0{opacity:.25}
+.shell[data-lens] .yearTile[data-savings]{display:block;padding:clamp(16px,3cqw,32px);background:linear-gradient(125deg,var(--panel),var(--tint))}
+.shell[data-lens] .yearTile[data-savings]:before{display:none}
+.shell[data-lens] .yearTile[data-savings]>.yearTiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,184px),1fr))}
+.shell[data-lens=Illustrated] [data-savings] .listrow{flex-direction:column;text-align:center;justify-content:flex-end;padding:38px 0 12px;gap:28px}
+.shell[data-lens=Illustrated] [data-savings] .detail{flex:0}
+.shell[data-lens=Illustrated] [data-savings] .fundJar{transform:scale(1.28)}
+.lvBar{display:grid;grid-template-columns:minmax(0,1fr) minmax(36px,1fr) auto;align-items:center;gap:12px;margin:14px 0;font-size:14px}
+.lvBar>span:first-letter{text-transform:uppercase}
+.lvBar i{display:block;height:10px;background:var(--soft);border-radius:12px}
+.lvSplit{display:grid;grid-template-columns:1fr 2fr;gap:25px;align-items:center}
+.lvRing{width:min(100%,200px);margin:auto;aspect-ratio:1;border-radius:50%;padding:10%}
+.lvRing>div{border-radius:50%;background:var(--panel);display:grid;text-align:center;place-content:center;height:100%;font:20px Georgia,serif}
+.lvBranch .lvArt{width:70px;margin:0}.lvBranch>div{flex:1}
+.lvAdd{position:absolute;right:18px;top:15px}
+.lvShelf button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.lvShelf .track{width:95%;margin-top:auto}
+.shell[data-lens=Illustrated] .lvShelf button>span{width:min(100%,152px);min-height:185px;display:grid;place-content:center;background:linear-gradient(95deg,#0004,transparent 6%,#0002 7%,transparent 9%),linear-gradient(#13231944,#13231977),var(--cloth);box-shadow:inset 0 0 0 8px #0001,2px 4px #ddc9ab,4px 6px 10px #34221230;outline:1px solid #f5e1b1a6;outline-offset:-14px;color:#fff9e2;font:20px/1.2 Georgia,serif;border-radius:4px 9px 9px 4px;padding:24px 17px;margin-bottom:12px}
+.shell[data-lens=Illustrated] .lvShelf button>span small{color:inherit;margin-top:12px}
+.lvTrips{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.lvTrips button{white-space:normal;text-align:left;padding:12px 12px 20px;box-shadow:0 6px 12px #33261109;font-size:14px}
+.lvTrips b{display:block;font-size:23px}
+.shell .lvScene{position:relative;display:block;width:100%;height:auto;inset:auto;aspect-ratio:2;border-radius:15px;mask-image:none;margin-bottom:14px}
+.lvSleep{overflow:hidden}.shell .lvSleep .lvScene{position:absolute;inset:0 0 auto auto;width:42%;z-index:-1;opacity:.32;mask-image:linear-gradient(135deg,transparent 10%,black)}
+.lvNights{display:flex;align-items:end;justify-content:space-around;font-size:12px}
+.lvNights>div{text-align:center}.lvNights i{display:block;background:linear-gradient(#909bbd,var(--accent));border-radius:10px;width:16px;margin:6px auto}
+.lvTea .lvArt{float:right;width:24%;max-width:134px;margin:-38px 0 0 15px}
+.lvTea{display:flow-root}
+.shell[data-lens=Illustrated] .v3-water:before{content:'';float:right;width:44px;height:65px;margin:6px 8px;background:linear-gradient(to top,#78b6c6 var(--water,0%),transparent 0);border:2px solid #83b7c4;border-radius:4px 4px 14px 14px;box-shadow:inset 6px 0 #ffffff55}
+.shell[data-lens=Illustrated] .scrap figure{padding:10px 10px 22px;background:var(--panel);box-shadow:0 5px 14px #0002;rotate:-1deg}
+.shell[data-lens=Illustrated] .scrap figure:nth-child(even){rotate:1deg}
+.shell[data-lens=Illustrated][data-view=kitchen] main>.card:has([data-act^="meal"]) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.shell[data-lens=Illustrated][data-view=kitchen] main>.card .cardhead{grid-column:1/-1}
+.shell[data-lens=Illustrated][data-view=kitchen] .listrow:has([data-act^="meal"]){background:var(--tint);border:0;padding:16px;border-radius:14px}
+.shell:is([data-lens=Compact],[data-lens=Analytics]) :is(.collectionArt,.lvScene,.lvArt,.travelPostcard){display:none!important}
+.shell:is([data-lens=Compact],[data-lens=Analytics]) .yearTiles .yearTile[data-collection]{display:block}
+.shell[data-lens=Compact] :is(.card,.yearTile,.lvSheet){padding:14px;border-radius:14px}
+.shell[data-lens=Compact] .landscape h1{font-size:25px}
+.shell.lvQuiet main{background:var(--bg)}
+.shell.lvQuiet :is(main,main *):has(#v3Focus)>:not(#v3Focus,:has(#v3Focus)),.shell.lvQuiet>:not(main){display:none!important}
+.shell.lvQuiet{display:block}.shell.lvQuiet main{width:100%;max-width:none;margin:auto}
+.shell.lvQuiet #v3Focus{min-height:85dvh;display:flex;justify-content:center;align-items:center;flex-wrap:wrap-reverse;background:radial-gradient(ellipse at 68% 45%,var(--tint),var(--panel) 74%);gap:40px}
+.lvQuiet .focus-visual{scale:1.3;margin:40px}
+@container (max-width:560px){
+ .lvPots,.lvShelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
+ .lvSplit{grid-template-columns:1fr}.lvRing{padding:18px;width:175px}
+ .lvBar{font-size:12px;gap:6px}.lvSheet h2{font-size:23px}
+ .lvTea .lvArt{float:none;margin:auto;width:96px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .shell:not([data-motion=Off]) :is(.lvShelf button,.lvTrips button,.lvPots .lvArt){transition:transform .25s}
+ .shell:not([data-motion=Off]) :is(.lvShelf button,.lvTrips button,.lvPots .lvArt):hover{transform:translateY(-4px)}
+}
+.lvLoan{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lvLoan time,.lvDates>div{background:var(--soft);padding:12px;border-radius:15px}
+.lvDates,.lvRack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,106px),1fr));gap:10px;text-align:center;font-size:14px}
+.lvDates b{display:block;font:30px Georgia,serif;margin-bottom:6px}
+.lvRack{background:linear-gradient(transparent 8px,#ac8258 8px 13px,transparent 13px)}
+.lvRack svg{display:block;width:min(100%,105px);margin:auto}
+.lvBlanks summary{padding:16px;cursor:pointer;color:var(--muted)}
+.shell[data-lens=Illustrated][data-view=bucket] .task{flex-wrap:wrap;padding:12px;margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radius:16px}
+.shell[data-view=bucket] .task .lvScene{flex:0 0 100%;aspect-ratio:2.8;margin:0}
+.shell[data-lens=Illustrated] .scrap figure:not(.entire){position:relative}
+.shell[data-lens=Illustrated] .scrap figure:not(.entire):after{content:'';position:absolute;width:32%;height:16px;left:34%;top:-4px;background:#d3bb8d88;rotate:-3deg;pointer-events:none}
+.lvShelf button>span,.lvPots b{max-width:100%;overflow-wrap:anywhere}
+.lvSheet .mini{padding-right:65px}
+.lvNumbers>div{padding:10px;border-bottom:1px solid var(--line)}
+.lvNumbers b{display:inline-block;min-width:65px}
+.lvNav button[data-widget]{padding:6px 12px;background:none;color:var(--ink);border:none}
+.lvNav button[data-widget][aria-pressed=true]{background:var(--panel)}
+
+/* Weekday scrapbook */
+.lvDiary{container-type:inline-size;border-radius:22px;background:var(--soft);margin:0 0 20px;border:1px solid var(--line);overflow:hidden}
+.lvWeek{display:grid;grid-template-columns:.6fr repeat(7,1fr) .6fr;gap:2px;padding:8px}
+.lvWeek button{padding:6px 0;min-width:0;background:none;border:none;color:var(--ink);font-size:clamp(11px,2cqw,14px);border-radius:14px}
+.lvWeek b{display:block;font:600 18px Georgia,serif;margin-top:3px}
+.lvWeek button[aria-pressed=true]{background:var(--panel);box-shadow:0 2px 6px #241b1220}
+.lvPaper{display:grid;grid-template-columns:1fr 31%;align-items:center;background:linear-gradient(115deg,#c8954c0c,transparent 45%,#bc884c17),var(--panel);padding:clamp(16px,4cqw,42px);gap:6%;border-top:1px dashed var(--line);color:var(--ink);overflow-wrap:anywhere}
+.lvPaper figure{grid-area:1/2;transform:rotate(4deg);margin:0 5% 12% 0;background:#fffaf0;color:#625649;padding:5%;box-shadow:0 2px 4px #2e210d21,0 9px 17px #36271320;position:relative;align-self:start;margin-top:8%}
+.lvPaper figure:before{content:"";position:absolute;left:24%;width:50%;height:13%;top:-6%;background:repeating-linear-gradient(90deg,#c1a27085 0 6px,#dcc49099 6px 12px);transform:rotate(-12deg);z-index:1}
+.lvPaper figure .lvScene,.lvPaper figure img{aspect-ratio:1.55;width:100%;object-fit:cover;border-radius:0;margin:0;display:block}
+.lvPaper figcaption{text-align:center;padding:6% 0 2%;font:italic clamp(13px,2.3cqw,20px) Georgia,serif}
+.lvPaper .lvArt{width:48%;position:absolute;left:-25%;bottom:-23%;transform:rotate(-18deg)}
+.lvInk{min-width:0;grid-area:1/1}
+.lvInk h2{font:italic 500 clamp(32px,6cqw,58px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0 0 12px}
+.lvInk ul{list-style:none;padding:0;margin:0 0 12px}
+.lvInk li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.lvInk small{flex:0 0 5.5em;text-transform:uppercase;letter-spacing:.07em;font-size:10px;padding-top:4px;font-weight:700}
+.lvInk blockquote{white-space:pre-wrap;font:italic 18px/1.5 Georgia,serif;margin:14px 0}
+.lvInk button{margin:8px 6px 0 0}.lvInk summary{cursor:pointer}
+@container (max-width:570px){
+ .lvPaper{display:block;padding:18px 14px}.lvPaper figure{float:right;width:34%;margin:5px 2% 30px 8%}
+ .lvInk li{display:block;font-size:14px}.lvInk small{display:block;padding:0}
+ .lvWeek{padding:5px 2px}.lvWeek button{min-height:48px}.lvInk h2{font-size:clamp(24px,8cqw,36px)}
+}
+.lvFonts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;align-items:end;padding:20px 0;margin:18px 0;border-block:1px solid var(--line)}
+.lvFonts :is(h3,p,div){grid-column:1/-1;margin:0}.lvFonts div{background:var(--soft);border-radius:16px;padding:18px}
+.lvFonts :is(label,input,select){min-width:0;width:100%;display:block}.lvFonts p:empty{display:none}
+.shell.lvBody,.shell.lvBody :is(input,select,button,textarea,p,li,blockquote,figcaption,.mini,.tiny,.sub,.dateCaption){font-family:var(--lvBody)!important}
+.shell.lvHeadings :is(h1,h2,h3,h4,.brand strong,.lvWeek b){font-family:var(--lvHeadings)!important}
+
+/* Planner pages */
+.lvPanel{container-type:inline-size}
+.lvPlannerNav,.lvPlannerNav>div,.lvWeekBoard header,.lvWeekBoard footer,.lvPlan{display:flex;align-items:center;gap:6px}
+.lvPlannerNav{flex-wrap:wrap;justify-content:space-between;gap:10px;margin:16px 0;font-size:13px}
+.lvPlannerNav>div{flex-wrap:wrap}
+.lvPlannerNav>div:first-child{background:var(--soft);border-radius:22px;padding:4px}
+.lvPlannerNav button,.lvWeekBoard button,.lvMonths button{background:transparent;border:none;color:var(--ink);box-shadow:none;min-width:0;padding:6px 10px;font-size:13px}
+.lvPlannerNav button[aria-pressed=true],.lvMonths button[aria-pressed=true]{background:var(--panel);box-shadow:0 2px 6px #2d21181a;border-radius:18px}
+.lvWeekBoard,.lvMonths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.lvWeekBoard article,.shell .tapGrid[data-logday] .quickGroup,.shell .v3-open-list>.arow{position:relative;border:1px solid color-mix(in srgb,var(--tone) 33%,var(--line));border-radius:18px;background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 27%,var(--panel)),color-mix(in srgb,var(--tone) 15%,var(--panel)));padding:15px;min-width:0}
+.lvWeekBoard article{display:flex;flex-direction:column;min-height:208px;gap:8px}
+.lvWeekBoard article:nth-child(3n+1):before,.lvWeekBoard article:nth-child(6):before{content:"";width:54px;height:14px;background:repeating-linear-gradient(50deg,#ffffff65 0 4px,#97625a24 4px 8px),var(--tone);position:absolute;top:-6px;left:44%;transform:rotate(-5deg);opacity:.75}
+.lvWeekBoard article.lvChosen{outline:2px solid var(--accent);outline-offset:-2px}
+.lvWeekBoard header{justify-content:space-between;flex-wrap:wrap;font-size:13px}
+.lvWeekBoard header strong{font:normal 26px Georgia,serif}
+.lvWeekBoard button{padding:3px;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.lvWeekBoard button:hover{background:#ffffff35}
+.lvPlans{max-height:220px;overflow:auto;flex:1 0 auto}
+.lvPlan{align-items:baseline;gap:4px}
+.lvPlan small{display:block;margin-top:2px}
+.lvPlan .lvTick{align-self:flex-start;display:grid;place-items:center;width:28px;min-height:28px;flex:none;border-radius:50%;padding:0}
+.lvTick:before{content:'';height:15px;width:15px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 42%,transparent)}
+.lvTick[aria-pressed=true]:before{display:none}
+.lvTick[aria-pressed=true]+button{text-decoration:line-through;opacity:.7}
+.lvWeekBoard footer{margin-top:auto;border-top:1px dashed var(--line);flex-wrap:wrap}
+.lvWeekBoard footer button{font-weight:600;min-height:35px}
+.lvMonths{grid-template-columns:repeat(7,1fr);gap:5px;background:var(--soft);padding:12px;border-radius:20px;text-align:center;font-size:12px}
+.lvMonths button{padding:6px 0;min-height:52px}.lvMonths small{display:block}
+.shell[data-view=calendar]:is([data-span=Day],[data-span=Week]) .dashboard>div:first-child{display:none}
+.shell[data-view=calendar]:is([data-span=Day],[data-span=Week]) .dashboard{grid-template-columns:1fr}
+@container(max-width:840px){.lvWeekBoard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:510px){.lvWeekBoard{grid-template-columns:1fr}.lvWeekBoard article{min-height:136px}.lvPlannerNav button{padding:6px}.lvPlannerNav b{font-size:12px}.lvWeekBoard .lvPlan button{min-height:36px;font-size:15px}}
+.shell .v3-open-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.shell .v3-open-list>.arow{margin:0;flex-wrap:wrap;gap:10px}
+.shell .tapGrid[data-logday]{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:14px}
+.shell .tapGrid[data-logday] .quickGroup{padding:18px}
+.shell .tapGrid[data-logday] .pill{position:relative;display:flex;flex:1 0 auto;justify-content:center;align-items:center;flex-direction:column;gap:3px;padding:8px;min-height:42px;border:1px solid transparent;background:color-mix(in srgb,var(--panel) 70%,transparent);border-radius:13px;cursor:pointer}
+.shell .tapGrid[data-logday] .pill input{position:absolute;opacity:0}
+.shell .tapGrid[data-logday] .pill:before{display:none!important}
+.shell .tapGrid[data-logday] .pill:has(:checked){border-color:var(--ink);background:var(--panel);color:var(--ink);font-weight:bold}
+.shell .tapGrid[data-logday] .pill:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.lvEmoji{font-size:21px}.shell .tapGrid[data-logday] button{min-height:42px}
+.shell .quickGroup:has([name=tap_mood]) .pill{padding:6px 3px}
+.shell .quickGroup:has([name=tap_food]) .pill{flex-basis:44%}
+.shell .lvSleep{background:linear-gradient(125deg,#272e50,#4e5579);color:#fff}
+.shell .lvSleep :is(.mini,h2){color:inherit}
+.shell .lvSleep .lvScene{opacity:.65;width:65%;height:100%;mask-image:linear-gradient(90deg,transparent,#000)}
+.lvNights{margin-top:18px;padding:16px;border-radius:18px;background:#171b3780;gap:4px}
+.lvNights>div{flex:1}.lvNights i{background:linear-gradient(#ffe9ad,#bfb1ea 55%,#8a99cd);width:clamp(12px,3vw,35px);border-radius:20px 20px 5px 5px}
+.shell .yearTiles .yearTile:has(.linePlot){border:1px solid var(--line);border-radius:23px;padding:20px;background:linear-gradient(140deg,color-mix(in srgb,var(--paint) 14%,var(--panel)),var(--panel) 78%)}
+.lvMetric{display:flex;align-items:center;gap:14px;margin:12px 0}
+.shell .lvMetric .v3-scene-image{position:relative;inset:auto;display:block;width:28%;height:auto;aspect-ratio:1.25;mask-image:none;border-radius:44% 44% 12px 12px;flex:none}
+.shell .lvMetric p{font-size:13px}.shell .lvMetric p b{color:var(--ink)!important}
+.shell .linePlot{background:color-mix(in srgb,var(--panel) 74%,transparent);border-radius:14px;padding:12px}
+.shell .linePlot output{color:var(--ink);padding:8px 0}
+.shell .linePlot svg{overflow:visible}
+.shell :is(.quilt,.trackerField){background:linear-gradient(125deg,color-mix(in srgb,#9dcdb8 16%,var(--panel)),var(--panel) 65%);border-radius:22px}
+.shell .pixels button,.shell .mosaic button{border-radius:40% 40% 40% 2px}
+.shell[data-lens=Compact] .lvMetric .v3-scene-image{display:none}
+.shell[data-lens=Compact] .lvWeekBoard article{min-height:138px;padding:10px}
+.shell[data-lens=Compact] .lvWeekBoard article:before{display:none}
+.shell .lvInk li .lvTick{display:inline-grid;place-items:center;border:0;background:transparent;box-shadow:none;padding:0;width:28px;min-height:28px;margin:0;flex:none;float:left}
+.shell .lvInk li .lvTick:hover:before{background:var(--accent)}
+.shell .quilt .pixelLine{display:block}
+.lvAnnual{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:12px;margin-top:18px}
+.lvMiniMonth{padding:12px;border-radius:16px;background:color-mix(in srgb,var(--tone) 8%,var(--panel))}
+.lvMiniMonth header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:18px Georgia,serif}
+.lvMiniMonth small{font:12px system-ui}
+.lvMiniMonth>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.shell .lvMiniMonth button{width:100%;min-width:0;min-height:0;aspect-ratio:1;border:none;padding:0;border-radius:45% 45% 45% 2px}
+.lvMiniMonth button:is(:hover,:focus-visible){outline:2px solid var(--ink)}
+@media(max-width:520px){.lvAnnual{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.lvMiniMonth{padding:8px}.lvInk .lvTick{margin-right:6px!important}}
+
+/* Personal pictures */
+.itemPicker{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--soft);min-width:0;flex-wrap:wrap}
+.itemPicker>div:last-child{flex:1 1 180px;min-width:0}
+.itemPicker label{display:block;font-weight:600}
+.itemPicker input[type=file]{margin:8px 0;padding:6px;width:100%;min-width:0;max-width:100%;font-size:13px}
+.itemPicker input::file-selector-button{padding:9px 12px;background:var(--panel);color:var(--ink);border-radius:12px;border:1px solid var(--line);cursor:pointer}
+.itemPicker button{margin-top:8px}.itemPicker button[hidden],.itemPreview:empty{display:none}
+.itemPhoto{display:block;object-fit:cover;border-radius:12px;max-width:100%}
+.itemPhoto.preview{width:102px;height:102px;object-fit:contain;background:var(--panel)}
+.itemPhoto.thumb{width:48px;height:48px;flex:none}
+:is(.task-title,.arow,.lvInk,.journeyStop,.detail,.lvPlanText) .itemPhoto.thumb{float:left;margin:0 10px 4px 0}
+.lvPlanText .itemPhoto.thumb,.lvInk .itemPhoto.thumb{width:32px;height:32px}
+.itemPhoto.bannerPhoto{width:100%;aspect-ratio:2.6;margin-bottom:14px}
+.itemPhoto.plantPhoto{width:min(100%,160px);aspect-ratio:1;margin:0 auto 12px;border:4px solid var(--panel);box-shadow:0 5px 14px #29190718;border-radius:48% 48% 15px 15px}
+.itemPhoto.bookPhoto{width:100%;height:120px;margin-bottom:10px;object-fit:contain}
+.itemPhoto.coverPhoto{width:100%;height:100%}
+.shell .listrow:has(>.itemPhoto){flex-wrap:wrap}
+.shell .listrow:has(>.itemPhoto)>.detail{min-width:min(125px,100%)}

@@ -1,0 +1,29 @@
+/* V3 foundation surfaces inherit every existing palette and dark-mode variable. */
+.v3-open-card { border-top: 3px solid var(--accent); }
+.v3-count { background:var(--soft); color:var(--ink); border-radius:999px; padding:5px 12px; font-size:.86rem; white-space:nowrap; }
+.v3-open-list { max-height:25rem; overflow:auto; }
+.v3-open-list .arow { gap:12px; }
+.v3-open-list .arow>div { min-width:0; overflow-wrap:anywhere; }
+.v3-open-list button { flex:none; min-height:36px; }
+.v3-guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px; }
+.v3-guide-grid .card { margin:0; }
+.v3-guide-banner { padding:16px; margin:0 0 16px; border-radius:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; background:var(--soft); border:1px solid var(--line); color:var(--ink); }
+.v3-guide-banner p { margin:5px 0 0; }
+.v3-guide-banner .mini { color:var(--ink); letter-spacing:.08em; }
+.v3-med-setup { margin:12px 0; }
+.v3-med-row { padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:12px; margin:10px 0; }
+.v3-med-row .row { justify-content:space-between; }
+.v3-med-row .formgrid { margin-top:10px; }
+.v3-undo { position:fixed; z-index:1000; left:50%; bottom:max(75px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; align-items:center; gap:8px; width:max-content; max-width:calc(100vw - 24px); border:1px solid var(--line); background:var(--panel); box-shadow:0 8px 32px #0002; padding:10px 12px; border-radius:12px; color:var(--ink); }
+.v3-highlight { outline:2px solid var(--accent); outline-offset:4px; border-radius:8px; }
+.v3-divider { border:0; border-top:1px solid var(--line); margin:18px 0; }
+.v3-archive-warning { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:12px; margin:12px 0; }
+#v3ArchiveForm { display:grid; gap:12px; }
+#v3ArchiveForm input[type=file] { width:100%;max-width:100%; }
+#v3ArchiveForm label:not(.pick) { display:grid; gap:5px; }
+#v3ArchiveForm .pick { align-items:center; }
+.v3-water .row { align-items:center; }
+.v3-water .track { margin-top:10px; }
+@media(max-width:699px){.v3-guide-banner { padding:12px; }.v3-guide-banner .row{width:100%;}.v3-open-list {max-height:20rem;} }
+.v3-open-actions { flex:none; display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end; }
+@media(max-width:430px){.v3-open-actions{max-width:45%;}.v3-open-actions button{padding-inline:7px;}}

@@ -1,0 +1,181 @@
+/* A shared scenic frame. Image sheet is original artwork for My Journal. */
+.v3-scene-image{position:absolute;inset:0 0 0 auto;width:66%;background-image:url('assets/journal-scenes.jpg');background-size:200% 300%;background-position:0 0;background-repeat:no-repeat}
+.v3-scene-image[data-scene="Koi pond"]{background-position:100% 0}
+.v3-scene-image[data-scene="Night sky"]{background-position:0 50%}
+.v3-scene-image[data-scene="Kitchen"]{background-position:100% 50%}
+.v3-scene-image[data-scene="Village"],.v3-scene-image[data-scene="Snow village"]{background-position:0 100%}
+.v3-scene-image[data-scene="Reading"]{background-position:100% 100%}
+.v3-scene-image[data-light=night]{filter:brightness(.70) saturate(.8)}
+.v3-scene-image[data-light=dusk]{filter:brightness(.92) sepia(.12)}
+.skyArt[data-weather=Cloudy] .v3-scene-image{filter:saturate(.55)}
+.skyArt[data-weather=Rain] .v3-scene-image,.skyArt[data-weather=Storm] .v3-scene-image{filter:brightness(.62) saturate(.6)}
+.skyArt[data-weather=Fog] .v3-scene-image{filter:contrast(.62) brightness(1.08)}
+.sectionScene{position:relative!important;isolation:isolate;overflow:hidden;min-height:174px;padding:clamp(20px,3vw,36px)!important;border-radius:22px!important;background:var(--panel)!important;border:1px solid var(--line);color:var(--ink)!important;gap:16px}
+.sectionScene>div:not(.skyArt){position:relative;max-width:100%;min-width:0}
+.sectionScene h1{font:normal clamp(28px,3.2vw,48px)/1.12 Georgia,serif!important;letter-spacing:-.035em;color:var(--ink)}
+.sectionScene p,.sectionScene .sub{color:var(--ink)}
+.sectionScene .hero-right{background:var(--panel);padding:5px;border-radius:10px}
+.sectionProgress{margin-top:12px!important;margin-bottom:16px!important}
+
+.plainDay .landText h1,.plainDay .landText p{display:block}
+.sceneView:not(.plainDay) .yearHero.sectionScene{background:var(--panel)}
+.sceneView .skyArt .lightDust{animation:none}
+.shell.paused *,.shell.paused *::before,.shell.paused *::after{animation-play-state:paused!important}
+.shell[data-motion=Off] *,.shell[data-motion=Off] *::before,.shell[data-motion=Off] *::after{animation:none!important;transition:none!important}
+.shell :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.focus-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(135px,32%);gap:20px;align-items:center;overflow:hidden;background:linear-gradient(120deg,var(--panel) 55%,var(--soft))!important;padding:clamp(18px,3vw,28px)!important}
+.focus-copy h2{font:normal clamp(23px,2.8vw,31px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:7px 0}
+.focus-time{font:normal clamp(38px,5vw,64px)/1.15 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.05em;margin:10px 0 0}
+.focus-controls{margin-top:14px}.focus-visual{text-align:center;min-width:0}.focus-visual>.tiny{margin-top:12px}
+.focus-stage{height:160px;position:relative;width:100%;max-width:210px;margin:auto;isolation:isolate}
+.focus-ground{position:absolute;bottom:0;left:9%;width:82%;height:16%;border-radius:50%;background:radial-gradient(ellipse,#26322c35,transparent 70%);z-index:-1}
+.focus-object,.focus-liquid,.focus-flame,.focus-shine{position:absolute}
+.art-candle .focus-object{bottom:8%;height:calc(22% + 43% * var(--focus-left));left:35%;width:30%;border-radius:10% 10% 8% 8%;background:linear-gradient(90deg,#cfaa76,#f9e8b5 38%,#e5c383 80%,#b38c5e);box-shadow:inset 0 6px #fff3ce80,0 4px 12px #46332130;transition:height .7s linear}
+.art-candle .focus-flame{bottom:calc(30% + 43% * var(--focus-left));height:32px;width:16px;left:calc(50% - 8px);background:radial-gradient(ellipse at 55% 82%,#fffbe1 0 21%,#fac85a 40%,#e68d48 70%,transparent 73%);border-radius:70% 20% 65% 50%;box-shadow:0 0 20px 4px #e7ad5e55;transition:bottom .7s linear}
+.focus-card.quiet .art-candle .focus-flame{animation:flame 2s ease-in-out infinite alternate}
+@keyframes flame{from{transform:rotate(-3deg) scaleX(.88)}to{transform:rotate(3deg) scaleX(1.1)}}
+.art-ice .focus-object{width:calc(25% + 35% * var(--focus-left));height:calc(18% + 45% * var(--focus-left));bottom:12%;left:50%;transform:translateX(-50%) rotate(-8deg);border-radius:18px;box-shadow:inset 5px 5px 14px #fff9,0 4px 15px #83b3ca55;background:linear-gradient(145deg,#d5f5ff,#8cc8de88 42%,#edfaff 48%,#6fabc8aa);transition:width .7s,height .7s}
+.art-ice .focus-liquid{bottom:5%;left:10%;width:80%;height:calc(5% + 10% * (1 - var(--focus-left)));border-radius:50%;background:radial-gradient(ellipse,#b2dfea99,#89aab533 65%,transparent 72%)}
+.art-garden .focus-object{bottom:8%;left:28%;width:44%;height:30%;border-radius:7px 7px 18px 18px;background:linear-gradient(90deg,#a76b55,#dcac8d,#a76b55)}
+.art-garden .focus-flame{bottom:37%;left:49%;height:calc(9% + 45% * (1 - var(--focus-left)));width:4px;background:#517955;border-radius:5px;transition:height .7s}
+.art-garden .focus-flame::before,.art-garden .focus-flame::after{content:'';position:absolute;top:0;width:28px;height:15px;border-radius:100% 0 100% 0;background:#81a66f;transform:rotate(-26deg);transform-origin:right bottom;right:2px}
+.art-garden .focus-flame::after{left:2px;transform:rotate(22deg) scaleX(-1);transform-origin:left bottom;background:#5f875d}
+.search-results{display:grid;gap:8px;margin-top:10px;max-height:45vh;overflow:auto}
+.search-hit{display:grid;text-align:left;gap:5px;white-space:normal;overflow-wrap:anywhere;font-size:13px}
+.search-hit span{color:var(--muted);font-weight:400}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin:12px 0}
+.svc-grid label{display:grid;gap:6px;font-size:13px}.svc-categories{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.svc-categories label{display:flex;align-items:center;gap:5px}
+.svc-note{font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.fundJar{box-shadow:inset 4px 0 8px #fff3,inset -5px 0 10px #5551,0 4px 12px #0001}.fundJar i{transition:height .65s ease}
+.topactions{flex-wrap:wrap}.topactions button{white-space:nowrap}
+@media(max-width:700px){.v3-scene-image{width:100%}.sectionScene{align-items:flex-start!important;min-height:210px;padding-top:136px!important;flex-wrap:wrap}.sectionScene .skyArt{height:155px}.sectionScene .skyArt:after{background:linear-gradient(0deg,var(--panel),transparent 38%)}.sectionScene .hero-right{padding:0}.focus-card{grid-template-columns:minmax(0,1fr) minmax(95px,31%);gap:8px}.focus-stage{height:115px}.focus-visual>.tiny{font-size:10px}.focus-controls{gap:6px}.focus-controls button{padding:8px}.topactions{gap:4px!important}}
+@media(prefers-reduced-motion:reduce){.shell *,.shell *::before,.shell *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Dashboard progress must never sit directly over a photograph. */
+.yearHero.sectionScene>.pieRow{padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;flex:0 1 auto;box-shadow:0 3px 14px #0000000a}
+.yearHero.sectionScene>.pieRow h3,.yearHero.sectionScene>.pieRow p{color:var(--ink)}
+@media(max-width:700px){.yearHero.sectionScene>.pieRow{width:100%;padding:8px 10px}}
+.sceneView .skyArt[data-weather=Rain] .lightDust,.sceneView .skyArt[data-weather=Storm] .lightDust{inset:-30px -20px -30px 40%;background:repeating-linear-gradient(108deg,transparent 0 28px,#d6edff75 29px,transparent 30px 55px);animation:drizzle 3s linear infinite}
+.sceneView .skyArt[data-weather=Snow] .lightDust{inset:0 0 0 40%;background:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/45px 65px,radial-gradient(circle,#fff 1px,transparent 2px) 23px 32px/84px 70px;animation:drizzle 8s linear infinite}
+.sceneView[data-motion=Gentle] .skyArt .lightDust{animation-duration:10s}
+
+/* Illustrated journal — each painting occupies one cell of an original sheet. */
+.v3-scene-image:is([data-scene=Travel],[data-scene=Coins],[data-scene=Planner],[data-scene=Moon]){
+ background-image:url('assets/paint-720.jpg');background-size:201% 201%}
+.v3-scene-image:is([data-scene=Kitchen],[data-scene=Garden],[data-scene=Books],[data-scene=Spa]){
+ background-image:url('assets/paint-e78.jpg');background-size:201% 201%}
+.v3-scene-image:is([data-scene=Camera],[data-scene=Home],[data-scene=Paint],[data-scene=Wardrobe],[data-scene=Yoga],[data-scene=Cake],[data-scene=Telescope],[data-scene=Typewriter],[data-scene=Sail]){
+ background-image:url('assets/paint-322.jpg');background-size:303% 303%}
+.v3-scene-image:is([data-scene=Travel],[data-scene=Kitchen],[data-scene=Camera]){background-position:0 0}
+.v3-scene-image:is([data-scene=Coins],[data-scene=Garden],[data-scene=Paint]){background-position:100% 0}
+.v3-scene-image:is([data-scene=Planner],[data-scene=Books],[data-scene=Telescope]){background-position:0 100%}
+.v3-scene-image:is([data-scene=Moon],[data-scene=Spa],[data-scene=Sail]){background-position:100% 100%}
+.v3-scene-image[data-scene=Home]{background-position:50% 0}
+.v3-scene-image[data-scene=Wardrobe]{background-position:0 50%}
+.v3-scene-image[data-scene=Yoga]{background-position:50% 50%}
+.v3-scene-image[data-scene=Cake]{background-position:100% 50%}
+.v3-scene-image[data-scene=Typewriter]{background-position:50% 100%}
+.shell:is(.sceneView,.landDay) .main{container:journal / inline-size}
+.shell:is(.sceneView,.landDay) .landscape{border-radius:24px!important;box-shadow:0 8px 24px #41342a08}
+.shell .skyArt{container-type:size;left:44%}
+.shell .skyArt .v3-scene-image{width:max(100cqw,150cqh);height:max(100cqh,66.6667cqw);inset:50% auto auto 50%;transform:translate(-50%,-50%)}
+.shell .skyArt:after{background:linear-gradient(90deg,var(--panel),transparent 29%)}
+.shell .skyArt .lightDust{left:0}
+.shell .sectionScene{min-height:clamp(216px,26cqw,315px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
+.shell .sectionScene>div:not(.skyArt){width:49%;max-width:49%}
+.shell .sectionScene .hero-right{justify-content:flex-start;padding:0;background:none}
+.shell .sectionScene .hero-right:empty{display:none}
+.shell .sectionScene h1,.shell .landText h1{font-family:Georgia,serif;letter-spacing:-.036em;margin:4px 0 10px}
+.shell .sectionScene p{line-height:1.55;margin:0;color:color-mix(in srgb,var(--ink) 83%,var(--panel))}
+.shell .landText{width:51%;padding:clamp(24px,4cqw,52px)}
+.shell .yearHero.sectionScene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-right:50%!important;align-content:center;gap:18px 12px}
+.shell .yearHero.sectionScene>div:not(.skyArt){width:100%;max-width:100%}
+.shell .yearHero.sectionScene>div:nth-child(2){grid-column:1/-1}
+.shell .yearHero.sectionScene>.pieRow{padding:0;background:none;box-shadow:none;border:none;gap:10px;flex-wrap:wrap}
+.yearHero.sectionScene .wheel{width:62px;height:62px;flex:none}
+.yearHero.sectionScene .wheel strong{width:48px;height:48px;font-size:14px}
+.yearHero.sectionScene .pieRow h3{font-size:14px}
+.yearHero.sectionScene .pieRow p{font-size:12px}
+.shell .sectionProgress{border-radius:18px;margin:16px 0;background:var(--panel)}
+.shell .sectionProgress .bhead{display:block;padding:clamp(18px,2.4cqw,28px);background:linear-gradient(110deg,color-mix(in srgb,var(--soft) 48%,var(--panel)),var(--panel))}
+.shell .sectionProgress .bhead>div{width:100%;max-width:none}
+.sectionProgress .bstat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:9px 14px;font-size:14px}
+.sectionProgress .bstat:first-child{margin-top:0}
+.sectionProgress .bstat .track{grid-column:1/-1;height:8px;width:100%;margin:0;border-radius:8px;background:color-mix(in srgb,var(--ink) 12%,var(--panel))}
+.sectionProgress .bstat span{white-space:normal;float:none;text-align:right;color:var(--ink)}
+.sectionProgress .bfoot{padding:14px clamp(18px,2.4cqw,28px);border-top:1px solid var(--line)}
+.sceneView .main :is(.cardhead,.tileHead) h2,.travelEmpty h2,.sceneView .main>h2{font:normal clamp(22px,2.6cqw,30px)/1.2 Georgia,serif;letter-spacing:-.025em}
+.travelEmpty{padding:clamp(24px,4cqw,44px);display:flex;align-items:center;justify-content:center;gap:clamp(22px,4cqw,46px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(130deg,var(--panel),color-mix(in srgb,var(--tint) 32%,var(--panel)))}
+.travelEmpty>div+div{max-width:385px}.travelEmpty h2{margin:0 0 10px}.travelEmpty p{line-height:1.65;margin:0}
+.travelPostcard{position:relative;width:clamp(140px,23cqw,240px);aspect-ratio:1.5;flex:none;background:#fffaf0;border:8px solid #fffaf0;border-bottom-width:18px;transform:rotate(-5deg);box-shadow:0 7px 15px #2f271d25}
+.travelPostcard:after{content:'';position:absolute;width:36%;height:20px;left:32%;top:-16px;background:#d5b583a8;transform:rotate(8deg)}
+.travelPostcard .v3-scene-image{width:100%}
+.shell[data-view=trips] .aglow{background:linear-gradient(120deg,var(--soft),var(--panel));padding:22px;border-radius:18px}
+.shell .yearTile[data-savings]{display:grid;grid-template-columns:minmax(0,1fr) 33%;gap:0 18px;position:relative;isolation:isolate;overflow:hidden}
+.shell .yearTile[data-savings]::before{content:'';position:absolute;inset:0 0 0 auto;width:37%;background:url('assets/paint-720.jpg') 100% 0/201% 201%;mask-image:linear-gradient(90deg,transparent,#000 35%);z-index:-1}
+.shell .yearTile[data-savings]>.yearTiles{grid-column:1;margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.shell .yearTile[data-savings] .listrow{border:0;gap:18px;padding:6px 0}
+.shell .yearTile[data-savings] .detail b{font:normal 21px Georgia,serif}
+.shell .fundJar{border:2px solid color-mix(in srgb,var(--accent),var(--ink) 24%);background:linear-gradient(100deg,#9aafa320,#fff3 34%,#afcdbf30);box-shadow:inset 3px 0 6px #fff6,inset -4px 0 7px #39372116,0 7px 7px -5px #31281955}
+.shell .fundJar:before{height:11px;top:-8px;width:77%;background:repeating-linear-gradient(0deg,#936037 0 1px,#cc9b64 2px,#dfb982 3px);border:1px solid #906237;border-radius:4px}
+.shell .fundJar i{overflow:hidden;background:radial-gradient(ellipse at center,#ffe7a6 12%,#d89c41 45%,#a46a2820 55%,transparent 59%) 0 0/14px 9px,linear-gradient(#f9da85,#be7d39)}
+.jarGlass{position:absolute;inset:12% 10% 8%;border-left:3px solid #ffffff8a;border-radius:20%;pointer-events:none}
+.shell .fundJar b{padding:3px 5px;color:var(--ink);border:1px solid var(--line);font-size:12px}
+.shell .yearTiles .yearTile[data-collection]{position:relative;overflow:hidden;padding:18px;border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:32% minmax(0,1fr);column-gap:18px;align-items:center}
+.yearTile .collectionArt{position:relative;inset:auto;width:100%;aspect-ratio:1.15;grid-row:1/3;align-self:center;border-radius:50% 50% 8px 8px}
+.yearTile[data-collection] .tileHead{margin-bottom:7px}
+.yearTile[data-collection] .tileHead h2{font-size:21px}
+.yearTile[data-collection] .pieRow{gap:10px;flex-wrap:wrap}
+.yearTile[data-collection] .pieRow h3{display:none}
+.yearTile[data-collection] .wheel{width:50px;height:50px;flex:none}
+.yearTile[data-collection] .wheel strong{width:39px;height:39px;font-size:12px}
+.yearTile[data-collection] .pieRow>div+div{flex:1 1 80px}
+.shell.plainDay .yearTiles .yearTile[data-collection]{display:block}
+.shell.plainDay .yearTile[data-savings]{display:block}
+.shell.plainDay .yearTile[data-savings]::before,.shell.plainDay .travelPostcard{display:none}
+.shell .focus-card{position:relative;isolation:isolate}
+.shell .focus-visual{background:radial-gradient(ellipse at 50% 60%,#f8cd7a30,transparent 70%)}
+.shell .focus-card .mini{letter-spacing:.15em;font-size:11px}
+.shell .v3-open-list .arow{padding-block:13px}
+@container journal (max-width:740px){
+ .shell .sectionScene,.shell .yearHero.sectionScene{padding:clamp(150px,43cqw,250px) 20px 22px!important;min-height:0;gap:14px}
+ .shell .sectionScene>div:not(.skyArt){width:100%;max-width:100%}
+ .shell:not(.plainDay) .landText{width:100%;padding:clamp(150px,43cqw,250px) 20px 22px}
+ .shell .skyArt{left:0;height:clamp(150px,43cqw,250px)}
+ .shell .skyArt:after{background:linear-gradient(0deg,var(--panel),transparent 24%)}
+ .shell .yearHero.sectionScene .pieRow{gap:8px}
+ .shell .yearTile[data-savings]{grid-template-columns:minmax(0,1fr) 28%}
+ .shell .yearTile[data-savings]::before{width:34%}
+}
+@container journal (max-width:480px){
+ .travelEmpty{flex-direction:column;text-align:center}
+ .shell .yearTile[data-savings]{display:block}
+ .shell .yearTile[data-savings]::before{display:none}
+ .shell .sectionScene .hero-right .row{gap:7px}
+ .shell .sectionScene .hero-right button{font-size:13px;padding:9px 11px}
+ .shell .focus-card{grid-template-columns:1fr 95px}
+ .shell .yearHero.sectionScene .pieRow{align-items:start;flex-direction:column}
+ .shell .yearTiles .yearTile[data-collection]{grid-template-columns:26% 1fr;gap:5px 12px}
+}
+.guideChapter{display:flex;flex-direction:column;position:relative;min-width:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.guideChapter .card{border:0;box-shadow:none;background:transparent}
+.guideChapter .collectionArt{position:relative;inset:auto;width:100%;aspect-ratio:2.1}
+.guideChapter .cardhead h2{font-size:22px!important}
+.setupPainting{position:relative;float:right;width:32%;aspect-ratio:1.5;border-radius:16px;margin:0 0 18px 22px;overflow:hidden}
+.setupPainting .v3-scene-image{width:100%}
+.startPanel #startForm{clear:both}
+@media(max-width:580px){.setupPainting{width:100%;float:none;aspect-ratio:2.3;margin:0 0 16px}}
+.shell:is(.sceneView,.landDay) .top{background:transparent}
+.shell:is(.sceneView,.landDay) .main .top .crumb{color:var(--ink)}
+.shell .skyArt .lightDust{opacity:.35}
+.shell .sectionScene .hero-right .row{justify-content:flex-start}
+.shell .sectionScene .hero-right button{white-space:normal}
+.shell .sectionScene .hero-right>*{max-width:100%}
+.shell .sectionScene .hero-right input,.shell .sectionScene .hero-right select{min-width:0;max-width:100%}
+@container journal (min-width:741px){.shell .skyArt:after{background:linear-gradient(90deg,var(--panel),color-mix(in srgb,var(--panel) 85%,transparent) 8%,transparent 32%)}}
+.shell .v3-guide-grid{margin-top:18px}
+@media(max-width:760px){
+ .shell .top .hamburger{width:36px;min-width:36px;min-height:36px;padding:6px;flex:none;color:var(--ink)}
+ .shell .top .hamburger svg{display:block;width:22px;height:22px}
+ .shell[data-view=trips] .sectionScene .hero-right .row{gap:5px}
+ .shell[data-view=trips] .sectionScene .hero-right button{font-size:12px;padding:9px 8px;min-height:40px}
+}

@@ -5,6 +5,7 @@ root.innerHTML=`<section class="launch">
 <div class="mini">A PERSONAL TOUR · 26 SEC</div>
 <h2>Know “My Journal”</h2>
 <video playsinline controls preload="none" aria-label="Animated tour of My Journal" poster="intro.jpg" src="intro.webm"></video>
+<details><summary>View the 3.0 design preview (MP4)</summary><video playsinline controls preload="none" aria-label="My Journal 3.0 design concept" src="assets/design-preview.mp4"></video><p class="sub">Design concept, not a live recording of every feature.</p></details>
 <p>Plan your days, track habits and money, split trips, save recipes and memories, build custom trackers and explore your year in colour.</p>
 </div>
 <div class="card signCard">
@@ -137,6 +138,7 @@ async function openJournal(user,access){
  window.journalRequest=async(action,p)=>{
   if(action==='logout'){checked(await client.auth.signOut({scope:'local'}));localStorage.removeItem(pref);return}
   await session()
+  if(action==='v3-weather'||action==='v3-push')return checked(await client.functions.invoke(action==='v3-weather'?'journal-weather':'journal-reminders',{body:p}))
   if(action==='preference')return checked(await client.rpc('journal_preference',{action_name:p}))
   if(action==='campaign'&&access==='creator'){
    try{return await sendEmail(p,p.subject,p.body+'\n\nMy Journal: '+site+(p.service?'\nThis service notice is for active members.':'\nTo unsubscribe, sign in and choose Unsubscribe in Settings or on the paused access screen.'))}
@@ -181,6 +183,16 @@ await run(async()=>{
    let remove=document.createElement('button');remove.textContent='Delete my existing profile'
    remove.onclick=()=>{let phrase=prompt('Permanently remove your account, email, journal and photos? This cannot be undone. Type DELETE MY JOURNAL to confirm.');if(phrase==='DELETE MY JOURNAL')run(()=>erase(session.user.id,phrase))}
    notice.after(remove)
+   if(window.JOURNAL_V3_SERVICES?.pausedExport){
+    const download=document.createElement('button');download.textContent='Download my saved journal';
+    download.onclick=()=>run(async()=>{
+     if(!confirm('Your JSON backup contains private information and is not encrypted. Keep it somewhere safe. Restore is available after access is renewed. Continue?'))return;
+     const row=checked(await client.functions.invoke('journal-export',{body:{}}));
+     const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(x=>x.toString(16).padStart(2,'0')).join('');
+     const archive=await journalV3.createArchive(row.state,session.user.id,row.rev,digest);
+     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(archive)],{type:'application/json'}));a.download='My-Journal-backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    });notice.after(download);
+   }
    if((await clock()).news){
     let u=document.createElement('button');u.textContent='Unsubscribe from updates'
     u.onclick=()=>run(async()=>{checked(await client.rpc('journal_preference',{action_name:'unsubscribe'}));u.disabled=true;u.textContent='Unsubscribed'})
