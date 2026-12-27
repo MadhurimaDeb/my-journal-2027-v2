@@ -23,13 +23,13 @@ nav{position:sticky;top:0;background:var(--paper);border-radius:20px;gap:4px;pad
 #portal{padding:4%}#portal .row{justify-content:space-between}#portalTitle{outline:none}#portalHead{background:var(--wash);padding:4%;border-radius:var(--radius);margin:24px 0}
 #adminSections{display:flex;flex-wrap:wrap;gap:6px}#adminSections button{border:1px solid #8885}#adminSections [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #adminRecords{padding:4%;margin:24px 0;border:1px solid #8885;border-radius:var(--radius)}#adminRecords div{border-top:1px solid #8885;padding:20px 0}#adminRecords p{color:var(--accent)}
-.item6{padding:18px 0;border-top:1px solid #8885;overflow-wrap:anywhere}.item6 h3{margin:6px 0;font-size:22px}.out6{display:inline-block;max-width:100%;color:var(--ink);background:var(--wash);border-radius:18px;font-size:14px;padding:10px 13px;overflow-wrap:anywhere;margin:3px 0;text-decoration:underline;text-underline-offset:3px}#plan6{min-height:145px}#body .filters5 [aria-pressed=true]{background:var(--ink);color:var(--paper)}@container(max-width:850px){#links6{display:none}}</style>
-<header><b>✳ &nbsp; Shared spaces &nbsp; <small>V4</small></b><label>Demo account<select id=plan><option>Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
+.item6{padding:18px 0;border-top:1px solid #8885;overflow-wrap:anywhere}.item6 h3{margin:6px 0;font-size:22px}.out6{display:inline-block;max-width:100%;color:var(--ink);background:var(--wash);border-radius:18px;font-size:14px;padding:10px 13px;overflow-wrap:anywhere;margin:3px 0;text-decoration:underline;text-underline-offset:3px}#plan6{min-height:145px}#body .filters5 [aria-pressed=true]{background:var(--ink);color:var(--paper)}@container(max-width:850px){#links6{display:none}}.ins8{display:grid;gap:16px;min-width:0}.tools8,.summary8{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools8 span,.chart8 p{font-size:14px}.tools8 button,.metrics8 button{border:1px solid #8886}.ins8 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.summary8{background:var(--wash);padding:4%;border-radius:var(--radius);justify-content:space-between}.summary8 h2{font-size:clamp(28px,4cqw,48px);margin:8px 0}.ring8{background:conic-gradient(var(--accent) var(--arc),#8883 0);border-radius:50%;padding:10px}.ring8 b{display:grid;place-items:center;background:var(--wash);width:86px;height:86px;border-radius:50%;font-size:22px}.metrics8{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px}.metrics8 button{text-align:left;border-radius:16px;padding:14px;overflow-wrap:anywhere}.metrics8 strong{display:block;margin-top:8px;font-size:18px}.chart8{padding:3%;background:var(--card);border:1px solid #8884;border-radius:var(--radius)}.grid8{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.grid8 button{display:grid;grid-template-rows:24px 82px auto;align-items:end;justify-items:center;background:var(--wash);border-radius:10px;padding:8px 0;opacity:1;font-size:14px;overflow-wrap:anywhere}.grid8 b{max-width:100%;line-height:1}.grid8 i{width:40%;background:var(--accent);border-radius:6px 6px 0 0}.grid8 button:enabled:hover{outline:2px solid var(--accent)}@container(max-width:700px){.grid8{grid-template-columns:repeat(4,minmax(0,1fr))}.grid8 button{font-size:12px}.summary8{gap:18px}.metrics8{grid-template-columns:repeat(2,minmax(0,1fr))}#insights8{display:none}}.compact8 button{grid-template-rows:26px 42px auto}.compact8 i{max-height:42px;transform-origin:bottom}.compact8 button i{height:var(--small-bar)!important}</style>
+<header><b>✳ &nbsp; Insights &nbsp; <small>V4</small></b><label>Demo account<select id=plan><option>Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
 <div class=bar id=themes></div><div id=frame><main id=page><section id=portal hidden><div class=row><span class=logo>My Journal</span><button class=solid onclick="exitAdmin()">Back to journal</button></div><div id=portalHead><small>Administrator · Preview</small><h1 tabindex="-1" id=portalTitle>Admin portal</h1>Sample records are read-only. <a href="/shared?plans" target="_blank" rel=noopener>Manage collaboration plans</a></div><div id=adminSections role=group aria-label="Admin sections"></div><section id=adminRecords aria-live=polite></section></section>
-<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=calLink onclick="openView(4)">Calendar</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button class=solid onclick="window.open('/shared','_blank','noopener')">Collaborate</button><button id=links6 onclick="shelf6()">Saved links</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
+<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=calLink onclick="openView(4)">Calendar</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button class=solid onclick="window.open('/shared','_blank','noopener')">Collaborate</button><button id=insights8 onclick="openView(11)">Insights</button><button id=links6 onclick="shelf6()">Saved links</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
 <div id=menu hidden></div><button id=fab aria-label="My spaces" aria-expanded=false>✦</button>
 <div id=trail></div><div id=directory></div><div id=notice role=status></div><section id=hero></section><div id=week></div><div id=dailyBar><h2 id=dailyTitle></h2><select id=scene aria-label="Scenery"><option>Auto</option><option>Morning</option><option>Afternoon</option><option>Rain</option><option>Sunset</option><option>Night</option></select><label class=photoPick>Cover photo<input aria-label="Cover photo" type=file accept="image/*" onchange="photoFile(this,true)"></label><button id=coverOff>Use illustration</button><button class=solid onclick="editPage()">Arrange cards</button></div><div id=workspace><section id=cards></section><aside id=scratch hidden><div class=row><h3>Scratchpad</h3><button onclick="$('split').click()">Close</button></div><textarea id=pad aria-label="Scratchpad" placeholder="Take a note while you browse…"></textarea></aside></div></main></div>
-<footer>Phase 7 · Personal demo entries and photos stay in memory until reload. Layout preferences stay in this browser.</footer>
+<footer>Phase 8 · Personal demo entries and photos stay in memory until reload. Layout preferences stay in this browser.</footer>
 <script>
 const $=s=>document.getElementById(s),themes=[
 ['Petal & Paper','fdf9f4','472e36','974660','f6dfdd','de8e94','b65376','68816a','Georgia',24],
@@ -218,7 +218,7 @@ function shortcuts(){
  $('page').classList.toggle('lefty',s.side==='left')
  $('admin').hidden=!admin()
  $('mode').value=mode
- $('menu').innerHTML='<div class="actions">'+(admin()?'<button class=solid onclick="manage()">Admin portal</button>':'')+'<button onclick="openView(0)">Today</button><button onclick="searchAll()">Search</button><button onclick="window.open(&quot;/shared&quot;,&quot;_blank&quot;,&quot;noopener&quot;)">Collaborate</button><button onclick="shelf6()">Saved links</button><button onclick="quick()">＋ Quick add</button><button onclick="customize()">Settings</button></div><div class="switches">'+buttons(modes,mode,'layout')+'</div>'+group('My tabs',ours)+group('Recent',s.recent.filter(x=>!s.hidden.has(x)))+(mode===1?group('Suggested for you',ideas):'')+'<div class="actions"><button onclick="searchAll()">Explore all 43</button><button onclick="arrange()">Arrange tabs</button><button onclick="profile()">My interests</button></div>'
+ $('menu').innerHTML='<div class="actions">'+(admin()?'<button class=solid onclick="manage()">Admin portal</button>':'')+'<button onclick="openView(0)">Today</button><button onclick="searchAll()">Search</button><button onclick="window.open(&quot;/shared&quot;,&quot;_blank&quot;,&quot;noopener&quot;)">Collaborate</button><button onclick="openView(11)">Insights</button><button onclick="shelf6()">Saved links</button><button onclick="quick()">＋ Quick add</button><button onclick="customize()">Settings</button></div><div class="switches">'+buttons(modes,mode,'layout')+'</div>'+group('My tabs',ours)+group('Recent',s.recent.filter(x=>!s.hidden.has(x)))+(mode===1?group('Suggested for you',ideas):'')+'<div class="actions"><button onclick="searchAll()">Explore all 43</button><button onclick="arrange()">Arrange tabs</button><button onclick="profile()">My interests</button></div>'
  $('pins').innerHTML=mode===3?ours.map(tabButton).join('')+'<button onclick="arrange()">Edit order</button>':mode===1?'<button onclick="profile()">My interests</button>'+ideas.map(tabButton).join(''):''
  $('directory').innerHTML=mode===2&&!view?profiles.map((k,i)=>group(symbols[i]+' '+k,groups[k])).join(''):''
  $('trail').innerHTML=view?'<button onclick="openView(0)">Today</button> / '+tabs[view-1]+' <button class=push onclick="togglePin()"> '+(s.selected.has(tabs[view-1])?'✓ In my tabs':'＋ Add to my tabs')+'</button>':''
@@ -492,7 +492,7 @@ function bindExtras4(){
  const r=current4().range
  if(r===11){
  $('newRitual4').onsubmit=e=>{e.preventDefault();const v=$('ritualName4').value.trim();if(v&&!entry().habits.some(t=>t[0]===v))entry().habits.push([v,false]);draw()}
- document.querySelectorAll('[data-habit]').forEach(b=>b.onclick=()=>{const name=b.closest('section').querySelector('h3').textContent,arr=entry4(+b.dataset.date).habits,t=arr.find(x=>x[0]===name);if(t)t[1]=!t[1];else arr.push([name,true]);b.setAttribute('aria-pressed',t?t[1]:true);draw()})
+ document.querySelectorAll('[data-habit]').forEach(b=>b.onclick=()=>{const name=b.closest('section').querySelector('h3').textContent,arr=entry4(+b.dataset.date).habits,t=arr.find(x=>x[0]===name);entry4(+b.dataset.date).ritualTouched=true;if(t)t[1]=!t[1];else arr.push([name,true]);b.setAttribute('aria-pressed',t?t[1]:true);draw()})
  }
  if(r===10){
  let source
@@ -1006,7 +1006,7 @@ function spaces5(){
  host.className='rooms5'
  const kind7=({7:'Trip',15:'Couple',16:'Study',17:'Study',18:'Study',21:'Study',22:'Project',32:'Project',41:'Project'})[id]
  const more=(kind7?'<a class=out6 href="/shared?kind='+kind7+'" target=_blank rel=noopener>Collaborate</a>':'')+(cfg?act5('＋ '+cfg[1],'edit5()','solid'):'')
- const header=`<div class=roomTop5><span>${cfg?.[0]||other5[id]}</span><div><small>${profiles.find(x=>groups[x].includes(tabs[id-1]))} · ${stamp(day)}</small><h2>${tabs[id-1]}</h2></div>${more}</div>`
+ const header=`<div class=roomTop5><span>${cfg?.[0]||other5[id]}</span><div><small>${profiles.find(x=>groups[x].includes(tabs[id-1]))} · ${stamp(day)}</small><h2>${id===11?'Insights · Look back':tabs[id-1]}</h2></div>${more}</div>`
  let body=''
  if(cfg)body=collection5()
  else if(id===8||id===34){
@@ -1044,9 +1044,75 @@ function book5(n,c){
  $('eventCategory').selectedIndex=c
  $('eventName').value=({17:'Study session',22:'Deep work',23:'Team meeting',28:'Client appointment'})[view]
 }
+const metrics8=['Tasks','Rituals','Mood','Water','Time in bed','Spending','Focus']
+const faces8=['😞','😕','😐','🙂','🥰']
+function state8(){return settings().insights??={span:7,metric:0,sample:false}}
+function point8(n,e){
+ const mins=v=>+v.slice(0,2)*60+ +v.slice(3)
+ const rest=e?.wake&&e.bed?(mins(e.wake)-mins(e.bed)+1440)%1440:0
+ const pairs=a=>a?.length?[a.filter(t=>t[1]).length,a.length]:null
+ const values=[pairs(e?.tasks),e?.habits?.some(t=>t[1])||e?.ritualTouched?pairs(e.habits):null,e?.mood>=0?e.mood+1:null,(e?.water||e?.waterTouched)?e.water:null,rest||null,e?.cash?.length?sum5(e.cash,x=>+x[1]):null,e?.focusMinutes||null]
+ const logged=values.some(v=>v!==null)||!!['note','intent','caption','photo','thanks','reflection','breakfast','lunch','dinner','snack'].some(k=>e?.[k]?.trim())
+ return {n,values,logged}
+}
+function series8(end,count,sample){
+ return Array.from({length:count},(_,i)=>{
+ const n=end-count+1+i
+ if(!sample)return point8(n,entries[n])
+ const k=((n%97)+97)%97
+ return {n,logged:k%9!==3,values:k%9===3?Array(7).fill(null):[[k*3%6,5],[1+k%3,3],2+k%4,3+k*7%6,370+k*19%145,k*113%700,15+(k*4%6)*10]}
+ })
+}
+function roll8(rows,m){
+ const a=rows.map(r=>r.values[m]).filter(v=>v!==null)
+ if(!a.length)return null
+ if(m<2)return [sum5(a,x=>x[0]),sum5(a,x=>x[1])]
+ return sum5(a,x=>x)/(m>=2&&m<=4?a.length:1)
+}
+function value8(v,m){return m<2?Math.round(100*v[0]/v[1]):v}
+function show8(v,m){
+ if(v==null)return '—'
+ if(m<2)return v[0]+' / '+v[1]
+ if(m===2)return faces8[Math.round(v)-1]+' '+(+v.toFixed(1))+'/5'
+ if(m===3)return (+v.toFixed(1))+' glasses'
+ if(m===5)return rupees5(Math.round(v*100)/100)
+ const t=Math.round(v)
+ return (t>=60?Math.floor(t/60)+'h ':'')+t%60+'m'
+}
+function set8(key,val){
+ if(key==='end')day=val
+ else state8()[key]=val
+ draw()
+}
+function csv8(){
+ const {span,sample}=state8()
+ const lines=series8(day,span,sample).map(({n,values:v})=>[dateKey(dateAt(n)),...(v[0]||['','']),...(v[1]||['','']),...v.slice(2)].join(','))
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([['Date,Tasks completed,Tasks total,Rituals completed,Rituals total,Mood (1-5),Water (glasses),Time in bed (min),Spending (INR),Focus (min)',...lines].join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ a.download=(sample?'Example-':'Journal-')+dateKey(dateAt(day))+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
 function report5(){
- let a=weekOf(day),week=Array.from({length:7},(_,i)=>entries[a+i])
- return `<div class=filters5>${act5('Previous week','day-=7;draw()')}<b>${stamp(a)} – ${stamp(a+6)}</b>${act5('Next week','day+=7;draw()')}</div><div class=stats5>${stat5('Tasks complete',sum5(week,e=>e?.tasks.filter(t=>t[1]).length||0))+stat5('Water · glasses',sum5(week,e=>e?.water||0))+stat5('Spent',rupees5(sum5(week,e=>e?sum5(e.cash,t=>t[1]):0)))}</div><div class=panel5><h3>Hydration & mood</h3><div class=bars5>${week.map((e,i)=>`<button onclick="day=${a+i};openView(0)"><span>${['😞','😕','😐','🙂','🥰'][e?.mood]||'·'}</span><b>${e?.water??'–'}</b><i style="height:${(e?.water||0)*14+3}px"></i>${days[i]}</button>`).join('')}</div></div>`
+ const {span,metric:m,sample}=state8(),rows=series8(day,span,sample),prev=series8(day-span,span,sample)
+ const daysLogged=rows.filter(r=>r.logged).length
+ let best=0,run=0
+ for(const r of rows){run=r.logged?run+1:0;best=Math.max(best,run)}
+ const avg=m>=2&&m<=4,nowVal=roll8(rows,m),oldVal=roll8(prev,m)
+ const max=m<2?100:m===2?5:Math.max(m===3?8:1,...rows.map(r=>r.values[m]||0))
+ const desc=(m<2?'Completed / listed':avg?'Daily average':'Total')+' · '+rows.filter(r=>r.values[m]!=null).length+(rows.filter(r=>r.values[m]!=null).length===1?' day recorded':' days recorded')
+ const pick=(label,k,v,active)=>`<button aria-pressed="${active}" onclick="set8('${k}',${v})">${label}</button>`
+ const delta=oldVal!=null&&nowVal!=null?value8(nowVal,m)-value8(oldVal,m):null
+ const diff=delta==null?'':Math.abs(delta)<0.05?(m<2?' · same completion rate':' · unchanged'):' · '+(delta>0?'+':'−')+(m<2?Math.abs(delta)+' pp':m===2?(+Math.abs(delta).toFixed(1))+' points':show8(Math.abs(delta),m))
+ return `<div class=ins8>
+ <div class=tools8>${[7,30,90].map(n=>pick(n+' days','span',n,n===span)).join('')}${act5('Earlier',"set8('end',day-"+span+")")}${act5('End today',"set8('end',todayIndex)")}${act5('Later',"set8('end',day+"+span+")")}<button onclick="csv8()">Download CSV</button></div>
+ <section class=summary8><div><small>${sample?'ILLUSTRATIVE DATA':'PERSONAL PREVIEW'} · ${stamp(rows[0].n)} – ${stamp(day)} ${dateAt(day).getFullYear()}</small><h2>${daysLogged} day${daysLogged===1?'':'s'} logged</h2>Longest streak in this period · ${best} day${best===1?'':'s'}</div><div class=ring8 style="--arc:${daysLogged/span*360}deg"><b>${Math.round(daysLogged/span*100)}%</b></div></section>
+ <div class=tools8>${pick('Journal entries','sample',false,!sample)}${pick('Example trends','sample',true,sample)}<span>${sample?'Illustrative values only. Your journal is unchanged.':'Includes today’s demo entry when in range. Personal entries reset on reload.'}</span></div>
+ <div class=metrics8>${metrics8.map((label,i)=>pick(label+'<strong>'+show8(roll8(rows,i),i)+'</strong>', 'metric',i,m===i)).join('')}</div>
+ <section class=chart8><small>${desc}</small><h2>${metrics8[m]} · ${show8(nowVal,m)}</h2><p>Previous ${span} days · ${show8(oldVal,m)}${diff}</p>
+ <div class="grid8 ${span>7?'compact8':''}">${rows.map(({n,values})=>{
+ const v=values[m],label=stamp(n)+' · '+show8(v,m)
+ return `<button title="${label}" aria-label="${label}" ${sample?'disabled':`onclick="day=${n};openView(0)"`}><b>${v===null?'—':m<2?value8(v,m)+'%':m===2?faces8[v-1]:m===4||m===6?Math.round(v)+'m':m===5?'₹'+Math.round(v):v}</b><i style="height:${v==null?1:Math.max(4,value8(v,m)/max*78)}px;--small-bar:${v==null?1:Math.max(3,value8(v,m)/max*40)}px;opacity:${v==null ? 0.22 : 1}"></i>${stamp(n)}</button>`
+ }).join('')}</div>
+ <p>${sample?'':'Select a date to open that journal page. '}Dashes indicate missing logs. Averages use logged values only. ${m<2?'Bars show completion rates. Changes are in percentage points.':m===6?'Only completed timer sessions count.':''}</p></section></div>`
 }
 function timer5(){
  const t=settings().timer??={seconds:1500,end:0,length:1500}
@@ -1062,7 +1128,7 @@ function run5(n){
 function tick5(){
  const t=settings().timer;if(!t)return
  const n=t.end?Math.max(0,Math.ceil((t.end-Date.now())/1000)):t.seconds
- if(t.end&&!n){t.end=0;t.seconds=0;if(view===24)draw();tell5('Focus session complete')}
+ if(t.end&&!n){const e=entry4(dayIndex(new Date(t.end)));e.focusMinutes=(e.focusMinutes||0)+t.length/60;t.end=0;t.seconds=0;if(view===24||view===11)draw();tell5('Focus session complete')}
  if($('clock5')){$('digits5').textContent=pad2(Math.floor(n/60))+':'+pad2(n%60);$('clock5').style.setProperty('--sweep',360*n/t.length+'deg')}
 }
 setInterval(tick5,500)
@@ -1179,7 +1245,7 @@ function bindList(k,s){
  if(money){let price=document.createElement('strong');price.textContent=total(value);line.append(title,price)}
  else{
  let check=document.createElement('input'),label=document.createElement('label');check.type='checkbox';check.checked=value;label.classList.toggle('checked',value)
- check.onchange=()=>{items[i][1]=check.checked;label.classList.toggle('checked',check.checked);count()}
+ check.onchange=()=>{if(k==="habits")s.ritualTouched=true;items[i][1]=check.checked;label.classList.toggle('checked',check.checked);count()}
  label.append(check,title);line.append(label)
  }
  remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove '+name)
@@ -1203,7 +1269,7 @@ function fillWater(){
  const n=entry().water;$('level').style.height=n*11.7+'%';$('measure').textContent=n+' / 8 glasses'
  document.querySelectorAll('.drops button').forEach((b,j)=>{b.classList.toggle('filled',j<n);b.setAttribute('aria-pressed',j<n)})
 }
-function water(i){entry().water=entry().water===i?i-1:i;fillWater()}
+function water(i){entry().waterTouched=true;entry().water=entry().water===i?i-1:i;fillWater()}
 $('scene').onchange=e=>{sky=e.target.value;draw()}
 $('coverOff').onclick=()=>{settings().cover='';draw()}
 $('light').onclick=()=>{sky=night?'Morning':'Night';draw()}
