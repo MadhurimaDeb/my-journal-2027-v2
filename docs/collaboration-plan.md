@@ -49,3 +49,29 @@ Test Student alone and combined roles, trial and unpaid rejection, expiration be
 - Show a compact label and hostname with Open, Copy, Edit and Remove. Preserve the original URL including query parameters. Accept only valid HTTP(S) web links without embedded credentials. Render labels as text and open external links without sending a referrer. No automatic fetching, tracking or paid preview service.
 - Keep links private by default. In the sharing preview allow explicit selection of public listings or maps. Never automatically share reservation management links, booking confirmations, payment links, personal addresses or private notes. Warn that anyone who receives a copied link may retain access outside the app. Apply the parent item's permissions and subscription rules to shared links.
 - Implement as optional links with stable IDs. Preserve them on edit, sync, backup and restore. Test older records without links, long URLs on mobile, unsafe schemes, multiple sellers, private versus shared copies, and access after membership changes.
+
+## Couple Corner
+
+A proposed opt-in space for two consenting partners. Each keeps a separate account. Pair by a single-use invitation to a verified address, accepted by the recipient. Show the partner's identity and the audience on every composer. No access to either personal journal, contacts, location or full calendar. Do not assume a subscription rule for this mode. Settle eligibility, expiry and storage allowances before enabling it.
+
+### First release
+
+- **For us** — A shared board for thoughts, photographs, tiny thank-you notes and a weekly prompt like “What ordinary moment would you repeat?” Allow replies and saving a favourite. Drafts start private. Preview the exact post and tap Share with partner.
+- **Date jar** — Add ideas with budget, location link, duration and an at-home option. Each partner can shortlist. Shuffle mutual favourites or suggest three times. Share proposed slots only. After both accept, offer to add the date to each person's own calendar. Rescheduling asks the other person to confirm. Surprise dates show only agreed details such as time, dress code and what to bring.
+- **Just for me** — Each person has a separate gift notebook for hints, product links, photos, sizes, budget, order status and discreet reminders. Private by default, outside the shared space. A separate wish list lets a person deliberately share a wish without exposing the buyer's notes. Reveal a gift by creating a new card containing selected details only. Never change the private record's permissions.
+- **Time capsules** — Seal a message, photo or planned Card Studio design for an anniversary or chosen time. Confirm the time zone and display the unlock time to the sender. Let the sender cancel before release. Use server time and check active pairing at reveal. Keep content, previews and media inaccessible to the recipient before release. Open on the next visit without requiring scheduled delivery. No automatic sending outside the app.
+
+### Later ideas
+
+- Our firsts timeline and a yearly scrapbook made only from shared memories.
+- Two answers, one reveal: both answer an optional question privately before either answer appears. Allow withdrawal before reveal.
+- Long-distance date mode with both local clocks, a countdown and the same activity checklist.
+- A private surprise planner that produces a shareable invitation without exposing purchases or reservations.
+
+### Privacy and acceptance tests
+
+Use a distinct pair ID and server-enforced active membership for shared records. Keep personal gift notes and drafts owner-only. Exclude them from partner queries, shared search, exports, activity logs, notifications, calendar titles and link previews. Generic reminders by default. No public card link unless separately requested by its author. No read receipts or location tracking by default.
+
+Either partner can leave or block without approval. Immediately close shared access, invalidate invitations and pending reveals, and keep private notebooks intact. Never attach old content to a new pairing. Explain what happens to shared history before pairing and confirm a retention policy before launch. Copies already downloaded cannot be recalled.
+
+Test with two partners and an unrelated account. Verify private fields never reach the other browser, including via direct IDs and media URLs. Check early unlock attempts, changed device clocks, time zones, cancellation, unpairing before release, re-pairing, and surprise dates with hidden venues. Test mobile layout and keyboard access with fictional content only.
