@@ -1,0 +1,93 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>My Journal • Design studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efefec;color:#313730;font:16px/1.45 system-ui}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:9px 13px;border-radius:24px;font-size:14px}button:hover{background:#8882}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b5793e}header,nav,.row,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:15px 4%;background:#fff;justify-content:space-between;border-bottom:1px solid #ddd}header b{font-weight:600}small{font:12px system-ui;letter-spacing:1.5px;text-transform:uppercase}.seg{background:#efefec;padding:4px;border-radius:32px;display:flex}.seg button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0002}.bar{justify-content:center;padding:18px 8px;gap:5px}.bar button{display:flex;align-items:center;gap:8px}.bar i{width:21px;height:21px;border-radius:50%;border:1px solid #0001}.bar [aria-pressed=true]{background:#fff;box-shadow:0 2px 8px #0001}
+#frame{margin:auto;width:96%;max-width:1270px;container-type:inline-size;transition:max-width .35s}main{background:var(--paper);color:var(--ink);border-radius:21px;box-shadow:0 5px 26px #26261d12;position:relative;min-height:740px;padding-bottom:30px}nav{padding:16px 4%;position:relative;z-index:2}h1,h2,h3,.logo{font:normal 26px var(--font);margin:0}.logo{letter-spacing:-1px}.logo em{color:var(--accent)}.push{margin-left:auto}.solid,nav [aria-pressed=true],#fab{background:var(--ink);color:var(--paper)}.solid:hover,#fab:hover{opacity:.85;background:var(--ink)}#hero{margin:0 3%;height:225px;border-radius:var(--radius);overflow:hidden;position:relative;isolation:isolate;background:var(--wash)}#hero svg{position:absolute;right:0;height:100%;width:76%;z-index:-2}#hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--wash) 27%,transparent 68%);z-index:-1}.greet{padding:42px 5%}h1{font-size:clamp(34px,4.5cqw,62px);letter-spacing:-.045em;margin:8px 0}.greet p{margin:0}#week{display:flex;justify-content:space-around;max-width:880px;margin:18px auto}#week button{display:grid;gap:3px;place-items:center;padding:8px 16px}#week strong{font:22px var(--font)}#week [aria-pressed=true],.moods [aria-pressed=true]{background:var(--accent);color:var(--paper)}#cards{display:grid;grid-template-columns:1.15fr 1fr .88fr;gap:18px;margin:0 3%}article{background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:24px;border-radius:var(--radius);min-width:0;position:relative;animation:rise .35s ease-out}article:first-child:before{content:'';position:absolute;left:40%;width:21%;height:19px;top:-9px;background:repeating-linear-gradient(45deg,var(--tape) 0 5px,transparent 5px 8px),var(--wash);transform:rotate(-4deg);opacity:.85}h2{margin-bottom:15px}h3{font-size:21px}textarea{width:100%;background:repeating-linear-gradient(transparent 0 33px,#8884 33px 34px);border:none;resize:vertical;line-height:34px;height:146px;font-family:var(--font);font-size:19px}label{display:flex;align-items:center;gap:10px;padding:10px 0;overflow-wrap:anywhere}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}label:has(:checked){text-decoration:line-through;opacity:.66}input[type=text]{min-width:0;flex:1;border:none;border-bottom:1px solid #8886;background:none;padding:8px}.moods{display:flex;justify-content:space-between}.moods button{font-size:clamp(20px,6.2cqw,26px);padding:5px}.meta{font-size:14px;opacity:.8}.drops{display:flex;gap:4px}.drops button{padding:0;flex:1;height:44px}.drops i{display:inline-block;border:1px solid var(--accent);border-radius:70% 0 70% 70%;width:15px;height:15px;transform:rotate(-45deg)}.filled i{background:var(--accent)}hr{border:none;border-top:1px solid #8884;margin:18px 0}#menu{position:absolute;right:4%;top:64px;z-index:4;background:var(--card);border-radius:18px;padding:17px;box-shadow:0 8px 32px #0003;width:min(295px,92%)}#menu button{display:block;text-align:left;width:100%}#fab{display:none}footer{text-align:center;padding:20px;font-size:14px}#cards.single{grid-template-columns:1fr;max-width:760px;margin:auto;padding:0 14px}.cottage #hero{border:6px double var(--paper)}.cherry article{border-top:4px solid var(--accent)}.coast article:first-child{transform:rotate(-.6deg)}.matcha article:first-child:before{display:none}.stars article{box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--wash)}
+@keyframes rise{from{opacity:.4;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@container(max-width:950px){#cards{grid-template-columns:1fr 1fr}article:last-child{grid-column:1/-1}.moods,.drops{max-width:320px}nav{gap:1px}.greet{padding-top:52px}}
+@container(max-width:650px){nav button{display:none}#cards{grid-template-columns:1fr;gap:15px}#hero{height:265px}#hero svg{width:100%;height:68%;bottom:0}#hero:before{background:linear-gradient(var(--wash) 32%,transparent 65%)}.greet{padding:20px 6%}.greet p{font-size:14px}#week button{padding:8px 4px;flex:1}#week small{font-size:11px}#fab{display:block;position:fixed;bottom:22px;right:max(6%,calc(50vw - 170px));width:54px;height:54px;font-size:23px;border-radius:50%;z-index:5;box-shadow:0 3px 16px #0003}#menu{position:fixed;right:max(6%,calc(50vw - 170px));bottom:84px;top:auto;max-height:65vh;overflow:auto}main{padding-bottom:82px}.logo{font-size:23px}}
+@media(max-width:710px){header{justify-content:center;gap:5px;padding:9px}header b{display:none}.seg button,header button{padding:8px}.bar{flex-wrap:nowrap;overflow:auto;justify-content:start;padding:10px;white-space:nowrap}.bar button{padding:8px}#frame{width:100%}main{border-radius:0}}
+</style>
+<header><b>✳ &nbsp; Design studio &nbsp; <small>V4</small></b><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
+<div class=bar id=themes></div><div id=frame><main id=page>
+<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><button id=home>Today</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button class=solid id=add>＋ Quick add</button></nav>
+<div id=menu hidden></div><button id=fab aria-label="My spaces" aria-expanded=false>✦</button>
+<section id=hero></section><div id=week></div><section id=cards></section></main></div>
+<footer>Phase 1 · Fictional journal · Changes last until you reload.</footer>
+<script>
+const $=s=>document.getElementById(s),themes=[
+['Petal & Paper','fdf9f4','472e36','974660','f6dfdd','de8e94','b65376','68816a','Georgia',24],
+['Matcha Morning','f6f7ed','253e30','46674b','e1ead6','adbf7e','658555','345844','system-ui',12],
+['Cherry Diary','fff6f4','591c2a','a52345','ffdce3','ed8999','aa2342','663846','Baskerville,serif',30],
+['Coastal Daydream','f8fbfb','174662','216487','d9eff6','70b6d0','4488a3','145779','Palatino,serif',6],
+['Midnight Letters','f7f5ff','312949','74538d','e2def6','a694d1','675599','403670','Georgia',18],
+['Sunday Cottage','fff9eb','4b3323','8b512e','f4e3bc','dba362','aa6841','6c6740','Iowan Old Style,serif',9]]
+let theme=0,night=false,device=0,view=0,day=2,entries={},mode=0
+const views=['Daily entry','Journal notes','Priorities','Wellness'],days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+function art(t){
+let [,paper,ink,a,w,x,y,z]=t.map(v=>'#'+v),sky=night?'#292840':w
+let out='<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3"/></filter></defs><rect width="800" height="260" fill="'+sky+'"/>'
+function path(d,c){out+='<path d="'+d+'" fill="'+c+'"/>'}
+function dot(i,j,r,c){out+='<circle cx="'+i+'" cy="'+j+'" r="'+r+'" fill="'+c+'"/>'}
+dot(517,85,49,night?'#fff4bc':'#fff7db')
+if(night||theme===4){dot(533,71,43,sky);for(let i=1;i<44;i++)dot(i*79%800,i*47%116,1+i%2,'#fff6ce')}
+out+='<g opacity="'+(night?.53:1)+'">'
+path('M0 175 Q160 65 345 145 T800 70V260H0',x)
+path('M0 210 Q235 94 410 176 T800 117V260H0',y)
+path('M0 260 Q175 149 378 213 T800 156V260',z)
+if(theme===3){path('M0 156H800V260H0',x);for(let i=0;i<45;i++)path('M'+(i*97%800)+' '+(160+i*31%96)+'h42l-23 2','#fff9');path('M500 180h90l-13 12h-60',z);path('M545 95v78h-48M550 116v57h30',paper)}
+else if(theme===5){path('M455 210V135H574V210',paper);path('M435 140l80-68 80 68',y);path('M496 210v-48h32v48',z);dot(515,128,11,w)}
+else path('M380 265Q660 210 502 181Q451 168 527 156Q424 165 475 185Q593 211 241 265',w)
+for(let i=0;i<42;i++){let u=70+i*97%740,v=195+i*37%100,r=4+i%8
+if(u>350&&u<610)continue
+out+='<g transform="translate('+u+' '+v+') rotate('+(i%5*13-28)+')">'
+path('M0 0Q-8 46 0 110L3 110Q-6 40 2 0',z)
+path('M0 48Q-32 44 -31 16Q-5 20 0 48M0 31Q5 5 26 6Q25 28 0 31',i%2?z:'#8eaa76')
+if(theme===2){dot(-7,0,10,y);dot(10,5,11,a);path('M-8 0L1 -21L11 5L1 -15',z)}
+else if(theme!==1){for(let j=0;j<6;j++)dot(Math.sin(j*1.047)*r,Math.cos(j*1.047)*r,r*.83,i%3?paper:x);dot(0,0,r*.65,'#ebae51')}
+out+='</g>'}
+return out+'</g><rect width="100%" height="100%" filter="url(#grain)" opacity=".13"/></svg>'}
+
+function buttons(list,sel,fn){return list.map((x,i)=>'<button aria-pressed="'+(sel===i)+'" onclick="'+fn+'('+i+')">'+x+'</button>').join('')}
+function choose(i){theme=i;draw()}
+function resize(i){device=i;draw()}
+function date(i){day=i;draw()}
+function openView(i){view=i;toggle(false);draw()}
+function toggle(v){$('menu').hidden=!v;for(let id of ['spaces','fab'])$(id).setAttribute('aria-expanded',v);$('fab').textContent=v?'×':'✦'}
+function layout(i){mode=i;openView(0)}
+function entry(){return entries[day]??={note:day===2?'Slow coffee, an open window, and a little time to paint before dinner.':'',tasks:day===2?[['Water the balcony plants',true],['Sketch by the lake',false],['Call Tara after dinner',false]]:[],water:day===2?4:0,mood:day===2?3:-1}}
+function quick(){openView(2);$('newtask').focus()}
+function draw(){
+let t=themes[theme],s=entry(),p=$('page')
+p.className=['petal','matcha','cherry','coast','stars','cottage'][theme]
+let colors=night?['#1c1c28','#fcf0e1','#'+t[5],'#292840','#292937']:['#'+t[1],'#'+t[2],'#'+t[3],'#'+t[4],'#ffffff']
+;['paper','ink','accent','wash','card'].forEach((k,i)=>p.style.setProperty('--'+k,colors[i]))
+p.style.setProperty('--font',t[8]);p.style.setProperty('--radius',t[9]+'px');p.style.setProperty('--tape','#'+t[5]+'88')
+$('themes').innerHTML=buttons(themes.map(t=>'<i style="background:linear-gradient(120deg,#'+t[4]+' 50%,#'+t[6]+' 50%)"></i>'+t[0]),theme,'choose')
+$('devices').innerHTML=buttons(['Desktop','iPad','iPhone'],device,'resize')
+$('frame').style.maxWidth=[1270,820,390][device]+'px'
+$('light').textContent=night?'☀ Day':'☾ Night'
+$('hero').innerHTML=art(t)+'<div class=greet><small>'+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][day]+' · May '+(10+day)+', 2027</small><h1>Good '+(night?'evening':'morning')+', Mira</h1><p>'+['A little room to bloom.','One quiet moment at a time.','Make a little joy today.','Let the day unfold.','A moment under the stars.','Slow down and settle in.'][theme]+'</p></div>'
+$('week').innerHTML=buttons(days.map((d,i)=>'<small>'+d+'</small><strong>'+(i+10)+'</strong>'),day,'date')
+$('menu').innerHTML='<small>My spaces</small>'+buttons(views,view,'openView')+'<button onclick="quick()">＋ Quick add</button><hr><small>Layout</small>'+buttons(['Focus · daily entry','Smart · priorities first','Max · all panels'],mode,'layout')
+let parts=['<article><h2>Daily thoughts</h2><textarea aria-label="Daily thoughts" placeholder="What’s on your mind?" oninput="entry().note=this.value"></textarea></article>',
+'<article><h2>Priorities <span class=meta>'+s.tasks.filter(x=>x[1]).length+' / '+s.tasks.length+'</span></h2><div id=tasks></div><form class=row id=taskform><input type=text required maxlength=100 aria-label="New task" id=newtask placeholder="Add a task"><button class=solid>Add</button></form></article>',
+'<article><h2>How do you feel?</h2><div class=moods>'+buttons(['😞','😕','😐','🙂','🥰'],s.mood,'mood')+'</div><hr><div class=row><h3>Water</h3><span class="push meta">'+s.water+' / 8 glasses</span></div><div class=drops>'+Array.from({length:8},(_,i)=>'<button aria-label="Set '+(i+1)+' glasses" class="'+(s.water>i?'filled':'')+'" onclick="water('+(i+1)+')"><i></i></button>').join('')+'</div></article>']
+$('cards').className=view?'single':''
+$('cards').innerHTML=view?parts[view-1]:(mode===1?[parts[1],parts[2],parts[0]]:parts).join('')
+if(!view&&mode===2)$('cards').insertAdjacentHTML('beforeend','<article><h2>Week so far</h2>'+Object.values(entries).flatMap(e=>e.tasks).filter(t=>t[1]).length+' tasks complete</article><article><h2>On the calendar</h2>4 PM · Pottery workshop</article><article><h2>Evening ritual</h2>Read a chapter before bed.</article>')
+let note=p.querySelector('textarea');if(note)note.value=s.note
+if($('tasks')){
+s.tasks.forEach(([name,done],i)=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=done;c.onchange=()=>{s.tasks[i][1]=c.checked;draw()};l.append(c,name);$('tasks').append(l)})
+$('taskform').onsubmit=e=>{e.preventDefault();let v=$('newtask').value.trim();if(v)s.tasks.push([v,false]);draw();$('newtask').focus()}}
+}
+function water(i){entry().water=entry().water===i?i-1:i;draw()}
+function mood(i){entry().mood=i;draw()}
+$('light').onclick=()=>{night=!night;draw()}
+$('home').onclick=()=>{day=2;openView(0)}
+$('add').onclick=quick
+for(let id of ['spaces','fab'])$(id).onclick=()=>toggle($('menu').hidden)
+document.addEventListener('click',e=>{if(!e.target.closest('#menu,#spaces,#fab'))toggle(false)})
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}
+$('reset').onclick=()=>{entries={};day=2;mode=0;openView(0)}
+draw()
+</script></html>
