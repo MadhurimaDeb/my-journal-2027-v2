@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Shared spaces · My Journal</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:20px 4%;max-width:1080px;background:#fbf8f2;color:#263e36;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}nav,.row{justify-content:flex-start}h1,h2,b.logo{font:normal 32px Georgia;margin:12px 0}h1{font-size:clamp(34px,5vw,55px)}h2{font-size:25px}article,section{background:white;border:1px solid #dcded5;border-radius:20px;margin:14px 0;padding:20px}section{background:#e4efe6}button,input,textarea,select,a{font:inherit;color:inherit;padding:10px 15px;border-radius:14px;border:1px solid #bbcbbf;background:white;max-width:100%}a,button{cursor:pointer;text-decoration:none}button:hover,a:hover{box-shadow:0 2px 8px #1232}button.primary,button[aria-pressed=true]{background:#275348;color:white}label{display:grid;gap:5px;margin:10px 0}small{font-size:14px;color:#52655d}textarea{width:100%}p{white-space:pre-wrap}#msg{color:#91372f;position:sticky;top:0;background:#fbf8f2}summary{cursor:pointer;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.grid button{text-align:left;padding:22px}hr{border:0;border-top:1px solid #ccd9ce}
-</style>
+.measure8{margin:16px 0}.measure8 b{margin-left:auto}.measure8 progress{width:100%;accent-color:#275348}.measure8 span{max-width:100%}#feed .grid article{min-width:0;margin:4px 0}</style>
 <header><b class=logo>✿ My Journal</b><nav id=nav></nav></header><small id=identity></small><div id=msg role=status></div><main id=main>Opening shared spaces…</main>
 <script>
 const $=s=>document.getElementById(s),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
@@ -72,10 +72,25 @@ function removeSeat(i){
  const email=data.members[i].email
  if(confirm('Remove access for '+email+'?'))act(async()=>{await api('remove',{email});$('send').textContent='';await refresh()})
 }
+function roomInsights8(rows){
+ const tasks=rows.filter(p=>p.kind==='Task'),open=tasks.filter(p=>!p.done),done=tasks.length-open.length
+ const date=new Date().toISOString().slice(0,10)
+ const late=open.filter(p=>p.due&&p.due<date)
+ const upcoming=rows.filter(p=>['Date','Event','Task'].includes(p.kind)&&!p.done&&p.due>=date).sort((a,b)=>a.due.localeCompare(b.due))
+ const totals=new Map()
+ for(const p of rows)if(p.kind==='Expense')totals.set(p.label,(totals.get(p.label)||0)+p.amount)
+ const cash=n=>'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:2})
+ const sum=Array.from(totals.values()).reduce((a,b)=>a+b,0)
+ const line=(name,value,max,caption)=>'<div class=measure8><div class=row><span>'+esc(name)+'</span><b>'+esc(caption)+'</b></div><progress value="'+value+'" max="'+(max||1)+'"></progress></div>'
+ const dates=list=>list.slice(0,5).map(p=>'<p><small>'+esc(p.due)+' · '+esc(p.kind)+'</small><br>'+esc(p.body.slice(0,120))+'</p>').join('')||'None'
+ return '<h2>Space insights</h2><small>All time · Dates use UTC · Private gifts and capsules excluded</small><div class=grid><article><h2>Tasks</h2>'+line('Complete',done,tasks.length,done+' of '+tasks.length)+([...new Set(open.map(t=>t.assigned))].map(name=>{const n=open.filter(p=>p.assigned===name).length;return line(name||'Unassigned',n,open.length,n+' open')}).join(''))+'</article><article><h2>Expenses · '+cash(sum)+'</h2><small>Amounts recorded by each member</small>'+[...totals].sort((a,b)=>b[1]-a[1]).map(([name,n])=>line(name,n,sum,cash(n))).join('')+'</article><article><h2>Overdue · '+late.length+'</h2>'+dates(late.sort((a,b)=>a.due.localeCompare(b.due)))+'</article><article><h2>Coming up · '+upcoming.length+'</h2>'+dates(upcoming)+'</article></div>'
+}
 function render(){
  const rows=data.posts
- $('totals').textContent=rows.filter(x=>x.kind==='Task'&&!x.done).length+' open tasks · ₹'+(rows.reduce((n,r)=>n+r.amount,0)/100).toFixed(2)+' spent together'
- $('filters').innerHTML=['All','Calendar','Task','Note','Expense','File',...(me.rooms.find(r=>r.id===room).kind==='Couple'?['Thought','Capsule','Gift']:[])].map(v=>'<button aria-pressed="'+(filter===v)+'" onclick="filter=this.textContent;render()">'+v+'</button>').join('')
+ const remaining=rows.filter(x=>x.kind==='Task'&&!x.done).length
+ $('totals').textContent=remaining+(remaining===1?' open task · ₹':' open tasks · ₹')+(rows.reduce((n,r)=>n+r.amount,0)/100).toFixed(2)+' spent together'
+ $('filters').innerHTML=['All','Insights','Calendar','Task','Note','Expense','File',...(me.rooms.find(r=>r.id===room).kind==='Couple'?['Thought','Capsule','Gift']:[])].map(v=>'<button aria-pressed="'+(filter===v)+'" onclick="filter=this.textContent;render()">'+v+'</button>').join('')
+ if(filter==='Insights'){$('feed').innerHTML=roomInsights8(rows);return}
  const list=filter==='Calendar'?rows.filter(p=>p.due).sort((a,b)=>a.due.localeCompare(b.due)):rows.filter(p=>filter==='All'||p.kind===filter)
  $('feed').innerHTML=list.map(p=>'<article><small>'+p.kind+(p.kind==='Gift'?' · Only me':'')+' · '+esc(p.label)+' · '+new Date(p.created).toLocaleString()+'</small><h2>'+esc(p.due)+(p.amount?' ₹'+(p.amount/100).toFixed(2):'')+'</h2><p>'+esc(p.body??'Sealed until the reveal date')+'</p>'+esc(p.assigned)+(p.kind==='Task'?' <button onclick="toggleTask(\''+p.id+'\','+!p.done+')">'+(p.done?'✓ Completed':'Mark complete')+'</button>':'')+(p.filename?'<button onclick="download(\''+p.id+'\')">Download '+esc(p.filename)+'</button>':'')+'</article>').join('')||'<p>No items yet.</p>'
 }
