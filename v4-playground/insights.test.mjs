@@ -1,0 +1,21 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+const source=fs.readFileSync('index.html','utf8'),ui=fs.readFileSync('shared.html','utf8')
+const {point8,roll8,series8}=new Function('const entries={},sum5=(a,f)=>a.reduce((n,x)=>n+f(x),0);'+source.slice(source.indexOf('const metrics8='),source.indexOf('function timer5('))+';return {point8,roll8,series8}')()
+const blank=point8(1,{habits:[['Default',false]]})
+assert.equal(blank.logged,false)
+const logged=point8(2,{bed:'23:15',wake:'07:00',water:0,waterTouched:true,mood:0,cash:[['tea',12.5]],tasks:[['a',true],['b',false]],focusMinutes:25})
+const list=[blank,logged,point8(3,{water:6,mood:4,tasks:[['c',true]]})]
+assert.deepEqual(roll8(list,0),[2,3])
+assert.equal(roll8(list,1),null)
+assert.equal(roll8(list,2),3)
+assert.equal(roll8(list,3),3)
+assert.equal(roll8(list,4),465)
+assert.equal(roll8(list,5),12.5)
+assert.equal(roll8(list,6),25)
+assert.equal(series8(0,90,true).length,90)
+assert(series8(0,90,false).every(r=>!r.logged))
+const report=new Function('const esc=String;'+ui.slice(ui.indexOf('function roomInsights8'),ui.indexOf('function render(){'))+'return roomInsights8')()
+const html=report([{kind:'Task',assigned:'Alex',due:'2020-01-01',body:'Buy food'},{kind:'Expense',label:'Alex',amount:1580},{kind:'Gift',body:'secret',due:'2099-01-01'},{kind:'Capsule',body:'secret',due:'2099-01-02'}])
+assert(html.includes('Overdue · 1')&&html.includes('₹15.80')&&!html.includes('secret'))
+console.log('Insights passed')
