@@ -24,12 +24,12 @@ nav{position:sticky;top:0;background:var(--paper);border-radius:20px;gap:4px;pad
 #adminSections{display:flex;flex-wrap:wrap;gap:6px}#adminSections button{border:1px solid #8885}#adminSections [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #adminRecords{padding:4%;margin:24px 0;border:1px solid #8885;border-radius:var(--radius)}#adminRecords div{border-top:1px solid #8885;padding:20px 0}#adminRecords p{color:var(--accent)}
 .item6{padding:18px 0;border-top:1px solid #8885;overflow-wrap:anywhere}.item6 h3{margin:6px 0;font-size:22px}.out6{display:inline-block;max-width:100%;color:var(--ink);background:var(--wash);border-radius:18px;font-size:14px;padding:10px 13px;overflow-wrap:anywhere;margin:3px 0;text-decoration:underline;text-underline-offset:3px}#plan6{min-height:145px}#body .filters5 [aria-pressed=true]{background:var(--ink);color:var(--paper)}@container(max-width:850px){#links6{display:none}}</style>
-<header><b>✳ &nbsp; Smart integrations &nbsp; <small>V4</small></b><label>Demo account<select id=plan><option>Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
-<div class=bar id=themes></div><div id=frame><main id=page><section id=portal hidden><div class=row><span class=logo>My Journal</span><button class=solid onclick="exitAdmin()">Back to journal</button></div><div id=portalHead><small>Administrator · Preview</small><h1 tabindex="-1" id=portalTitle>Admin portal</h1>These sample records are read-only.</div><div id=adminSections role=group aria-label="Admin sections"></div><section id=adminRecords aria-live=polite></section></section>
-<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=calLink onclick="openView(4)">Calendar</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button id=links6 onclick="shelf6()">Saved links</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
+<header><b>✳ &nbsp; Shared spaces &nbsp; <small>V4</small></b><label>Demo account<select id=plan><option>Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
+<div class=bar id=themes></div><div id=frame><main id=page><section id=portal hidden><div class=row><span class=logo>My Journal</span><button class=solid onclick="exitAdmin()">Back to journal</button></div><div id=portalHead><small>Administrator · Preview</small><h1 tabindex="-1" id=portalTitle>Admin portal</h1>Sample records are read-only. <a href="/shared?plans" target="_blank" rel=noopener>Manage collaboration plans</a></div><div id=adminSections role=group aria-label="Admin sections"></div><section id=adminRecords aria-live=polite></section></section>
+<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=calLink onclick="openView(4)">Calendar</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button class=solid onclick="window.open('/shared','_blank','noopener')">Collaborate</button><button id=links6 onclick="shelf6()">Saved links</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
 <div id=menu hidden></div><button id=fab aria-label="My spaces" aria-expanded=false>✦</button>
 <div id=trail></div><div id=directory></div><div id=notice role=status></div><section id=hero></section><div id=week></div><div id=dailyBar><h2 id=dailyTitle></h2><select id=scene aria-label="Scenery"><option>Auto</option><option>Morning</option><option>Afternoon</option><option>Rain</option><option>Sunset</option><option>Night</option></select><label class=photoPick>Cover photo<input aria-label="Cover photo" type=file accept="image/*" onchange="photoFile(this,true)"></label><button id=coverOff>Use illustration</button><button class=solid onclick="editPage()">Arrange cards</button></div><div id=workspace><section id=cards></section><aside id=scratch hidden><div class=row><h3>Scratchpad</h3><button onclick="$('split').click()">Close</button></div><textarea id=pad aria-label="Scratchpad" placeholder="Take a note while you browse…"></textarea></aside></div></main></div>
-<footer>Phase 6 · Entries and photos stay in memory until reload. Layout preferences stay in this browser.</footer>
+<footer>Phase 7 · Personal demo entries and photos stay in memory until reload. Layout preferences stay in this browser.</footer>
 <script>
 const $=s=>document.getElementById(s),themes=[
 ['Petal & Paper','fdf9f4','472e36','974660','f6dfdd','de8e94','b65376','68816a','Georgia',24],
@@ -218,7 +218,7 @@ function shortcuts(){
  $('page').classList.toggle('lefty',s.side==='left')
  $('admin').hidden=!admin()
  $('mode').value=mode
- $('menu').innerHTML='<div class="actions">'+(admin()?'<button class=solid onclick="manage()">Admin portal</button>':'')+'<button onclick="openView(0)">Today</button><button onclick="searchAll()">Search</button><button onclick="shelf6()">Saved links</button><button onclick="quick()">＋ Quick add</button><button onclick="customize()">Settings</button></div><div class="switches">'+buttons(modes,mode,'layout')+'</div>'+group('My tabs',ours)+group('Recent',s.recent.filter(x=>!s.hidden.has(x)))+(mode===1?group('Suggested for you',ideas):'')+'<div class="actions"><button onclick="searchAll()">Explore all 43</button><button onclick="arrange()">Arrange tabs</button><button onclick="profile()">My interests</button></div>'
+ $('menu').innerHTML='<div class="actions">'+(admin()?'<button class=solid onclick="manage()">Admin portal</button>':'')+'<button onclick="openView(0)">Today</button><button onclick="searchAll()">Search</button><button onclick="window.open(&quot;/shared&quot;,&quot;_blank&quot;,&quot;noopener&quot;)">Collaborate</button><button onclick="shelf6()">Saved links</button><button onclick="quick()">＋ Quick add</button><button onclick="customize()">Settings</button></div><div class="switches">'+buttons(modes,mode,'layout')+'</div>'+group('My tabs',ours)+group('Recent',s.recent.filter(x=>!s.hidden.has(x)))+(mode===1?group('Suggested for you',ideas):'')+'<div class="actions"><button onclick="searchAll()">Explore all 43</button><button onclick="arrange()">Arrange tabs</button><button onclick="profile()">My interests</button></div>'
  $('pins').innerHTML=mode===3?ours.map(tabButton).join('')+'<button onclick="arrange()">Edit order</button>':mode===1?'<button onclick="profile()">My interests</button>'+ideas.map(tabButton).join(''):''
  $('directory').innerHTML=mode===2&&!view?profiles.map((k,i)=>group(symbols[i]+' '+k,groups[k])).join(''):''
  $('trail').innerHTML=view?'<button onclick="openView(0)">Today</button> / '+tabs[view-1]+' <button class=push onclick="togglePin()"> '+(s.selected.has(tabs[view-1])?'✓ In my tabs':'＋ Add to my tabs')+'</button>':''
@@ -616,7 +616,7 @@ function calendar(){
  const title=viewTitle(r,d,from)
  const host=$('cards'),prior=$('calScroll'),y=prior?.scrollTop??(7*80),x=prior?.scrollLeft??0
  host.className='calendar'
- let html='<div class=calhead><h2>'+title+'</h2><button aria-label="Previous period" onclick="shiftCal(-1)">‹</button><button onclick="shiftCal(0)">Today</button><button aria-label="Next period" onclick="shiftCal(1)">›</button><button class=solid onclick="editCal()">＋ Appointment</button><button onclick="export6()">Export day</button></div>'+head4()
+ let html='<div class=calhead><h2>'+title+'</h2><button aria-label="Previous period" onclick="shiftCal(-1)">‹</button><button onclick="shiftCal(0)">Today</button><button aria-label="Next period" onclick="shiftCal(1)">›</button><button class=solid onclick="editCal()">＋ Appointment</button><a class=out6 href="/shared" target=_blank rel=noopener>Shared calendars</a><button onclick="export6()">Export day</button></div>'+head4()
  if(r===365)html+=year4(d.getFullYear())
  else if(r===8||r===9)html+=spread4(from,r===9)
  else if(r===10)html+=board4(from)
@@ -978,7 +978,7 @@ function collection5(){
  if(view===27)stats=stat5('Active clients',count(r=>r.state===1))+stat5('Active value',total(r=>r.state===1))
  if(view===36)extra=`<div class=panel5><h3>Outfit · ${stamp(day)}</h3><div class=outfit5>${a.filter(r=>r.worn?.includes(day)).map(r=>`<span>${r.photo?'<img width=65 src="'+r.photo+'">':r.icon} ${esc5(r.name)}</span>`).join('')||'Choose pieces below to put together a look.'}</div>${act5('Surprise me','outfit5()','solid')}</div>`
  if(view===15)extra='<p class=panel5>Solo preview · No partner is connected. The reveal date is a visual preview. Keep real surprises out of this demo.</p>'
- if(view===21)extra='<p>Plan sessions on your own calendar. No invitations are sent.</p>'
+ if(view===21)extra='<p>Use Collaborate for shared notes, files and sessions. Personal plans stay here.</p>'
  if(view===19)return flash5()
  let list=a.filter(r=>z.filter==='All'||r.type===z.filter)
  if([18,37,26].includes(view))list.sort((a,b)=>a.date-b.date)
@@ -1004,7 +1004,8 @@ const other5={8:'🌱',11:'📊',14:'✦',17:'📅',22:'🗂️',23:'💬',24:'�
 function spaces5(){
  const host=$('cards'),cfg=library5[view],id=view
  host.className='rooms5'
- const more=cfg?act5('＋ '+cfg[1],'edit5()','solid'):''
+ const kind7=({7:'Trip',15:'Couple',16:'Study',17:'Study',18:'Study',21:'Study',22:'Project',32:'Project',41:'Project'})[id]
+ const more=(kind7?'<a class=out6 href="/shared?kind='+kind7+'" target=_blank rel=noopener>Collaborate</a>':'')+(cfg?act5('＋ '+cfg[1],'edit5()','solid'):'')
  const header=`<div class=roomTop5><span>${cfg?.[0]||other5[id]}</span><div><small>${profiles.find(x=>groups[x].includes(tabs[id-1]))} · ${stamp(day)}</small><h2>${tabs[id-1]}</h2></div>${more}</div>`
  let body=''
  if(cfg)body=collection5()
@@ -1073,7 +1074,7 @@ async function copy5(){try{await navigator.clipboard.writeText($('promptText').v
 const greetings5=['Happy birthday','Happy anniversary','Thank you','Thinking of you','Congratulations']
 function studio5(){
  const z=space5()
- return `<div class=tiles5><section class=panel5><h3>Make a wish</h3><div class=filters5>${greetings5.map((x,i)=>act5(x,`space5().index=${i};draw()`)).join('')}</div><label>For<input maxlength=28 value="${esc5(z.person||'')}" placeholder="Someone special" oninput="space5().person=this.value;paint5()"></label><label>Message<textarea maxlength=130 placeholder="A few words…" oninput="space5().message=this.value;paint5()">${esc5(z.message||'')}</textarea></label><label class=photoPick>Add a picture<input type=file accept="image/*" onchange="choosePhoto5(this,p=>{const z=space5(42);z.pic=p;if(view===42)draw()})"></label>${z.pic?act5('Remove picture','space5().pic=null;draw()'):''}${act5('Change colours','space5().tone=((space5().tone||0)+1)%4;paint5()')}${act5('Download PNG','download5()','solid')}</section><canvas id=wish5 width=1000 height=1200 aria-label="Greeting card preview"></canvas></div>`
+ return `<div class=tiles5><section class=panel5><h3>Make a wish</h3><div class=filters5>${greetings5.map((x,i)=>act5(x,`space5().index=${i};draw()`)).join('')}</div><label>For<input maxlength=28 value="${esc5(z.person||'')}" placeholder="Someone special" oninput="space5().person=this.value;paint5()"></label><label>Message<textarea maxlength=130 placeholder="A few words…" oninput="space5().message=this.value;paint5()">${esc5(z.message||'')}</textarea></label><label class=photoPick>Add a picture<input type=file accept="image/*" onchange="choosePhoto5(this,p=>{const z=space5(42);z.pic=p;if(view===42)draw()})"></label>${z.pic?act5('Remove picture','space5().pic=null;draw()'):''}${act5('Change colours','space5().tone=((space5().tone||0)+1)%4;paint5()')}${act5('Download PNG','download5()','solid')}${act5('Share card','shareCard7()')}</section><canvas id=wish5 width=1000 height=1200 aria-label="Greeting card preview"></canvas></div>`
 }
 function paint5(){
  const z=space5(),canvas=$('wish5'),c=canvas.getContext('2d')
@@ -1088,6 +1089,11 @@ function paint5(){
  c.font='42px Georgia'
  const chars=Array.from(z.message||'Wishing you a little extra joy today.')
  for(let i=0;i<chars.length;i+=30)c.fillText(chars.slice(i,i+30).join(''),500,830+i/30*52,830)
+}
+async function shareCard7(){
+ const blob=await new Promise(resolve=>$('wish5').toBlob(resolve))
+ const files=[new File([blob],'My-Journal-card.png',{type:'image/png'})]
+ try{if(navigator.canShare?.({files}))return await navigator.share({files});download5();tell5('Attach the downloaded card to your message')}catch(e){if(e.name!=='AbortError')download5()}
 }
 function download5(){const a=document.createElement('a');a.href=$('wish5').toDataURL();a.download='My-Journal-card.png';a.click()}
 function taps5(){
