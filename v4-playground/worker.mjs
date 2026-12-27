@@ -13,11 +13,53 @@ async function handle(req,env){
  if(req.method==='GET'&&['/','/shared','/shared/','/manage'].includes(url.pathname)){
  if(url.pathname==='/manage'&&!admin)fail()
  
- return new Response(url.pathname==='/manage'?management:admin&&url.pathname==='/'?journal:shared,{headers:{...headers,'Content-Type':'text/html;charset=utf-8'}})
+ return new Response(url.pathname==='/manage'?management:admin&&url.pathname==='/'?journal.replace('OWNER_SCOPE_9',encodeURIComponent(uid)):shared,{headers:{...headers,'Content-Type':'text/html;charset=utf-8'}})
  }
- if(url.pathname!=='/api/shared'||req.method!=='POST'||req.headers.get('origin')!==url.origin||req.headers.get('x-journal')!=='7')fail()
+ if(!['/api/shared','/api/personal'].includes(url.pathname)||req.method!=='POST'||req.headers.get('origin')!==url.origin||req.headers.get('x-journal')!=='7')fail()
  const db=env.DB,stmt=(sql,...args)=>args.length?db.prepare(sql).bind(...args):db.prepare(sql)
  const one=(...a)=>stmt(...a).first(),all=async(...a)=>(await stmt(...a).all()).results,run=(...a)=>stmt(...a).run()
+ if(url.pathname==='/api/personal'){
+ if(!admin)fail()
+ const latest=await one('SELECT rev,saved,digest FROM journal_versions WHERE uid=? ORDER BY rev DESC LIMIT 1',uid)
+ const rev=latest?.rev||0
+ const op=url.searchParams.get('op')
+ if(op==='status')return {rev,at:latest?.saved,digest:latest?.digest}
+ if(op==='history')return all('SELECT rev,saved FROM journal_versions WHERE uid=? ORDER BY rev DESC LIMIT 15',uid)
+ if(op==='verify'){
+ const match=await one('SELECT rev FROM journal_versions WHERE uid=? AND digest=? LIMIT 1',uid,url.searchParams.get('digest')||'')
+ return {valid:!!match}
+ }
+ if(op==='read'){
+ const n=Number(url.searchParams.get('rev')||rev)
+ if(!n&&!rev)return {rev:0}
+ const row=await one('SELECT * FROM journal_versions WHERE uid=? AND rev=? AND rev>?',uid,n,rev-15)
+ if(!row)fail('Version no longer available',404)
+ const file=await env.BUCKET.get(row.object_key)
+ if(!file)fail('Saved data unavailable. Try again.',503)
+ return new Response(file.body,{headers:{...headers,'Content-Type':'application/json','x-revision':String(n),'x-digest':row.digest}})
+ }
+ if(op!=='save')fail()
+ const base=url.searchParams.get('rev')
+ if(base!==String(rev))fail('A newer journal exists',409)
+ const limit=12*1024*1024
+ if(+req.headers.get('content-length')>limit)fail('Journal exceeds 12 MB',413)
+ const bytes=await req.arrayBuffer()
+ if(bytes.byteLength>limit)fail('Journal exceeds 12 MB',413)
+ let snapshot
+ try{snapshot=JSON.parse(new TextDecoder().decode(bytes))}catch{fail('Invalid snapshot',400)}
+ check(snapshot?.format==='my-journal-v4'&&snapshot.version===1&&snapshot.profiles?.[0]?.entries,'Invalid snapshot')
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
+ if(latest?.digest===digest)return {rev,digest}
+ const key='personal/'+id()
+ await env.BUCKET.put(key,bytes)
+ const result=await run('INSERT OR IGNORE INTO journal_versions VALUES (?,?,?,?,?)',uid,rev+1,key,now,digest)
+ if(!result.meta.changes){await env.BUCKET.delete(key);fail('A newer journal exists',409)}
+ if(rev>=15){
+ const old=await one('SELECT object_key FROM journal_versions WHERE uid=? AND rev=?',uid,rev-14)
+ if(old)await env.BUCKET.delete(old.object_key).catch(()=>{})
+ }
+ return {rev:rev+1,digest}
+ }
  const multipart=req.headers.get('content-type')?.includes('multipart/form-data')
  if(+req.headers.get('content-length')>5500000)fail('Maximum file size is 5 MB',413)
  const b=multipart?Object.fromEntries(await req.formData()):await req.json(),{op,room}=b
