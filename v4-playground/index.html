@@ -15,13 +15,15 @@ nav{position:sticky;top:0;background:var(--paper);border-radius:20px;gap:4px;pad
 #cards.journal{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:22px}#cards.journal.single{grid-template-columns:1fr}#cards .leaf{padding:21px;overflow-wrap:anywhere;min-height:0}#cards .leaf:before{display:none}.leaf .cap{display:flex;align-items:center;gap:8px;margin-bottom:15px}.leaf.closed .cap{margin-bottom:0}.cap h2{font-size:23px;margin:0;line-height:1.15}.cap b{font-size:20px;font-weight:400;color:var(--accent)}.cap button{margin-left:auto;padding:5px 9px;font-size:18px;line-height:1.3;background:#8881}.leaf input:not([type=checkbox]),.leaf select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid #8885;border-radius:0;padding:8px 2px;font:inherit;color:inherit}.leaf textarea{height:112px;display:block}.leaf textarea::placeholder,.leaf input::placeholder{color:var(--ink);opacity:.6}.leaf label:has(:checked){text-decoration:none;opacity:1}.leaf .checked span{text-decoration:line-through;opacity:.65}.leaf label{padding:7px 0}.leaf label span{flex:1;min-width:0}.leaf .task{display:flex;align-items:center}.task label{flex:1;min-width:0}.task button,.line button{font-size:18px;padding:6px 10px}.leaf .tiny{font-size:14px;color:var(--accent)}.leaf form{display:flex;gap:8px;align-items:center}.leaf .line{display:flex;align-items:center;gap:8px;border-bottom:1px dashed #8886;padding:6px 0}.line span{min-width:0}.leaf .line strong{margin-left:auto;font-variant-numeric:tabular-nums}.leaf .total{padding-top:12px;display:flex;justify-content:space-between;font:21px var(--font)}.leaf .money input[type=number]{width:32%}.leaf .money input[type=text]{flex:1}.leaf .food{display:grid;grid-template-columns:40px 1fr;gap:9px;align-items:center}.food svg{width:40px}.leaf .food input{padding-block:4px}.leaf .food small{font-size:12px}.leaf .moods button{border-radius:16px;min-width:0;padding:6px}.leaf .moods [aria-pressed=true]{background:var(--wash);box-shadow:0 0 0 1px var(--accent)}.leaf .moods button:hover{transform:translateY(-3px)}.bottle{width:45px;height:74px;position:relative;border:2px solid #538fa6;border-radius:14px 14px 12px 12px;margin:9px 0 0}.bottle:before{content:'';position:absolute;width:20px;height:8px;top:-10px;left:10px;border-radius:3px;background:#538fa6}.bottle div{position:absolute;bottom:2px;left:2px;right:2px;max-height:94%;border-radius:9px;background:linear-gradient(#9cdce8,#5cacc9);transition:height .35s}.waterbox{display:flex;gap:18px;align-items:center}.waterbox .fill{flex:1;min-width:0}.waterbox .drops{gap:1px}.waterbox .drops i{width:13px;height:13px}.leaf .polaroid{background:#fffdf7;padding:11px;transform:rotate(-1.5deg);box-shadow:0 4px 14px #23180017;margin:12px 0 18px;color:#44342e}.polaroid img,.polaroid svg{display:block;width:100%;object-fit:cover;height:162px;background:#eee}.leaf .polaroid input{font:italic 18px Georgia;text-align:center;border:none}.leaf[data-id=tasks]{background:color-mix(in srgb,var(--wash) 55%,var(--card))}.leaf[data-id=tasks]:after,.leaf[data-id=photo]:after{content:'';position:absolute;top:-8px;left:37%;width:27%;height:18px;background:repeating-linear-gradient(45deg,var(--tape) 0 4px,transparent 4px 7px),var(--wash);opacity:.92;transform:rotate(-3deg)}.leaf[data-id=cash]{border-style:dashed;border-radius:6px}.leaf[data-id=letter]{background:linear-gradient(145deg,var(--card) 30%,var(--wash))}.leaf .times{display:flex;gap:12px}.times label{display:block;flex:1;min-width:0}.leaf .times input{max-width:100%}.leaf .timeTotal{padding:12px 0 5px;font:24px var(--font)}.habitrow{display:flex;align-items:center}.habitrow label{flex:1}.photoPick{position:relative;display:inline-block;background:var(--wash);padding:9px 14px!important;border-radius:22px;font-size:14px;cursor:pointer}.photoPick input{position:absolute;inset:0;opacity:.01;width:100%;height:100%;cursor:pointer}.photoPick:focus-within{outline:2px solid var(--accent)}.manageRow{display:flex;align-items:center;gap:4px;border-bottom:1px solid #8884}.manageRow label{flex:1;text-decoration:none!important;opacity:1!important}.manageRow button{background:var(--wash);font-size:14px;padding:8px}.manageRow input{flex:none}.journal .empty{grid-column:1/-1}#cards .leaf.dragOver{box-shadow:inset 0 0 0 2px var(--accent)}.leaf .cap[draggable=true]{cursor:grab}.leaf .cap[draggable=true]:active{cursor:grabbing}#dailyBar select{max-width:155px}.leaf progress{width:100%;height:7px;accent-color:var(--accent)}
 @container(max-width:1020px){#cards.journal{grid-template-columns:repeat(2,minmax(0,1fr))}#cards.journal .leaf{grid-column:auto}}
 @container(max-width:710px){#cards.journal{grid-template-columns:minmax(0,1fr)}#hero{height:245px}.greet{padding-top:18px}#hero .portrait{width:100%;bottom:0;height:68%}#dailyBar h2{width:100%;font-size:23px}#dailyBar button,#dailyBar select{padding:9px;font-size:14px}#dailyBar{gap:5px}.manageRow button{font-size:13px;padding:7px}.leaf .moods,.leaf .drops{max-width:none}.leaf .moods button{font-size:25px}}
-@media(prefers-reduced-motion:reduce){.skybits i{animation:none}}</style>
+@media(prefers-reduced-motion:reduce){.skybits i{animation:none}}#cards.calendar{display:block;min-width:0;container-type:inline-size}#calLink{display:block;background:var(--wash)}.calhead,.caltools,.calAgenda{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.calhead h2{margin:0 auto 0 0;font-size:clamp(23px,4cqw,38px)}.calhead button,.caltools button{background:var(--card);border:1px solid #8884;padding:9px 13px}.caltools{margin:15px 0}.caltools button[aria-pressed=true],.calhead button.solid{background:var(--ink);color:var(--paper)}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;border-radius:16px;background:#8884;overflow:hidden;border:1px solid #8883}.calgrid small{text-align:center;padding:11px 0;background:var(--wash)}.calgrid button{border-radius:0;background:var(--card);padding:8px;text-align:left;height:104px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:relative;min-width:0}.calgrid button:hover,.calgrid button[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 0 0 2px var(--accent)}.calgrid b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;font-size:15px}.calgrid .out b{opacity:.48}.calgrid [aria-current] b{background:var(--ink);color:var(--paper)}.chip,.slot{background:#d7e8d7;color:#264632}.chip{display:block;font-size:13px;padding:2px 5px;border-radius:5px;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.c1{background:#f9dbda;color:#70343b}.c2{background:#e5e2fc;color:#453965}.c3{background:#f6e7bd;color:#664215}.calgrid em{position:absolute;top:12px;right:10px;font-size:12px;font-style:normal}.calAgenda{background:var(--card);padding:18px;margin-top:14px;border-radius:16px;align-items:stretch}.calAgenda h3{width:100%}.calAgenda button{border-radius:9px;text-align:left;overflow-wrap:anywhere;white-space:normal}.calAgenda .chip{font-size:15px;padding:10px}.calAgenda .chip:hover,.slot:hover{filter:brightness(.95)}.calScroll{overflow:auto;max-height:58vh;position:relative;border-radius:14px;border:1px solid #8884;background:var(--card);overscroll-behavior:contain}.calTime{display:grid;grid-template-columns:48px repeat(var(--cols),minmax(99px,1fr));width:100%;min-width:calc(48px + var(--cols) * 99px);position:relative}.calTime>button,.corner{position:sticky;top:0;z-index:4;border-radius:0;background:var(--wash);height:46px;padding:4px}.calTime>button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.lane,.hours{position:relative;height:1920px;background:repeating-linear-gradient(transparent 0 39px,#8882 39px 40px,transparent 40px 79px,#8885 79px 80px);border-left:1px solid #8883}.hours{font-size:12px;text-align:center;position:sticky;left:0;z-index:3;background:var(--card)}.hours div{height:80px}.lane{cursor:crosshair}.slot{position:absolute;left:3px;right:3px;display:block;border-radius:7px;overflow:hidden;border:1px solid #3332;touch-action:none;text-align:left;padding:2px 5px;font-size:13px;line-height:16px;cursor:grab;user-select:none;z-index:1}.slot i{position:absolute;bottom:0;left:0;right:0;height:14px;cursor:ns-resize}.slot i:after{content:'';display:block;width:26px;height:3px;background:currentColor;opacity:.5;border-radius:3px;margin:8px auto}.slot.moving{opacity:.85;z-index:2;outline:2px solid var(--accent)}#calForm input,#calForm select{color:inherit;font:inherit;border:1px solid #8886;padding:10px;border-radius:10px;background:var(--paper);min-width:0;width:100%}#calForm label{display:grid;gap:5px}#calWarn{color:var(--accent)}#calStatus{min-height:24px;font-size:14px;margin:8px 0}.caltools button:disabled{cursor:default}
+@container(max-width:700px){.calgrid button{height:65px;padding:4px;align-items:center;display:block;text-align:center}.calgrid b{margin:auto}.calgrid .chip{display:inline-block;font-size:0;width:9px;height:9px;padding:0;margin:2px;border:1px solid #0002}.calgrid em{position:static;font-size:11px;vertical-align:top}.calgrid small{font-size:11px;letter-spacing:0}.calhead h2{width:100%}.calhead button,.caltools button{padding:8px 9px}.calAgenda{padding:12px}.caltools{gap:4px}.caltools .push{margin-left:0}}
+@container(max-width:650px){#calLink{padding:7px;font-size:13px}nav{row-gap:8px}}</style>
 <header><b>✳ &nbsp; Daily studio &nbsp; <small>V4</small></b><label>Demo account<select id=plan><option>Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
 <div class=bar id=themes></div><div id=frame><main id=page>
-<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
+<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=calLink onclick="openView(4)">Calendar</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
 <div id=menu hidden></div><button id=fab aria-label="My spaces" aria-expanded=false>✦</button>
 <div id=trail></div><div id=directory></div><div id=notice role=status></div><section id=hero></section><div id=week></div><div id=dailyBar><h2 id=dailyTitle></h2><select id=scene aria-label="Scenery"><option>Auto</option><option>Morning</option><option>Afternoon</option><option>Rain</option><option>Sunset</option><option>Night</option></select><label class=photoPick>Cover photo<input aria-label="Cover photo" type=file accept="image/*" onchange="photoFile(this,true)"></label><button id=coverOff>Use illustration</button><button class=solid onclick="editPage()">Arrange cards</button></div><div id=workspace><section id=cards></section><aside id=scratch hidden><div class=row><h3>Scratchpad</h3><button onclick="$('split').click()">Close</button></div><textarea id=pad aria-label="Scratchpad" placeholder="Take a note while you browse…"></textarea></aside></div></main></div>
-<footer>Phase 3 · Entries and photos stay in memory until reload. Layout preferences stay in this browser.</footer>
+<footer>Calendar preview · Entries and photos stay in memory until reload. Layout preferences stay in this browser.</footer>
 <script>
 const $=s=>document.getElementById(s),themes=[
 ['Petal & Paper','fdf9f4','472e36','974660','f6dfdd','de8e94','b65376','68816a','Georgia',24],
@@ -59,7 +61,7 @@ return out+'</g><rect width="100%" height="100%" filter="url(#grain)" opacity=".
 function buttons(list,sel,fn){return list.map((x,i)=>'<button aria-pressed="'+(sel===i)+'" onclick="'+fn+'('+i+')">'+x+'</button>').join('')}
 function choose(i){theme=i;draw()}
 function resize(i){device=i;draw()}
-function date(i){day=i;draw()}
+function date(i){day=weekOf(day)+i;draw()}
 const now=new Date(),todayIndex=(now.getDay()+6)%7
 function dateAt(i){return new Date(now.getFullYear(),now.getMonth(),now.getDate()-todayIndex+i,12)}
 const stamp=i=>dateAt(i).toLocaleDateString('en-GB',{day:'numeric',month:'short'})
@@ -108,11 +110,11 @@ function banner(t){
  const scene=pic?'<img class=portrait alt="" src="'+pic+'">':art(t)+'<div class="skybits '+type+'" aria-hidden="true">'+Array.from({length:period==='Rain'?44:9},(_,n)=>'<i style="left:'+(56+n*17%44)+'%;top:'+(n*29%80)+'%;animation-delay:-'+n*.53+'s">'+(period==='Rain'?'':bits)+'</i>').join('')+'</div>'
  const hello={Morning:'Good morning',Afternoon:'Good afternoon',Sunset:'Good evening',Night:'Good evening',Rain:'A rainy day'}[period]
  $('hero').innerHTML=scene+'<div class=greet><small>'+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</small><h1>'+hello+', Mira</h1><p>'+['A little room to bloom.','One quiet moment at a time.','Make a little joy today.','Let the day unfold.','A moment under the stars.','Slow down and settle in.'][theme]+'</p></div>'
- $('week').innerHTML=buttons(days.map((d,i)=>'<small>'+d+'</small><strong>'+dateAt(i).getDate()+'</strong>'),day,'date')
- $('week').children[todayIndex].setAttribute('aria-current','date')
+ $('week').innerHTML=buttons(days.map((d,i)=>'<small>'+d+'</small><strong>'+dateAt(weekOf(day)+i).getDate()+'</strong>'),day-weekOf(day),'date')
+ if(!weekOf(day))$('week').children[todayIndex].setAttribute('aria-current','date')
  $('dailyBar').hidden=!!view
  $('scene').value=sky;$('coverOff').hidden=!pic
- $('dailyTitle').textContent=day===todayIndex?'Today’s page':days[day]+' · '+stamp(day)
+ $('dailyTitle').textContent=day===todayIndex?'Today’s page':weekday(day)+' · '+stamp(day)
 }
 function entry(){
  const sample=day===todayIndex
@@ -255,9 +257,9 @@ function searchAll(){
  if(term){
  let matches=[]
  for(let [n,e] of Object.entries(entries)){
- for(const k of ['intent','thanks','reflection','breakfast','lunch','snack','dinner','caption'])if(e[k]&&hit(e[k]))matches.push([days[n]+' · '+e[k],0,+n])
- if(e.note&&hit(e.note))matches.push([days[n]+' · '+e.note,1,+n])
- for(let [name] of e.tasks)if(hit(name))matches.push([days[n]+' · '+name,2,+n])
+ for(const k of ['intent','thanks','reflection','breakfast','lunch','snack','dinner','caption'])if(e[k]&&hit(e[k]))matches.push([weekday(+n)+' · '+e[k],0,+n])
+ if(e.note&&hit(e.note))matches.push([weekday(+n)+' · '+e.note,1,+n])
+ for(let [name] of e.tasks)if(hit(name))matches.push([weekday(+n)+' · '+name,2,+n])
  }
  for(let [x,note] of Object.entries(settings().notes))if(hit(note))matches.push([x+' · '+note,tabs.indexOf(x)+1,day])
  for(let [name,i,n] of matches){let b=document.createElement('button');b.textContent=name;b.onclick=()=>{day=n;visit(i-1)};dest.prepend(b)}
@@ -267,13 +269,13 @@ function searchAll(){
  q.oninput=update;q.onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('button')?.click()};update();q.focus({preventScroll:true})
 }
 function quick(){
- popup('Quick add','<form id=capture><div class=row><select id=kind aria-label="Entry type"><option>Task</option><option>Journal note</option></select><select id=when aria-label="Day">'+days.map((d,i)=>'<option value="'+i+'">'+d+' '+stamp(i)+'</option>').join('')+'</select></div><textarea id=words required maxlength=500 placeholder="What’s on your mind?" aria-label="Quick entry"></textarea><button class=solid>Save entry</button></form>')
+ popup('Quick add','<form id=capture><div class=row><select id=kind aria-label="Entry type"><option>Task</option><option>Journal note</option></select><select id=when aria-label="Day">'+days.map((d,i)=>'<option value="'+(weekOf(day)+i)+'">'+d+' '+stamp(weekOf(day)+i)+'</option>').join('')+'</select></div><textarea id=words required maxlength=500 placeholder="What’s on your mind?" aria-label="Quick entry"></textarea><button class=solid>Save entry</button></form>')
  $('when').value=day;$('words').focus({preventScroll:true})
  $('capture').onsubmit=e=>{e.preventDefault();const v=$('words').value.trim();if(!v)return
  const old=day;day=Number($('when').value);const item=entry()
  if($('kind').selectedIndex)item.note+=(item.note?'\n':'')+v
  else item.tasks.push([v,false])
- const saved=days[day];day=old;$('sheet').close();draw();$('notice').textContent='Saved for '+saved;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',2300)}
+ const saved=weekday(day);day=old;$('sheet').close();draw();$('notice').textContent='Saved for '+saved;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',2300)}
 }
 let noticeTimer
 function popup(title,body){
@@ -359,6 +361,113 @@ $('themes').scrollLeft=left
 $('pins').scrollLeft=pins
 if(window.scrollY!==top)window.scrollTo({top,behavior:'instant'})
 }
+const weekOf=n=>Math.floor(n/7)*7
+const weekday=n=>days[n-weekOf(n)]
+const pad2=n=>String(n).padStart(2,'0')
+const clock=n=>pad2(Math.floor(n/60))+':'+pad2(n%60)
+const minutes=v=>Number(v.slice(0,2))*60+Number(v.slice(3))
+function dateKey(d){return [String(d.getFullYear()).padStart(4,'0'),pad2(d.getMonth()+1),pad2(d.getDate())].join('-')}
+function dayIndex(d){
+ const base=dateAt(0)
+ return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(base.getFullYear(),base.getMonth(),base.getDate()))/86400000)
+}
+const calendarState=()=>settings().planner??={range:0,undo:[],events:[
+ {title:'Morning walk',d:todayIndex,start:480,end:540,c:0},
+ {title:'Pottery workshop',d:todayIndex,start:960,end:1050,c:1},
+ {title:'Project review',d:todayIndex-1,start:630,end:690,c:2},
+ {title:'Study group',d:todayIndex+1,start:840,end:900,c:3}
+]}
+const escapeCal=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function onDay(n){return calendarState().events.filter(e=>e.d===n).sort((a,b)=>a.start-b.start)}
+function shiftCal(dir){
+ const r=calendarState().range,d=dateAt(day)
+ if(!dir)day=todayIndex
+ else if(r)day+=dir*r
+ else{let old=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+dir);d.setDate(Math.min(old,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));day=dayIndex(d)}
+ draw()
+}
+function calSelect(n){day=n;draw()}
+function calRange(r){calendarState().range=r;draw()}
+function calendar(){
+ const state=calendarState(),r=state.range,d=dateAt(day),first=dayIndex(new Date(d.getFullYear(),d.getMonth(),1,12)),from=r===7?weekOf(day):day
+ const title=r===7?stamp(from)+' – '+stamp(from+6)+' '+dateAt(from+6).getFullYear():d.toLocaleDateString('en-GB',{month:'long',year:'numeric',day:r===1?'numeric':undefined})
+ const host=$('cards'),prior=$('calScroll'),y=prior?.scrollTop??(7*80),x=prior?.scrollLeft??0
+ host.className='calendar'
+ let html='<div class=calhead><h2>'+title+'</h2><button aria-label="Previous period" onclick="shiftCal(-1)">‹</button><button onclick="shiftCal(0)">Today</button><button aria-label="Next period" onclick="shiftCal(1)">›</button><button class=solid onclick="editCal()">＋ Appointment</button></div><div class=caltools>'+[0,7,1].map((n,i)=>'<button aria-pressed="'+(n===r)+'" onclick="calRange('+n+')">'+['Month','Week','Day'][i]+'</button>').join('')+'<button class=push onclick="undoCal()" '+(!state.undo.length?'disabled':'')+'>Undo</button><button class=paperBtn onclick="openView(0)">Open journal</button></div>'
+ if(!r){
+ const start=weekOf(first),last=dayIndex(new Date(d.getFullYear(),d.getMonth()+1,0,12))
+ html+='<div class=calgrid>'+days.map(x=>'<small>'+x+'</small>').join('')
+ for(let n=start;n<=weekOf(last)+6;n++){
+ const ev=onDay(n),tasks=entries[n]?.tasks||[],count=ev.length+tasks.length
+ html+='<button class="'+(n<first||n>last?'out':'')+'" aria-label="'+stamp(n)+', '+count+' items" '+(n===todayIndex?'aria-current="date"':'')+' aria-pressed="'+(n===day)+'" onclick="calSelect('+n+')"><b>'+dateAt(n).getDate()+'</b>'+ev.map(e=>'<span class="chip c'+e.c+'">'+clock(e.start)+' '+escapeCal(e.title)+'</span>').concat(tasks.map(t=>'<span class="chip c3">'+(t[1]?'✓ ':'○ ')+escapeCal(t[0])+'</span>')).slice(0,2).join('')+(count>2?'<em>+'+(count-2)+'</em>':'')+'</button>'
+ }
+ html+='</div>'
+ }else{
+ let heads='',lanes=''
+ for(let n=from;n<from+r;n++){
+ heads+='<button aria-pressed="'+(n===day)+'" onclick="calSelect('+n+')">'+weekday(n)+' '+stamp(n)+'</button>'
+ lanes+='<div class=lane data-n="'+n+'">'+onDay(n).map(e=>'<button class="slot c'+e.c+'" data-id="'+state.events.indexOf(e)+'" style="top:'+e.start*4/3+'px;height:'+((e.end-e.start)*4/3)+'px">'+clock(e.start)+' '+escapeCal(e.title)+'<i aria-hidden=true></i></button>').join('')+'</div>'
+ }
+ html+='<p class=meta>Tap a slot to book. Drag an appointment to move it or its bottom edge to resize. Times snap to 15 minutes.</p><div class=calScroll id=calScroll><div class=calTime style="--cols:'+r+'"><div class=corner></div>'+heads+'<div class=hours>'+Array.from({length:24},(_,n)=>'<div>'+clock(n*60)+'</div>').join('')+'</div>'+lanes+'</div></div>'
+ }
+ const list=onDay(day).map(e=>'<button class="chip c'+e.c+'" onclick="editCal('+state.events.indexOf(e)+')">'+clock(e.start)+'–'+clock(e.end)+' · '+escapeCal(e.title)+'</button>').join('')
+ const tasks=(entries[day]?.tasks||[]).map(t=>'<button class="chip c3" onclick="openView(2)">'+(t[1]?'✓ ':'○ ')+escapeCal(t[0])+'</button>').join('')
+ host.innerHTML=html+'<div role=status id=calStatus></div><section class=calAgenda><h3>'+weekday(day)+', '+stamp(day)+'</h3>'+ (list+tasks||'<span class=meta>No plans yet. Add an appointment above.</span>')+'</section>'
+ if(r){$('calScroll').scrollTop=y;$('calScroll').scrollLeft=x;bindCalendar()}
+}
+function changeCal(id,event){
+ const s=calendarState()
+ if(event){
+ if(!event.title||!Number.isFinite(event.d)||event.start<0||event.end>1440||event.end-event.start<15)return 'Enter a name and allow at least 15 minutes on the same day.'
+ const clash=s.events.find((e,i)=>i!==id&&e.d===event.d&&e.start<event.end&&event.start<e.end)
+ if(clash)return 'Overlaps '+clash.title+' at '+clock(clash.start)+'. Choose another time.'
+ day=event.d
+ }
+ s.undo.push(s.events.slice());if(s.undo.length>25)s.undo.shift()
+ if(!event)s.events.splice(id,1)
+ else if(id<0)s.events.push(event)
+ else s.events[id]=event
+ return ''
+}
+function undoCal(){let s=calendarState();if(s.undo.length){s.events=s.undo.pop();draw();$('calStatus').textContent='Last calendar change undone.'}}
+function editCal(id=-1,n=day,start=540){
+ const s=calendarState(),e=s.events[id]||{title:'',d:n,start,end:Math.min(1440,start+60),c:0}
+ popup(id<0?'New appointment':'Edit appointment','<form id=calForm><label>Title<input id=eventName maxlength=90 required autocomplete=off></label><label>Date<input type=date id=eventDate required min="1900-01-01" max="2200-12-31"></label><div class=tools><label>Start<input id=eventStart type=time required></label><label>End<input id=eventEnd type=time required></label></div><label>Category<select id=eventCategory><option>Personal</option><option>Social</option><option>Work</option><option>Study</option></select></label><p id=calWarn role=alert></p><div class=row><button class=solid>Save appointment</button>'+(id>=0?'<button type=button id=eventDelete>Delete</button>':'')+'</div></form>')
+ $('eventName').value=e.title;$('eventDate').value=dateKey(dateAt(e.d));$('eventStart').value=clock(e.start);$('eventEnd').value=clock(e.end%1440);$('eventCategory').selectedIndex=e.c
+ function finish(event){
+ const warning=changeCal(id,event)
+ if(warning){$('calWarn').textContent=warning;return}
+ $('sheet').close();draw()
+ if(event&&$('calScroll'))$('calScroll').scrollTop=Math.max(0,event.start*4/3-80)
+ }
+ if(id>=0)$('eventDelete').onclick=()=>finish(null)
+ $('calForm').onsubmit=ev=>{ev.preventDefault();finish({title:$('eventName').value.trim(),d:dayIndex(new Date($('eventDate').value+'T12:00:00')),start:minutes($('eventStart').value),end:minutes($('eventEnd').value)||1440,c:$('eventCategory').selectedIndex})}
+}
+function bindCalendar(){
+ const snap=v=>Math.round(v/15)*15,limit=(n,a,b)=>Math.max(a,Math.min(b,n))
+ document.querySelectorAll('.lane').forEach(l=>l.onclick=e=>{if(e.target===l)editCal(-1,+l.dataset.n,limit(snap(e.offsetY*.75),0,1425))})
+ document.querySelectorAll('.slot').forEach(b=>{
+ const id=+b.dataset.id,original=calendarState().events[id],len=original.end-original.start
+ let drag=null,next=null
+ b.onclick=()=>editCal(id)
+ b.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ drag={x:e.clientX,y:e.clientY,resize:e.target.tagName==='I'};next=null;b.setPointerCapture(e.pointerId)
+ }
+ b.onpointermove=e=>{
+ if(!drag||(!next&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6))return
+ const delta=snap((e.clientY-drag.y)*.75),lane=[...document.querySelectorAll('.lane')].find(l=>{const rect=l.getBoundingClientRect();return e.clientX>=rect.left&&e.clientX<rect.right})
+ next={...original}
+ if(drag.resize)next.end=limit(original.end+delta,original.start+15,1440)
+ else{next.start=limit(original.start+delta,0,1440-len);next.end=next.start+len;if(lane)next.d=+lane.dataset.n}
+ b.classList.add('moving');b.style.transform='translate('+((next.d-original.d)*b.parentElement.offsetWidth)+'px,'+((next.start-original.start)*4/3)+'px)';b.style.height=(next.end-next.start)*4/3+'px'
+ $('calStatus').textContent=stamp(next.d)+' · '+clock(next.start)+' – '+clock(next.end)
+ }
+ b.onpointercancel=()=>{drag=null;next=null;calendar()}
+ b.onpointerup=()=>{drag=null;if(!next)return;const msg=changeCal(id,next);calendar();$('calStatus').textContent=msg||'Updated · '+stamp(next.d)+' at '+clock(next.start)}
+ })
+}
+
 function renderPage(){
 scenery()
 $('hero').hidden=!!view
@@ -375,6 +484,7 @@ $('frame').style.maxWidth=[1270,820,390][device]+'px'
 $('light').textContent=night?'☀ Day':'☾ Night'
 banner(t)
 shortcuts()
+if(view===4){calendar();return}
 if(view>3){
 let x=tabs[view-1];$('cards').className='single'
 $('cards').innerHTML='<article><small>Tab preview · '+profiles.find(role=>groups[role].includes(x))+'</small><h2>'+x+'</h2><textarea aria-label="Sample note" placeholder="Try a note in this space…"></textarea><button class=solid onclick="openView(0)">Daily entry</button> <button onclick="customize()">Edit tabs</button></article>'
