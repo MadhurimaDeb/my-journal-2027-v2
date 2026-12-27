@@ -1,0 +1,95 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Shared spaces · My Journal</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px 4%;max-width:1080px;background:#fbf8f2;color:#263e36;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}nav,.row{justify-content:flex-start}h1,h2,b.logo{font:normal 32px Georgia;margin:12px 0}h1{font-size:clamp(34px,5vw,55px)}h2{font-size:25px}article,section{background:white;border:1px solid #dcded5;border-radius:20px;margin:14px 0;padding:20px}section{background:#e4efe6}button,input,textarea,select,a{font:inherit;color:inherit;padding:10px 15px;border-radius:14px;border:1px solid #bbcbbf;background:white;max-width:100%}a,button{cursor:pointer;text-decoration:none}button:hover,a:hover{box-shadow:0 2px 8px #1232}button.primary,button[aria-pressed=true]{background:#275348;color:white}label{display:grid;gap:5px;margin:10px 0}small{font-size:14px;color:#52655d}textarea{width:100%}p{white-space:pre-wrap}#msg{color:#91372f;position:sticky;top:0;background:#fbf8f2}summary{cursor:pointer;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.grid button{text-align:left;padding:22px}hr{border:0;border-top:1px solid #ccd9ce}
+</style>
+<header><b class=logo>✿ My Journal</b><nav id=nav></nav></header><small id=identity></small><div id=msg role=status></div><main id=main>Opening shared spaces…</main>
+<script>
+const $=s=>document.getElementById(s),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const options=a=>a.map(v=>'<option>'+esc(v)+'</option>').join('')
+let me,room='',data,filter='All',version=0,last='',busy=false
+const query=new URLSearchParams(location.search),token=location.hash.slice(1)
+async function api(op,body={}){
+ const form=body instanceof FormData
+ if(form){body.set('op',op);body.set('room',room)}
+ const res=await fetch('/api/shared',{method:'POST',headers:{'x-journal':'7'},body:form?body:JSON.stringify({...body,op,room})})
+ if(!res.ok){const message=await res.text();if(res.status===403&&room){version++;room='';data=null;$('main').textContent='Space closed. Return to shared spaces to check your access.'}throw Error(message)}
+ return op==='download'?res.blob():res.json()
+}
+async function act(fn){
+ if(busy)return
+ busy=true;$('msg').textContent=''
+ try{await fn()}catch(e){$('msg').textContent=e.message}finally{busy=false}
+}
+async function home(go=''){
+ room='';data=null;version++;$('main').textContent='Loading…'
+ me=await api('list')
+ $('identity').textContent=me.email+' · '+(me.paid?'Active preview plan':'Guest access')
+ $('nav').innerHTML='<button onclick="act(()=>home())">Shared spaces</button>'+(me.admin?'<a href="/">Journal</a><a href="/#admin">Admin</a><button onclick="act(plans)">Preview plans</button>':'')
+ if(go&&me.rooms.some(r=>r.id===go))return enter(go)
+ $('main').innerHTML='<section><small>MY JOURNAL · TOGETHER</small><h1>Shared spaces</h1><p>Only invited members can see a space. Your personal journal stays separate.</p>'+(me.paid?'<form id=create class=row><select aria-label="Space type" name=kind>'+options(['Project','Trip','Study','Couple'])+'</select><input name=name required maxlength=90 placeholder="Name your space" aria-label="Space name"><button class=primary>Create space</button></form>':'Ask the administrator for a preview plan to start a space or join Study and Couple spaces.')+'</section><div class=grid>'+me.rooms.map(r=>'<button onclick="act(()=>enter(\''+r.id+'\'))"><small>'+r.kind+' · '+r.role+'</small><h2>'+esc(r.name)+'</h2>Open space</button>').join('')+'</div>'
+ if($('create')){
+ if(['Trip','Project','Couple','Study'].includes(query.get('kind')))$('create').elements.kind.value=query.get('kind')
+ $('create').onsubmit=e=>{e.preventDefault();act(async()=>home((await api('create',Object.fromEntries(new FormData(e.target)))).id))}
+ }
+}
+async function plans(){
+ if(!me.admin)return
+ room='';version++
+ const rows=await api('plans')
+ $('main').innerHTML='<section><h1>Preview plans</h1><p>Separate from live billing. Assign access after verifying a subscription. Monthly lasts 30 days and yearly lasts 365 days from today.</p><form id=grant class=row><input type=email name=email required placeholder="Member email"><select name=plan>'+options(['Monthly','Yearly','Lifetime','Revoke'])+'</select><button class=primary>Apply</button></form></section>'+rows.map(r=>'<article>'+esc(r.email)+' · '+r.plan+' · '+(r.until_ms<=Date.now()?'Inactive':r.plan==='Lifetime'?'Active':new Date(r.until_ms).toLocaleString())+'</article>').join('')
+ $('grant').onsubmit=e=>{e.preventDefault();const body=Object.fromEntries(new FormData(e.target));if(confirm('Apply '+body.plan+' to '+body.email+'?'))act(async()=>{await api('grant',body);await plans()})}
+}
+async function enter(key){
+ const r=me.rooms.find(x=>x.id===key)
+ room=key;version++;last='';filter='All'
+ const pair=r.kind==='Couple',guest=['Trip','Project'].includes(r.kind)
+ $('main').innerHTML='<section><small>'+r.kind+' · '+r.role+'</small><h1>'+esc(r.name)+'</h1><details><summary>Members & invitations</summary><div id=members></div>'+(r.role==='Owner'?'<p>Invite the exact sign-in email. Links last seven days. This private preview also requires site access.</p><form class=row id=invite><input type=email required name=email placeholder="Invite by email"><select name=role>'+(guest?'<option>Guest</option>':'')+'<option value=Member>Paid member</option></select><button>Make invitation</button></form><div id=send></div>':'')+'</details></section><article><form id=post><div class=row><select aria-label="New item type" name=kind id=kind>'+options([...(pair?['Thought','Date','Capsule','Gift']:[]),'Note','Task','Event','Expense','File'])+'</select><span id=fields></span></div><textarea name=body id=body required rows=3 maxlength=4000 placeholder="Write a note…" aria-label="Item text"></textarea><button class=primary id=add>Share</button></form></article><div id=totals></div><nav id=filters></nav><div id=feed></div>'
+ if($('invite'))$('invite').onsubmit=e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));act(async()=>{
+ const result=await api('invite',b),url=location.origin+'/shared#'+result.token,q=encodeURIComponent('Join my '+r.kind+' space in My Journal with your invited email. '+url)
+ $('send').innerHTML='<label>Private invitation<input readonly onclick="this.select()" value="'+esc(url)+'"></label><div class=row><a href="mailto:'+encodeURIComponent(b.email)+'?subject=My%20Journal&body='+q+'">Email</a><a target=_blank rel=noreferrer href="https://wa.me/?text='+q+'">WhatsApp</a></div>'
+ await refresh()
+ })}
+ $('post').onsubmit=e=>{e.preventDefault();const f=e.target,b=new FormData(f);act(async()=>{await api('post',b);f.reset();filter='All';fields();await refresh()})}
+ $('kind').onchange=fields
+ await refresh();fields()
+}
+function fields(){
+ const k=$('kind').value
+ $('add').textContent=k==='Gift'?'Save privately':'Share'
+ $('body').placeholder=({Gift:'Only you can see this gift idea',Capsule:'Hidden until midnight UTC on the reveal day',File:'File description',Expense:'What did you pay for?',Task:'What needs doing?'})[k]||'Write a '+k.toLowerCase()+'…'
+ $('fields').innerHTML=(['Date','Event','Task','Capsule'].includes(k)?'<input type=date aria-label="Date" name=due '+(k==='Task'?'':'required')+'>':'')+(k==='Task'?'<select name=assigned aria-label="Assign"><option value="">Unassigned</option>'+options(data.members.filter(m=>m.active).map(m=>m.email))+'</select>':'')+(k==='Expense'?'<input type=number min=0.01 step=0.01 required name=amount placeholder="Amount ₹">':k==='File'?'<input type=file name=file required>':'')
+}
+async function refresh(){
+ const v=version,latest=await api('read')
+ if(v!==version||!room)return
+ const key=JSON.stringify(latest)
+ if(last===key)return
+ last=key;data=latest
+ $('members').innerHTML=data.members.map((m,i)=>'<p>'+esc(m.email)+' · '+(m.active?m.role:'Invited')+(me.rooms.find(r=>r.id===room).role==='Owner'&&m.role!=='Owner'?' <button onclick="removeSeat('+i+')">Remove</button>':'')+'</p>').join('')
+ render()
+}
+function removeSeat(i){
+ const email=data.members[i].email
+ if(confirm('Remove access for '+email+'?'))act(async()=>{await api('remove',{email});$('send').textContent='';await refresh()})
+}
+function render(){
+ const rows=data.posts
+ $('totals').textContent=rows.filter(x=>x.kind==='Task'&&!x.done).length+' open tasks · ₹'+(rows.reduce((n,r)=>n+r.amount,0)/100).toFixed(2)+' spent together'
+ $('filters').innerHTML=['All','Calendar','Task','Note','Expense','File',...(me.rooms.find(r=>r.id===room).kind==='Couple'?['Thought','Capsule','Gift']:[])].map(v=>'<button aria-pressed="'+(filter===v)+'" onclick="filter=this.textContent;render()">'+v+'</button>').join('')
+ const list=filter==='Calendar'?rows.filter(p=>p.due).sort((a,b)=>a.due.localeCompare(b.due)):rows.filter(p=>filter==='All'||p.kind===filter)
+ $('feed').innerHTML=list.map(p=>'<article><small>'+p.kind+(p.kind==='Gift'?' · Only me':'')+' · '+esc(p.label)+' · '+new Date(p.created).toLocaleString()+'</small><h2>'+esc(p.due)+(p.amount?' ₹'+(p.amount/100).toFixed(2):'')+'</h2><p>'+esc(p.body??'Sealed until the reveal date')+'</p>'+esc(p.assigned)+(p.kind==='Task'?' <button onclick="toggleTask(\''+p.id+'\','+!p.done+')">'+(p.done?'✓ Completed':'Mark complete')+'</button>':'')+(p.filename?'<button onclick="download(\''+p.id+'\')">Download '+esc(p.filename)+'</button>':'')+'</article>').join('')||'<p>No items yet.</p>'
+}
+function toggleTask(id,done){act(async()=>{await api('toggle',{id,done});await refresh()})}
+function download(id){act(async()=>{const p=data.posts.find(x=>x.id===id),a=document.createElement('a');a.href=URL.createObjectURL(await api('download',{id}));a.download=p.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)})}
+act(async()=>{
+ await home()
+ if(token){
+ const bar=document.createElement('section')
+ bar.innerHTML='<h2>Invitation</h2><button class=primary>Accept with this email</button>'
+ $('main').prepend(bar)
+ bar.querySelector('button').onclick=()=>act(async()=>{const r=await api('accept',{token});history.replaceState(null,'','/shared');await home(r.id)})
+ }else if(query.has('plans'))await plans()
+})
+setInterval(()=>{if(room&&!document.hidden)act(refresh)},8000)
+document.addEventListener('visibilitychange',()=>{if(room&&!document.hidden)act(refresh)})
+</script></html>
