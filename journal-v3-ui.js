@@ -142,6 +142,14 @@ const v3ui=(()=>{
       route='today';dash.resetSetup?.(!!candidate.setupPending);$('modalroot').innerHTML='';render();toast('Journal updated.');
     } finally{archiveBusy=false}
   }
+  function backupPicker(id,title){
+    // Let Files show all document types. readFile validates the actual archive.
+    return '<div style="min-width:0"><label for="'+id+'">'+title+'</label>'+
+      '<div style="position:relative;display:grid;place-items:center;min-height:50px;background:var(--paper,#fff);border:1px solid var(--line);border-radius:12px;margin:6px 0">'+
+      '<strong aria-hidden="true">Choose backup file</strong>'+
+      '<input id="'+id+'" type="file" required style="position:absolute;inset:0;width:100%;height:100%;opacity:0.01;margin:0;padding:0;cursor:pointer;pointer-events:auto;font-size:16px">'+
+      '</div><p class="sub">On iPhone, tap Browse, then Downloads. Select your My-Journal-backup .json file.</p></div>';
+  }
   function destructive(mode){
     if(archiveBusy||saving||saveProblem)return toast('Finish saving before replacing journal data.');
     if(demoPrevious)return toast('Exit or restart the guided demo instead.');
@@ -151,19 +159,23 @@ const v3ui=(()=>{
     const phrase=mode==='restore'?'RESTORE MY JOURNAL':'RESET MY JOURNAL';
     const root=$('modalroot');
     root.innerHTML='<div class="modal"><div class="modalpanel" role="dialog" aria-modal="true" aria-label="'+title+'"><div class="cardhead"><h2>'+title+'</h2><button id="v3Close" class="ghost" aria-label="Close">✕</button></div><p>'+esc(counts(S))+'</p><p class="sub">This replaces every journal entry, including photos and financial and health records. Your account approval and membership are unaffected.</p><form id="v3ArchiveForm">'+
-      (mode==='restore'?'<label>Backup to restore<input id="v3RestoreFile" type="file" accept=".json,application/json" required></label><p id="v3RestoreInfo" class="sub"></p>':'<label class="pick"><input type="radio" name="resetMode" value="keep" checked>Keep name, appearance and view choices; clear all entries</label><label class="pick"><input type="radio" name="resetMode" value="restart">Clear all entries and repeat first-time setup</label>')+
-      (!BOOT.guest?'<div class="v3-archive-warning"><strong>Required safety copy</strong><p>Download your current backup and select that file below to verify it before continuing. It is private and not encrypted.</p><button type="button" id="v3DownloadCurrent">Download current backup</button><label>Verify current backup<input id="v3CurrentFile" type="file" accept=".json,application/json" required></label><p id="v3CurrentInfo" class="sub"></p></div>':'<p class="sub">Guest entries are temporary. This cannot be undone.</p>')+
+      (mode==='restore'?backupPicker('v3RestoreFile','Backup to restore')+'<p id="v3RestoreInfo" role="status" class="sub"></p>':'<label class="pick"><input type="radio" name="resetMode" value="keep" checked>Keep name, appearance and view choices; clear all entries</label><label class="pick"><input type="radio" name="resetMode" value="restart">Clear all entries and repeat first-time setup</label>')+
+      (!BOOT.guest?'<div class="v3-archive-warning"><strong>Required safety copy</strong><p>Download your current backup and select that file below to verify it before continuing. It is private and not encrypted.</p><button type="button" id="v3DownloadCurrent">Download current backup</button>'+backupPicker('v3CurrentFile','Verify current backup')+'<p id="v3CurrentInfo" role="status" class="sub"></p></div>':'<p class="sub">Guest entries are temporary. This cannot be undone.</p>')+
       '<label>Type '+phrase+'<input id="v3Phrase" required autocomplete="off" spellcheck="false"></label>'+(S.pinHash?'<label>Current PIN<input id="v3ResetPIN" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>':'')+'<p id="v3ArchiveError" role="alert"></p><div class="row wrap"><button type="button" id="v3Cancel">Cancel</button><button type="submit" class="danger">'+(mode==='restore'?'Restore entries':'Clear entries')+'</button></div></form></div></div>';
     let target=null,current=null,checking=false;
     const form=$('v3ArchiveForm'),err=$('v3ArchiveError');
+    form.querySelectorAll('input[type=file]').forEach(el=>{
+      el.onfocus=()=>el.parentElement.style.outline='2px solid currentColor';
+      el.onblur=()=>el.parentElement.style.outline='';
+    });
     const close=()=>{if(!archiveBusy&&!checking)root.innerHTML=''};
     $('v3Close').onclick=close;$('v3Cancel').onclick=close;
     if(!BOOT.guest){
       $('v3DownloadCurrent').onclick=async()=>{try{await download();$('v3CurrentInfo').textContent='Backup created. Select your downloaded file to verify.'}catch(e){err.textContent=e.message}};
-      const input=$('v3CurrentFile');input.onchange=async()=>{current=null;checking=true;input.disabled=true;try{const a=await readFile(input.files[0]);if(a.revision!==rev||a.checksum!==await digest(JSON.stringify(journalV3.exportState(S))))throw Error('That file does not match your current journal. Download a new copy.');current=a;$('v3CurrentInfo').textContent='Current backup verified.';err.textContent=''}catch(e){err.textContent=e.message;$('v3CurrentInfo').textContent='Not verified'}finally{checking=false;input.disabled=false}};
+      const input=$('v3CurrentFile');input.onchange=async()=>{current=null;checking=true;input.disabled=true;$(input.id.replace('File','Info')).textContent='Checking backup…';try{const a=await readFile(input.files[0]);if(a.revision!==rev||a.checksum!==await digest(JSON.stringify(journalV3.exportState(S))))throw Error('That file does not match your current journal. Download a new copy.');current=a;$('v3CurrentInfo').textContent='Current backup verified.';err.textContent=''}catch(e){err.textContent=e.message;$('v3CurrentInfo').textContent='Not verified. '+e.message;input.value=''}finally{checking=false;input.disabled=false}};
     }
     if(mode==='restore'){
-      const input=$('v3RestoreFile');input.onchange=async()=>{target=null;checking=true;input.disabled=true;try{target=await readFile(input.files[0]);$('v3RestoreInfo').textContent='Backup from '+savedTime(target.createdAt)+' · '+counts(target.state);err.textContent=''}catch(e){err.textContent=e.message;$('v3RestoreInfo').textContent='Not verified'}finally{checking=false;input.disabled=false}};
+      const input=$('v3RestoreFile');input.onchange=async()=>{target=null;checking=true;input.disabled=true;$(input.id.replace('File','Info')).textContent='Checking backup…';try{target=await readFile(input.files[0]);$('v3RestoreInfo').textContent='Backup from '+savedTime(target.createdAt)+' · '+counts(target.state);err.textContent=''}catch(e){err.textContent=e.message;$('v3RestoreInfo').textContent='Not verified. '+e.message;input.value=''}finally{checking=false;input.disabled=false}};
     }
     form.onsubmit=async e=>{
       e.preventDefault();if(checking||archiveBusy)return;err.textContent='';
