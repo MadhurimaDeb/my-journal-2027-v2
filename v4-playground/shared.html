@@ -24,34 +24,37 @@ async function home(go=''){
  room='';data=null;version++;$('main').textContent='Loading…'
  me=await api('list')
  $('identity').textContent=me.email+' · '+(me.paid?'Active preview plan':'Guest access')
- $('nav').innerHTML='<button onclick="act(()=>home())">Shared spaces</button>'+(me.admin?'<a href="/">Journal</a><a href="/#admin">Admin</a><button onclick="act(plans)">Preview plans</button>':'')
+ $('nav').innerHTML='<button onclick="act(()=>home())">Shared spaces</button>'
  if(go&&me.rooms.some(r=>r.id===go))return enter(go)
- $('main').innerHTML='<section><small>MY JOURNAL · TOGETHER</small><h1>Shared spaces</h1><p>Only invited members can see a space. Your personal journal stays separate.</p>'+(me.paid?'<form id=create class=row><select aria-label="Space type" name=kind>'+options(['Project','Trip','Study','Couple'])+'</select><input name=name required maxlength=90 placeholder="Name your space" aria-label="Space name"><button class=primary>Create space</button></form>':'Ask the administrator for a preview plan to start a space or join Study and Couple spaces.')+'</section><div class=grid>'+me.rooms.map(r=>'<button onclick="act(()=>enter(\''+r.id+'\'))"><small>'+r.kind+' · '+r.role+'</small><h2>'+esc(r.name)+'</h2>Open space</button>').join('')+'</div>'
+ $('main').innerHTML='<section><small>MY JOURNAL · TOGETHER</small><h1>Shared spaces</h1><p>Only invited members can see a space. Your personal journal stays separate.</p>'+(me.paid?'<form id=create class=row><select aria-label="Space type" name=kind>'+options(['Project','Trip','Study','Couple'])+'</select><input name=name required maxlength=90 placeholder="Name your space" aria-label="Space name"><button class=primary>Create space</button></form>':'Your invitations and joined spaces appear here.')+'</section><div class=grid>'+me.rooms.map(r=>'<button onclick="act(()=>enter(\''+r.id+'\'))"><small>'+r.kind+' · '+r.role+'</small><h2>'+esc(r.name)+'</h2>Open space</button>').join('')+'</div>'
  if($('create')){
  if(['Trip','Project','Couple','Study'].includes(query.get('kind')))$('create').elements.kind.value=query.get('kind')
  $('create').onsubmit=e=>{e.preventDefault();act(async()=>home((await api('create',Object.fromEntries(new FormData(e.target)))).id))}
  }
 }
-async function plans(){
- if(!me.admin)return
- room='';version++
- const rows=await api('plans')
- $('main').innerHTML='<section><h1>Preview plans</h1><p>Separate from live billing. Assign access after verifying a subscription. Monthly lasts 30 days and yearly lasts 365 days from today.</p><form id=grant class=row><input type=email name=email required placeholder="Member email"><select name=plan>'+options(['Monthly','Yearly','Lifetime','Revoke'])+'</select><button class=primary>Apply</button></form></section>'+rows.map(r=>'<article>'+esc(r.email)+' · '+r.plan+' · '+(r.until_ms<=Date.now()?'Inactive':r.plan==='Lifetime'?'Active':new Date(r.until_ms).toLocaleString())+'</article>').join('')
- $('grant').onsubmit=e=>{e.preventDefault();const body=Object.fromEntries(new FormData(e.target));if(confirm('Apply '+body.plan+' to '+body.email+'?'))act(async()=>{await api('grant',body);await plans()})}
-}
 async function enter(key){
  const r=me.rooms.find(x=>x.id===key)
  room=key;version++;last='';filter='All'
  const pair=r.kind==='Couple',guest=['Trip','Project'].includes(r.kind)
- $('main').innerHTML='<section><small>'+r.kind+' · '+r.role+'</small><h1>'+esc(r.name)+'</h1><details><summary>Members & invitations</summary><div id=members></div>'+(r.role==='Owner'?'<p>Invite the exact sign-in email. Links last seven days. This private preview also requires site access.</p><form class=row id=invite><input type=email required name=email placeholder="Invite by email"><select name=role>'+(guest?'<option>Guest</option>':'')+'<option value=Member>Paid member</option></select><button>Make invitation</button></form><div id=send></div>':'')+'</details></section><article><form id=post><div class=row><select aria-label="New item type" name=kind id=kind>'+options([...(pair?['Thought','Date','Capsule','Gift']:[]),'Note','Task','Event','Expense','File'])+'</select><span id=fields></span></div><textarea name=body id=body required rows=3 maxlength=4000 placeholder="Write a note…" aria-label="Item text"></textarea><button class=primary id=add>Share</button></form></article><div id=totals></div><nav id=filters></nav><div id=feed></div>'
- if($('invite'))$('invite').onsubmit=e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));act(async()=>{
- const result=await api('invite',b),url=location.origin+'/shared#'+result.token,q=encodeURIComponent('Join my '+r.kind+' space in My Journal with your invited email. '+url)
- $('send').innerHTML='<label>Private invitation<input readonly onclick="this.select()" value="'+esc(url)+'"></label><div class=row><a href="mailto:'+encodeURIComponent(b.email)+'?subject=My%20Journal&body='+q+'">Email</a><a target=_blank rel=noreferrer href="https://wa.me/?text='+q+'">WhatsApp</a></div>'
- await refresh()
+ $('main').innerHTML='<section><small>'+r.kind+' · '+r.role+'</small><h1>'+esc(r.name)+'</h1><details><summary>Members & requests <span id=countRequests></span></summary><div id=members></div><div id=requests></div>'+(r.role==='Owner'?'<p>Invite the exact sign-in email. Links last seven days. This private preview also requires site access.</p><form class=row id=invite><input type=email required name=email placeholder="Invite by email"><select name=role>'+(guest?'<option>Guest</option>':'')+'<option value=Member>Paid member</option></select><button>Make invitation</button></form><div id=send></div>':pair?'':'<form class=row id=request><input type=email name=email required aria-label="Requested member email" placeholder="New member email"><button>Request owner approval</button></form><small>Only the space owner can invite someone. Requests expire after seven days.</small>')+'</details></section><article><form id=post><div class=row><select aria-label="New item type" name=kind id=kind>'+options([...(pair?['Thought','Date','Capsule','Gift']:[]),'Note','Task','Event','Expense','File'])+'</select><span id=fields></span></div><textarea name=body id=body required rows=3 maxlength=4000 placeholder="Write a note…" aria-label="Item text"></textarea><button class=primary id=add>Share</button></form></article><div id=totals></div><nav id=filters></nav><div id=feed></div>'
+ if($('request'))$('request').onsubmit=e=>{e.preventDefault();const form=e.target;act(async()=>{
+ await api('request',{email:form.elements.email.value});form.reset();await refresh()
  })}
+ if($('invite'))$('invite').onsubmit=e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));act(()=>makeLink('invite',b))}
  $('post').onsubmit=e=>{e.preventDefault();const f=e.target,b=new FormData(f);act(async()=>{await api('post',b);f.reset();filter='All';fields();await refresh()})}
  $('kind').onchange=fields
  await refresh();fields()
+}
+async function makeLink(op,b){
+ const result=await api(op,b),url=location.origin+'/shared#'+result.token,q=encodeURIComponent('Join my shared space in My Journal with your invited email. '+url)
+ $('send').innerHTML='<label>Invitation for '+esc(result.email)+' · Send this link to finish inviting them<input readonly onclick="this.select()" value="'+esc(url)+'"></label><div class=row><a href="mailto:'+encodeURIComponent(result.email)+'?subject=My%20Journal&body='+q+'">Email</a><a target=_blank rel=noreferrer href="https://wa.me/?text='+q+'">WhatsApp</a></div>'
+ await refresh()
+}
+function decide(request,approve){
+ const r=data.requests.find(x=>x.id===request)
+ if(!r)return
+ if(approve)act(()=>makeLink('approve',{request,role:$('access'+request)?.value||'Member'}))
+ else act(async()=>{await api('reject',{request});await refresh()})
 }
 function fields(){
  const k=$('kind').value
@@ -65,6 +68,9 @@ async function refresh(){
  const key=JSON.stringify(latest)
  if(last===key)return
  last=key;data=latest
+ const current=me.rooms.find(r=>r.id===room),owner=current.role==='Owner'
+ $('countRequests').textContent=data.requests.length?' · '+data.requests.length+' pending':''
+ $('requests').innerHTML=data.requests.map(x=>owner?`<article><small>Requested by ${esc(x.requester)}</small><h2>${esc(x.target)}</h2><div class=row>${['Project','Trip'].includes(current.kind)?'<select aria-label="Requested access" id="access'+x.id+'"><option>Guest</option><option value=Member>Paid member</option></select>':'Paid member'}<button class=primary onclick="decide('${x.id}',true)">Approve & create invitation</button><button onclick="decide('${x.id}',false)">Decline</button></div></article>`:'<p>Awaiting owner approval · '+esc(x.target)+'</p>').join('')
  $('members').innerHTML=data.members.map((m,i)=>'<p>'+esc(m.email)+' · '+(m.active?m.role:'Invited')+(me.rooms.find(r=>r.id===room).role==='Owner'&&m.role!=='Owner'?' <button onclick="removeSeat('+i+')">Remove</button>':'')+'</p>').join('')
  render()
 }
@@ -97,13 +103,14 @@ function render(){
 function toggleTask(id,done){act(async()=>{await api('toggle',{id,done});await refresh()})}
 function download(id){act(async()=>{const p=data.posts.find(x=>x.id===id),a=document.createElement('a');a.href=URL.createObjectURL(await api('download',{id}));a.download=p.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)})}
 act(async()=>{
- await home()
- if(token){
- const bar=document.createElement('section')
- bar.innerHTML='<h2>Invitation</h2><button class=primary>Accept with this email</button>'
- $('main').prepend(bar)
- bar.querySelector('button').onclick=()=>act(async()=>{const r=await api('accept',{token});history.replaceState(null,'','/shared');await home(r.id)})
- }else if(query.has('plans'))await plans()
+ if(!token||token==='admin')return home()
+ const {email}=await api('identity')
+ $('identity').textContent=email
+ $('main').innerHTML='<section><h1>Space invitation</h1><p>Check that you’re signed in with the invited email.</p><button id=accept class=primary>Accept invitation</button></section>'
+ $('accept').onclick=()=>act(async()=>{
+ const r=await api('accept',{token});history.replaceState(null,'','/shared')
+ await home(r.id)
+ })
 })
 setInterval(()=>{if(room&&!document.hidden)act(refresh)},8000)
 document.addEventListener('visibilitychange',()=>{if(room&&!document.hidden)act(refresh)})
