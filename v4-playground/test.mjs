@@ -5,7 +5,8 @@ import worker from './worker.mjs'
 const db=new DatabaseSync(':memory:'),files=new Map()
 db.exec(fs.readFileSync('drizzle/0000_collaboration.sql','utf8'))
 db.exec(fs.readFileSync('drizzle/0001_member_requests.sql','utf8'))
-const env={DB:{prepare(sql){let s=db.prepare(sql),v=[];return {bind(...a){v=a;return this},run:()=>({meta:s.run(...v)}),first:()=>s.get(...v),all:()=>({results:s.all(...v)})}},batch:arr=>arr.map(x=>x.run())},BUCKET:{put:async(k,b)=>files.set(k,await new Response(b).text()),get:k=>({body:files.get(k)})}}
+db.exec(fs.readFileSync('drizzle/0002_journal_versions.sql','utf8'))
+const env={DB:{prepare(sql){let s=db.prepare(sql),v=[];return {bind(...a){v=a;return this},run:()=>({meta:s.run(...v)}),first:()=>s.get(...v),all:()=>({results:s.all(...v)})}},batch:arr=>arr.map(x=>x.run())},BUCKET:{delete:async k=>files.delete(k),put:async(k,b)=>files.set(k,await new Response(b).text()),get:k=>({body:files.get(k)})}}
 const a='owner@test.co',b='member@test.co',c='guest@test.co'
 let room=''
 async function call(email,op,args={},status=200){
@@ -89,3 +90,37 @@ assert.doesNotMatch(creator,/privateGate/)
 assert.match(await (await page('/manage','creator@example.test')).text(),/Preview plans/)
 assert.doesNotMatch(await (await page('/shared','creator@example.test')).text(),/Admin portal|href="\/"|Preview plans/)
 console.log('Private routes passed')
+
+const personal=(op,body,email='creator@example.test')=>built.fetch(new Request('https://test.local/api/personal?op='+op,{method:'POST',body,headers:{origin:'https://test.local','x-journal':'7','oai-authenticated-user-id':email,'oai-authenticated-user-email':email}}),env)
+const snapshot=n=>JSON.stringify({format:'my-journal-v4',version:1,profiles:{0:{entries:{1:{note:'private '+n}}}}})
+for(const op of ['save&rev=0','read','status','history','verify'])assert.equal((await personal(op,snapshot(1),b)).status,403)
+assert.equal((await personal('save&rev=0','{}')).status,400)
+const results=await Promise.all([personal('save&rev=0',snapshot(1)),personal('save&rev=0',snapshot(2))])
+assert.deepEqual(results.map(r=>r.status).sort(),[200,409])
+const first=await personal('read')
+const digest=first.headers.get('x-digest')
+assert.equal((await first.json()).format,'my-journal-v4')
+for(let n=1;n<17;n++)assert.equal((await personal('save&rev='+n,snapshot(5+n))).status,200)
+assert.equal((await (await personal('history')).json()).length,15)
+assert.equal((await personal('read&rev=2')).status,404)
+assert.equal(await (await personal('read&rev=3')).text(),snapshot(7))
+assert((await (await personal('verify&digest='+digest)).json()).valid)
+assert(!(await (await personal('verify&digest=invalid')).json()).valid)
+console.log('Private sync, retention, conflict and backup verification passed')
+
+const html=fs.readFileSync('index.html','utf8')
+const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
+const functions9=[...html.matchAll(/^(?:function dateAt|function dateKey|const pad2=|const now=new Date\(\),todayIndex=).*$/gm)].map(x=>x[0]).join('\n')+'\n'+section('function empty9','function photoFile')+section('function dayIndex','const calendarState')+section('const library5=','const other5=')+section('function parse9','function apply9')+section('function migrate9','function say9')
+const convert=new Function('a','baseline9','const escapeCal=String;'+functions9+';return migrate9(a)')
+const legacy={state:{care:{days:{'2025-12-31':{bed:'23:00',wake:'07:00',mood:4}}},journal:{'2025-12-31':{note:'Year-end note',photo:'data:image/png;base64,AAAA'}},todos:[{date:'2025-12-31',text:'Call',done:true}],events:[{date:'2026-01-01',time:'08:00',title:'Walk'}],projects:[{title:'Art',tasks:[]}],plants:[{title:'Aloe'}],memories:[{caption:'Trip'}],books:[{title:'Sample',pages:50,read:25}]}}
+const base=JSON.stringify({format:'my-journal-v4',version:1,profiles:{0:{entries:{}}}})
+const migrated=convert(legacy,base),profile=JSON.parse(migrated.raw).profiles[0]
+const key=String((Date.UTC(2025,11,31)-Date.UTC(2000,0,3))/86400000)
+assert.equal(profile.entries[key].note,'Year-end note')
+assert.equal(profile.entries[key].mood,3)
+assert.equal(profile.entries[key].tasks[0][1],true)
+assert.equal(profile.planner.events[0].d,+key+1)
+assert.equal(profile.spaces[43].rows[0].b,25)
+assert.equal(convert(legacy,migrated.raw).counts.notes,0)
+assert.equal(convert(legacy,migrated.raw).counts.tasks,0)
+console.log('V3 date, wellness, tasks, projects and repeat import passed')
