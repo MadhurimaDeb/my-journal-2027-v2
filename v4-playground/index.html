@@ -23,13 +23,13 @@ nav{position:sticky;top:0;background:var(--paper);border-radius:20px;gap:4px;pad
 #portal{padding:4%}#portal .row{justify-content:space-between}#portalTitle{outline:none}#portalHead{background:var(--wash);padding:4%;border-radius:var(--radius);margin:24px 0}
 #adminSections{display:flex;flex-wrap:wrap;gap:6px}#adminSections button{border:1px solid #8885}#adminSections [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #adminRecords{padding:4%;margin:24px 0;border:1px solid #8885;border-radius:var(--radius)}#adminRecords div{border-top:1px solid #8885;padding:20px 0}#adminRecords p{color:var(--accent)}
-</style>
-<header><b>✳ &nbsp; Personalised spaces &nbsp; <small>V4</small></b><label>Demo account<select id=plan><option>Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
+.item6{padding:18px 0;border-top:1px solid #8885;overflow-wrap:anywhere}.item6 h3{margin:6px 0;font-size:22px}.out6{display:inline-block;max-width:100%;color:var(--ink);background:var(--wash);border-radius:18px;font-size:14px;padding:10px 13px;overflow-wrap:anywhere;margin:3px 0;text-decoration:underline;text-underline-offset:3px}#plan6{min-height:145px}#body .filters5 [aria-pressed=true]{background:var(--ink);color:var(--paper)}@container(max-width:850px){#links6{display:none}}</style>
+<header><b>✳ &nbsp; Smart integrations &nbsp; <small>V4</small></b><label>Demo account<select id=plan><option>Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button id=reset>Reset demo</button></div></header>
 <div class=bar id=themes></div><div id=frame><main id=page><section id=portal hidden><div class=row><span class=logo>My Journal</span><button class=solid onclick="exitAdmin()">Back to journal</button></div><div id=portalHead><small>Administrator · Preview</small><h1 tabindex="-1" id=portalTitle>Admin portal</h1>These sample records are read-only.</div><div id=adminSections role=group aria-label="Admin sections"></div><section id=adminRecords aria-live=polite></section></section>
-<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=calLink onclick="openView(4)">Calendar</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
+<nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=calLink onclick="openView(4)">Calendar</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button id=links6 onclick="shelf6()">Saved links</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
 <div id=menu hidden></div><button id=fab aria-label="My spaces" aria-expanded=false>✦</button>
 <div id=trail></div><div id=directory></div><div id=notice role=status></div><section id=hero></section><div id=week></div><div id=dailyBar><h2 id=dailyTitle></h2><select id=scene aria-label="Scenery"><option>Auto</option><option>Morning</option><option>Afternoon</option><option>Rain</option><option>Sunset</option><option>Night</option></select><label class=photoPick>Cover photo<input aria-label="Cover photo" type=file accept="image/*" onchange="photoFile(this,true)"></label><button id=coverOff>Use illustration</button><button class=solid onclick="editPage()">Arrange cards</button></div><div id=workspace><section id=cards></section><aside id=scratch hidden><div class=row><h3>Scratchpad</h3><button onclick="$('split').click()">Close</button></div><textarea id=pad aria-label="Scratchpad" placeholder="Take a note while you browse…"></textarea></aside></div></main></div>
-<footer>Phase 5 · Entries and photos stay in memory until reload. Layout preferences stay in this browser.</footer>
+<footer>Phase 6 · Entries and photos stay in memory until reload. Layout preferences stay in this browser.</footer>
 <script>
 const $=s=>document.getElementById(s),themes=[
 ['Petal & Paper','fdf9f4','472e36','974660','f6dfdd','de8e94','b65376','68816a','Georgia',24],
@@ -218,7 +218,7 @@ function shortcuts(){
  $('page').classList.toggle('lefty',s.side==='left')
  $('admin').hidden=!admin()
  $('mode').value=mode
- $('menu').innerHTML='<div class="actions">'+(admin()?'<button class=solid onclick="manage()">Admin portal</button>':'')+'<button onclick="openView(0)">Today</button><button onclick="searchAll()">Search</button><button onclick="quick()">＋ Quick add</button><button onclick="customize()">Settings</button></div><div class="switches">'+buttons(modes,mode,'layout')+'</div>'+group('My tabs',ours)+group('Recent',s.recent.filter(x=>!s.hidden.has(x)))+(mode===1?group('Suggested for you',ideas):'')+'<div class="actions"><button onclick="searchAll()">Explore all 43</button><button onclick="arrange()">Arrange tabs</button><button onclick="profile()">My interests</button></div>'
+ $('menu').innerHTML='<div class="actions">'+(admin()?'<button class=solid onclick="manage()">Admin portal</button>':'')+'<button onclick="openView(0)">Today</button><button onclick="searchAll()">Search</button><button onclick="shelf6()">Saved links</button><button onclick="quick()">＋ Quick add</button><button onclick="customize()">Settings</button></div><div class="switches">'+buttons(modes,mode,'layout')+'</div>'+group('My tabs',ours)+group('Recent',s.recent.filter(x=>!s.hidden.has(x)))+(mode===1?group('Suggested for you',ideas):'')+'<div class="actions"><button onclick="searchAll()">Explore all 43</button><button onclick="arrange()">Arrange tabs</button><button onclick="profile()">My interests</button></div>'
  $('pins').innerHTML=mode===3?ours.map(tabButton).join('')+'<button onclick="arrange()">Edit order</button>':mode===1?'<button onclick="profile()">My interests</button>'+ideas.map(tabButton).join(''):''
  $('directory').innerHTML=mode===2&&!view?profiles.map((k,i)=>group(symbols[i]+' '+k,groups[k])).join(''):''
  $('trail').innerHTML=view?'<button onclick="openView(0)">Today</button> / '+tabs[view-1]+' <button class=push onclick="togglePin()"> '+(s.selected.has(tabs[view-1])?'✓ In my tabs':'＋ Add to my tabs')+'</button>':''
@@ -616,7 +616,7 @@ function calendar(){
  const title=viewTitle(r,d,from)
  const host=$('cards'),prior=$('calScroll'),y=prior?.scrollTop??(7*80),x=prior?.scrollLeft??0
  host.className='calendar'
- let html='<div class=calhead><h2>'+title+'</h2><button aria-label="Previous period" onclick="shiftCal(-1)">‹</button><button onclick="shiftCal(0)">Today</button><button aria-label="Next period" onclick="shiftCal(1)">›</button><button class=solid onclick="editCal()">＋ Appointment</button></div>'+head4()
+ let html='<div class=calhead><h2>'+title+'</h2><button aria-label="Previous period" onclick="shiftCal(-1)">‹</button><button onclick="shiftCal(0)">Today</button><button aria-label="Next period" onclick="shiftCal(1)">›</button><button class=solid onclick="editCal()">＋ Appointment</button><button onclick="export6()">Export day</button></div>'+head4()
  if(r===365)html+=year4(d.getFullYear())
  else if(r===8||r===9)html+=spread4(from,r===9)
  else if(r===10)html+=board4(from)
@@ -733,6 +733,83 @@ function opts5(arr,v){return arr.map(x=>`<option ${x===v?'selected':''}>${esc5(x
 function url5(v){
  try{let u=new URL(v);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u:null}catch{return null}
 }
+function external6(url,label){
+ const u=url5(url)
+ return u?'<a class="out6" target="_blank" rel="noopener noreferrer" href="'+esc5(u.href)+'">'+esc5(label)+'</a>':''
+}
+function kind6(raw){
+ const host=url5(raw)?.hostname.replace(/^www\./,'')||''
+ for(const [label,domains] of Object.entries({'Stay':['airbnb.com','airbnb.co.in','booking.com','agoda.com','hotels.com'],'Map':['maps.app.goo.gl','maps.apple.com','maps.google.com'],'Meeting':['zoom.us','meet.google.com','teams.microsoft.com'],'Document':['drive.google.com','docs.google.com','dropbox.com','notion.so'],'Video':['youtu.be','youtube.com'],'Shop':['amazon.in','amazon.com','flipkart.com','etsy.com']})){
+ if(domains.some(d=>host===d||host.endsWith('.'+d)))return label
+ }
+ return 'Website'
+}
+function shelf6(){
+ const list=[]
+ for(const [id,z] of Object.entries(settings().spaces||{})){
+ if(+id===15||!library5[id])continue
+ z.rows.forEach((r,j)=>r.links?.forEach(url=>{
+ if(url5(url))list.push({id:+id,j,name:r.name,url,kind:kind6(url),host:url5(url).hostname})
+ }))
+ }
+ popup('Saved links',`<p>Links from your spaces appear here. Couple Corner stays separate.</p><div class="form5"><input type=search id=find6 aria-label="Search saved links" placeholder="Search names, sites and links"><select id=filter6 aria-label="Filter by space"><option value="">All spaces</option>${[...new Set(list.map(r=>r.id))].map(id=>'<option value="'+id+'">'+tabs[id-1]+'</option>').join('')}</select></div><div id=hits6></div><p>Add a link while editing an item.</p><div class=row>${[7,9,16,41].map(id=>act5(tabs[id-1],`$('sheet').close();openView(${id});edit5()`)).join('')}</div>`)
+ function render(){
+ const q=$('find6').value.trim().toLowerCase(),id=$('filter6').value
+ $('hits6').innerHTML=list.filter(r=>(!id||r.id===+id)&&[r.name,r.url,r.kind,tabs[r.id-1]].join(' ').toLowerCase().includes(q)).map(r=>`<article class=item6><small>${tabs[r.id-1]} · ${r.kind}</small><h3>${esc5(r.name)}</h3>${external6(r.url,r.host)}${act5('Edit item',`$('sheet').close();openView(${r.id});edit5(${r.j})`)}</article>`).join('')||'<p role=status>No matching links.</p>'
+ }
+ $('find6').oninput=$('filter6').onchange=render;render()
+}
+function trip6(){
+ const rows=space5(7).rows
+ popup('Share itinerary',`<p>Choose stops to include. Only dates, names and locations are copied. Review the text before sharing.</p><div class=filters5>${rows.map((r,i)=>`<button aria-pressed=true onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');refreshTrip6()">${esc5(r.name)}</button>`).join('')}</div><div class=form5><textarea id=plan6 rows=7 aria-label="Itinerary preview"></textarea></div><div id=send6 class=row></div><p role=status id=result6></p>`)
+ $('plan6').oninput=send6
+ refreshTrip6()
+}
+function refreshTrip6(){
+ $('plan6').value=space5(7).rows.filter((r,i)=>$('body').querySelectorAll('.filters5 button')[i].getAttribute('aria-pressed')==='true').map(r=>[dateKey(dateAt(r.date)),r.name,r.text].filter(Boolean).join(' · ')).join('\n')
+ send6()
+}
+function send6(){
+ const value=$('plan6').value.trim(),q=encodeURIComponent(value)
+ $('send6').innerHTML=value?act5('Copy','copyTrip6()','solid')+(navigator.share?act5('Share…','shareTrip6()'):'')+(q.length<1800?external6('https://wa.me/?text='+q,'WhatsApp')+'<a class=out6 href="mailto:?subject=Itinerary&body='+q+'">Email</a>':''):''
+ $('result6').textContent=''
+}
+async function copyTrip6(){
+ try{await navigator.clipboard.writeText($('plan6').value);$('result6').textContent='Copied'}
+ catch{$('plan6').select();$('result6').textContent='Copy the selected text.'}
+}
+async function shareTrip6(){
+ try{await navigator.share({text:$('plan6').value})}catch(e){if(e.name!=='AbortError'&&$('result6'))$('result6').textContent='Use Copy instead.'}
+}
+function eventTime6(e,t){
+ return dateKey(dateAt(e.d+Math.floor(t/1440))).replaceAll('-','')+'T'+clock(t%1440).replace(':','')+'00'
+}
+function fold6(line){
+ let n=0,out=''
+ for(const ch of line){
+ const len=encodeURIComponent(ch).replace(/%../g,'x').length
+ if(n+len>75){out+='\r\n ';n=1}
+ n+=len;out+=ch
+ }
+ return out
+}
+function calendarFile6(events){
+ const now=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My Journal//Planner//EN',...events.flatMap(e=>[
+ 'BEGIN:VEVENT','UID:'+(e.uid6??=crypto.randomUUID())+'@myjournal.local','DTSTAMP:'+now,
+ 'DTSTART:'+eventTime6(e,e.start),'DTEND:'+eventTime6(e,e.end),
+ 'SUMMARY:'+e.title.replace(/[\\;,]/g,'\\$&').replace(/\r\n?|\n/g,'\\n'),'END:VEVENT']),'END:VCALENDAR',''].map(fold6).join('\r\n')
+}
+function download6(events){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([calendarFile6(events)],{type:'text/calendar;charset=utf-8'}));a.download='My-Journal.ics'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function export6(){
+ const events=onDay(day)
+ popup('Export appointments',`<h3>${stamp(day)}</h3><p>One-time copies of saved titles and times in local time. Google Calendar receives the selected event when you open its link.</p>${events.length?act5('Download day (.ics)','download6(onDay(day))','solid'):'No appointments on this day.'}${events.map((e,i)=>`<article class=item6><small>${clock(e.start)} – ${clock(e.end)}</small><h3>${esc5(e.title)}</h3>${act5('Download .ics',`download6([onDay(day)[${i}]])`)}${external6('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+eventTime6(e,e.start)+'/'+eventTime6(e,e.end),'Google Calendar')}</article>`).join('')}`)
+}
+
 function link5(v){const u=url5(v);return u?`<a href="${esc5(u.href)}" target="_blank" rel="noopener noreferrer">↗ ${esc5(u.hostname)}</a>`:''}
 function choosePhoto5(input,fn){
  const file=input.files[0];if(!file)return
@@ -830,7 +907,7 @@ function card5(r){
  if(view===30){text=r.a+' in stock · '+(r.a<=r.b?'Reorder now':'Reorder at '+r.b);controls=c('− 1','count',-1)+c('＋ 1','count',1)+c('＋ 10','count',10)}
  if(view===36){let worn=r.worn?.includes(day);controls=r.state?'':c(worn?'Remove from outfit':'Wear '+stamp(day),'wear',0,worn?'solid':'')}
  if(view===35){text=r.a+' min';controls=c('Add to '+r.type,'meal')+(r.text?c('Shop ingredients','shop'):'')}
- if(view===7){text=stamp(r.date)+' · '+price;controls=c('Schedule stop','book')+(r.text?link5('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.text)):'')+act5('Earlier',`swap5(${i})`)}
+ if(view===7){text=stamp(r.date)+' · '+price;controls=c('Schedule stop','book')+external6('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.name,r.text].filter(Boolean).join(', ')),'Map')+external6('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent([r.name,r.text].filter(Boolean).join(', ')),'Directions')+act5('Earlier',`swap5(${i})`)}
  if(view===9){text=price;controls=r.recorded?'Expense logged':c('Log purchase','buy')}
  if(view===37){text=until5(r.date);controls=c('Done · schedule next','next')}
  if([21,26,29].includes(view))text=(price||r.a+' '+cfg[5].toLowerCase())+' · '+stamp(r.date)
@@ -841,7 +918,7 @@ function card5(r){
  if(view===29)controls+=act5('Invoice preview',`invoice5(${i})`)
  if([27,31].includes(view))text=price+' · '+stamp(r.date)
  if([10,25,40].includes(view))text=stamp(r.date)
- const info=sealed?'':`<div class=copy5>${esc5(r.text||'')}</div>${r.details?'<p class=copy5>'+esc5(r.details)+'</p>':''}${r.links.map(link5).join(' ')}`
+ const info=sealed?'':`<div class=copy5>${esc5(r.text||'')}</div>${r.details?'<p class=copy5>'+esc5(r.details)+'</p>':''}${r.links.map(url=>external6(url,(view===9?'Shop':view===7&&r.type==='Stay'?'Stay':kind6(url))+' · '+url5(url).hostname)).join(' ')}`
  return `<section class="tile5 v${view} hue${i%4}"><div class=top5><small>${esc5(r.type)}</small>${status}</div>${sealed?'<div class=object5>🔒</div>':visual5(r,i)}<h3>${sealed?'Time capsule':esc5(r.name)}</h3><p class=sub5>${esc5(text)}</p>${info}<div class=buttons5>${controls}</div><button class=editTile5 onclick="edit5(${i})">Edit ${cfg[1].toLowerCase()}</button></section>`
 }
 function until5(n){const d=n-todayIndex;return stamp(n)+' · '+(d<0?-d+' days ago':!d?'Today':d+' days left')}
@@ -890,6 +967,7 @@ function collection5(){
  extra='<div class="panel5 leaf"><h3>Daily receipt</h3><div id=receipts></div><div class=total>Total <span id=spent></span></div><form class=money id=expenseForm>'+field('purchase','Item')+field('cost','₹','number')+'<button class=solid>Add</button></form></div>'
  }
  if(view===5)stats=stat5('Open',count(r=>!r.state))+stat5('Done',count(r=>r.state))
+ if(view===7&&a.length)extra='<div class=row>'+act5('Share itinerary','trip6()','solid')+act5('Saved links','shelf6()')+'</div>'
  if(view===7)stats=stat5('Stops',a.length)+stat5('Estimated',total(()=>true))+stat5('Booked',total(r=>r.state===1))
  if(view===9)stats=stat5('Wish total',total(r=>!r.state))+stat5('Purchased',count(r=>r.state))
  if(view===43)stats=stat5('Pages read',sum5(a,r=>r.b))+stat5('Finished',count(r=>r.b===r.a))
