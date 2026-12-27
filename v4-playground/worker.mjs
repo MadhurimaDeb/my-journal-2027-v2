@@ -10,8 +10,10 @@ async function handle(req,env){
  const url=new URL(req.url),uid=req.headers.get('oai-authenticated-user-id'),email=norm(req.headers.get('oai-authenticated-user-email'))
  if(!uid||!email)fail('Sign in to the private preview first',401)
  const admin=email===adminEmail,now=Date.now()
- if(req.method==='GET'&&['/','/shared','/shared/'].includes(url.pathname)){
- return new Response(admin&&url.pathname==='/'?journal:shared,{headers:{...headers,'Content-Type':'text/html;charset=utf-8'}})
+ if(req.method==='GET'&&['/','/shared','/shared/','/manage'].includes(url.pathname)){
+ if(url.pathname==='/manage'&&!admin)fail()
+ 
+ return new Response(url.pathname==='/manage'?management:admin&&url.pathname==='/'?journal:shared,{headers:{...headers,'Content-Type':'text/html;charset=utf-8'}})
  }
  if(url.pathname!=='/api/shared'||req.method!=='POST'||req.headers.get('origin')!==url.origin||req.headers.get('x-journal')!=='7')fail()
  const db=env.DB,stmt=(sql,...args)=>args.length?db.prepare(sql).bind(...args):db.prepare(sql)
@@ -30,7 +32,8 @@ async function handle(req,env){
  }
  return all('SELECT * FROM plans ORDER BY email')
  }
- if(op==='list')return {email,paid,admin,rooms:await all("SELECT r.*,s.role FROM rooms r JOIN seats s ON s.room=r.id LEFT JOIN plans p ON p.email=r.owner WHERE s.uid=? AND s.email=? AND (?=1 OR (s.role='Guest' AND r.kind IN ('Project','Trip') AND p.until_ms>?))",uid,email,+paid,now)}
+ if(op==='identity')return {email}
+ if(op==='list')return {email,paid,rooms:await all("SELECT r.*,s.role FROM rooms r JOIN seats s ON s.room=r.id LEFT JOIN plans p ON p.email=r.owner WHERE s.uid=? AND s.email=? AND (?=1 OR (s.role='Guest' AND r.kind IN ('Project','Trip') AND p.until_ms>?))",uid,email,+paid,now)}
  if(op==='create'){
  if(!paid)fail('An active preview plan is required')
  check(['Trip','Project','Study','Couple'].includes(b.kind),'Choose a space')
@@ -48,27 +51,47 @@ async function handle(req,env){
  }
  const r=await one('SELECT r.*,s.role,p.until_ms FROM rooms r JOIN seats s ON s.room=r.id LEFT JOIN plans p ON p.email=r.owner WHERE r.id=? AND s.uid=? AND s.email=?',str(room,48),uid,email)
  if(!r||(!paid&&!(r.role==='Guest'&&['Trip','Project'].includes(r.kind)&&r.until_ms>now)))fail('This membership is inactive')
- const owner=r.role==='Owner'
- if(op==='invite'||op==='remove'){
- if(!owner)fail()
+ const owner=r.role==='Owner'&&r.owner===email
+ if(op==='request'){
+ if(owner||r.kind==='Couple')fail()
  const target=emailOf(b.email)
+ check(target!==email&&target!==r.owner,'Choose another email')
+ await run('DELETE FROM member_requests WHERE room=? AND expires<=?',room,now)
+ const result=await run("INSERT OR IGNORE INTO member_requests SELECT ?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM seats WHERE room=? AND email=? AND (uid IS NOT NULL OR expires>?)) AND (SELECT COUNT(*) FROM member_requests WHERE room=? AND requester=?)<10",id(),room,email,target,now+604800000,room,target,now,room,email)
+ check(result.meta.changes,'Already a member, invited, pending or request limit reached.')
+ return {}
+ }
+ if(op==='reject'){
+ if(!owner)fail()
+ await run('DELETE FROM member_requests WHERE id=? AND room=?',str(b.request,48),room)
+ return {}
+ }
+ if(op==='invite'||op==='remove'||op==='approve'){
+ if(!owner)fail()
+ const request=op==='approve'?await one('SELECT * FROM member_requests WHERE id=? AND room=? AND expires>?',str(b.request,48),room,now):null
+ if(op==='approve'&&!request)fail('Request unavailable',409)
+ const target=request?request.target:emailOf(b.email)
  check(target!==email,'Choose another email')
  if(op==='remove'){
- await run("DELETE FROM seats WHERE room=? AND email=? AND role!='Owner'",room,target)
+ await db.batch([stmt("DELETE FROM seats WHERE room=? AND email=? AND role!='Owner'",room,target),stmt('DELETE FROM member_requests WHERE room=? AND (requester=? OR target=?)',room,target,target)])
  return {}
  }
  const guest=['Project','Trip'].includes(r.kind)&&b.role==='Guest'
  const token=id(),expires=now+7*86400000
  await run('DELETE FROM seats WHERE room=? AND uid IS NULL AND expires<=?',room,now)
- const result=await run("INSERT OR IGNORE INTO seats SELECT ?,?,NULL,?,?,? WHERE NOT EXISTS (SELECT 1 FROM seats WHERE room=? AND email=?) AND (SELECT COUNT(*) FROM seats WHERE room=?)<?",room,target,guest?'Guest':'Member',token,expires,room,target,room,r.kind==='Couple'?2:30)
+ const [result]=await db.batch([
+ stmt("INSERT OR IGNORE INTO seats SELECT ?,?,NULL,?,?,? WHERE (?='' OR EXISTS (SELECT 1 FROM member_requests WHERE id=? AND room=? AND target=? AND expires>?)) AND (SELECT COUNT(*) FROM seats WHERE room=?)<?",room,target,guest?'Guest':'Member',token,expires,request?.id||'',request?.id||'',room,target,now,room,r.kind==='Couple'?2:30),
+ stmt('DELETE FROM member_requests WHERE room=? AND target=? AND EXISTS (SELECT 1 FROM seats WHERE room=? AND email=? AND token=?)',room,target,room,target,token)
+ ])
  check(result.meta.changes,'Already invited or space full. Remove an invitation to replace it.')
- return {token}
+ return {token,email:target}
  }
  const visible="room=? AND (kind!='Gift' OR author=?)"
  if(op==='read'){
  const members=await all("SELECT email,role,uid IS NOT NULL AS active FROM seats WHERE room=? AND (uid IS NOT NULL OR (?=1 AND expires>?))",room,+owner,now)
  const posts=await all("SELECT id,label,kind,CASE WHEN kind='Capsule' AND due>? THEN NULL ELSE body END AS body,due,assigned,amount,done,filename,created FROM posts WHERE "+visible+" ORDER BY created DESC",new Date(now).toISOString().slice(0,10),room,uid)
- return {members,posts}
+ const requests=await all('SELECT id,requester,target FROM member_requests WHERE room=? AND expires>? AND (?=1 OR requester=?)',room,now,+owner,email)
+ return {members,posts,requests}
  }
  if(op==='toggle'||op==='download'){
  const item=await one('SELECT * FROM posts WHERE id=? AND '+visible,str(b.id,48),room,uid)
