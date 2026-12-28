@@ -31,6 +31,7 @@ async function handle(req,env){
  const url=new URL(req.url),uid=req.headers.get('oai-authenticated-user-id'),email=norm(req.headers.get('oai-authenticated-user-email'))
  if(!uid||!email)fail('Sign in to the private preview first',401)
  const admin=email===adminEmail,now=Date.now()
+ if(req.method==='GET'&&url.pathname==='/offline.html')return new Response(notebook,{headers:{...headers,'Content-Type':'text/html;charset=utf-8','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",...(url.searchParams.has('open')?{}:{'Content-Disposition':'attachment; filename="Journal-offline.html"'})}})
  const db=env.DB,stmt=(sql,...args)=>args.length?db.prepare(sql).bind(...args):db.prepare(sql)
  const one=(...a)=>stmt(...a).first(),all=async(...a)=>(await stmt(...a).all()).results,run=(...a)=>stmt(...a).run()
  const linked=env.MEMBERSHIP_SOURCE==='v3'
@@ -48,10 +49,12 @@ async function handle(req,env){
  if(url.pathname==='/api/personal'){
  if(!admin&&!eligible)fail()
  const latest=await one('SELECT rev,saved,digest FROM journal_versions WHERE uid=? ORDER BY rev DESC LIMIT 1',uid)
- const rev=latest?.rev||0
+ const rev=latest?.rev||0,today=Math.floor(now/86400000)
+ const kept="uid=? AND (rev>? OR rev IN (SELECT rev FROM journal_checkpoints WHERE uid=? AND day_number>?))"
+ const values=[uid,rev-15,uid,today-30]
  const op=url.searchParams.get('op')
  if(op==='status')return {rev,at:latest?.saved,digest:latest?.digest}
- if(op==='history')return all('SELECT rev,saved FROM journal_versions WHERE uid=? ORDER BY rev DESC LIMIT 15',uid)
+ if(op==='history')return all('SELECT rev,saved FROM journal_versions WHERE '+kept+' ORDER BY rev DESC',...values)
  if(op==='verify'){
  const match=await one('SELECT rev FROM journal_versions WHERE uid=? AND digest=? LIMIT 1',uid,url.searchParams.get('digest')||'')
  return {valid:!!match}
@@ -59,7 +62,7 @@ async function handle(req,env){
  if(op==='read'){
  const n=Number(url.searchParams.get('rev')||rev)
  if(!n&&!rev)return {rev:0}
- const row=await one('SELECT * FROM journal_versions WHERE uid=? AND rev=? AND rev>?',uid,n,rev-15)
+ const row=await one('SELECT * FROM journal_versions WHERE rev=? AND '+kept,n,...values)
  if(!row)fail('Version no longer available',404)
  const file=await env.BUCKET.get(row.object_key)
  if(!file)fail('Saved data unavailable. Try again.',503)
@@ -79,11 +82,16 @@ async function handle(req,env){
  if(latest?.digest===digest)return {rev,digest}
  const key='personal/'+id()
  await env.BUCKET.put(key,bytes)
- const result=await run('INSERT OR IGNORE INTO journal_versions VALUES (?,?,?,?,?)',uid,rev+1,key,now,digest)
+ const [result]=await db.batch([stmt('INSERT OR IGNORE INTO journal_versions VALUES (?,?,?,?,?)',uid,rev+1,key,now,digest),stmt('INSERT OR REPLACE INTO journal_checkpoints SELECT uid,?,rev FROM journal_versions WHERE uid=? AND rev=? AND object_key=?',today,uid,rev+1,key)])
  if(!result.meta.changes){await env.BUCKET.delete(key);fail('A newer journal exists',409)}
  if(rev>=15){
  const old=await one('SELECT object_key FROM journal_versions WHERE uid=? AND rev=?',uid,rev-14)
- if(old)await env.BUCKET.delete(old.object_key).catch(()=>{})
+ if(old&&!await one('SELECT 1 FROM journal_checkpoints WHERE uid=? AND rev=?',uid,rev-14))await env.BUCKET.delete(old.object_key).catch(()=>{})
+ const expired=await all('SELECT v.object_key,v.rev FROM journal_checkpoints c JOIN journal_versions v ON v.uid=c.uid AND v.rev=c.rev WHERE c.uid=? AND c.day_number<=? AND c.rev<=?',uid,today-30,rev-14)
+ for(const old of expired){
+ await env.BUCKET.delete(old.object_key)
+ await run('DELETE FROM journal_checkpoints WHERE uid=? AND rev=?',uid,old.rev)
+ }
  }
  return {rev:rev+1,digest}
  }
@@ -148,6 +156,8 @@ async function handle(req,env){
  const joined=await all('SELECT r.*,s.role FROM rooms r JOIN seats s ON s.room=r.id WHERE s.uid=? AND s.email=?',uid,email)
  const rooms=[]
  for(const r of joined)if(paid||(r.role==='Guest'&&['Project','Trip'].includes(r.kind)&&await sponsor(r.owner)))rooms.push(r)
+ const counts=await all("SELECT s.room,COUNT(*) AS n FROM seats s JOIN (SELECT room,created,label AS actor FROM posts WHERE kind!='Gift' UNION ALL SELECT room,created,actor FROM discussions) a ON a.room=s.room LEFT JOIN room_reads rr ON rr.uid=s.uid AND rr.room=s.room WHERE s.uid=? AND s.email=? AND a.actor!=? AND a.created>COALESCE(rr.seen,0) GROUP BY s.room",uid,email,email)
+ for(const r of rooms)r.unread=counts.find(x=>x.room===r.id)?.n||0
  return {email,paid,eligible,rooms}
  }
  if(op==='create'){
@@ -168,6 +178,41 @@ async function handle(req,env){
  const r=await one('SELECT r.*,s.role FROM rooms r JOIN seats s ON s.room=r.id WHERE r.id=? AND s.uid=? AND s.email=?',str(room,48),uid,email)
  if(!r||(!paid&&!(r.role==='Guest'&&['Trip','Project'].includes(r.kind)&&await sponsor(r.owner))))fail('This membership is inactive')
  const owner=r.role==='Owner'&&r.owner===email
+ const pair=r.kind==='Couple'
+ const closed=pair&&!!await one('SELECT 1 FROM closed_pairs WHERE room=?',room)
+ const viewer=!!await one('SELECT 1 FROM room_rights WHERE room=? AND email=?',room,email)
+ if(op==='rights'){
+ if(!owner||pair)fail()
+ const target=emailOf(b.email)
+ check(target!==email&&!!await one('SELECT 1 FROM seats WHERE room=? AND email=?',room,target),'Choose a member')
+ if(b.readOnly===true)await run('INSERT OR IGNORE INTO room_rights VALUES(?,?)',room,target)
+ else await run('DELETE FROM room_rights WHERE room=? AND email=?',room,target)
+ return {}
+ }
+ if(op==='leave'||op==='remove'){
+ if(op==='leave'?owner:!owner)fail()
+ const target=op==='leave'?email:emailOf(b.email)
+ const seat=await one("SELECT uid FROM seats WHERE room=? AND email=? AND role!='Owner'",room,target)
+ check(seat,'Choose a member')
+ const commands=[stmt("DELETE FROM seats WHERE room=? AND email=? AND role!='Owner'",room,target),stmt('DELETE FROM room_rights WHERE room=? AND email=?',room,target),stmt('DELETE FROM member_requests WHERE room=? AND (requester=? OR target=?)',room,target,target)]
+ if(pair&&seat.uid)commands.push(stmt('INSERT OR IGNORE INTO closed_pairs VALUES(?)',room))
+ await db.batch(commands)
+ return {}
+ }
+ if(closed&&['invite','approve'].includes(op))fail('Start a new space for another partner',409)
+ if(viewer&&['post','toggle','comment','react'].includes(op))fail('Read-only membership',409)
+ if(op==='comment'||op==='react'){
+ const post=str(b.id,48)
+ const item=await one("SELECT kind FROM posts WHERE id=? AND room=? AND kind!='Gift' AND (kind!='Capsule' OR due<=?)",post,room,new Date(now).toISOString().slice(0,10))
+ if(!item)fail()
+ if(op==='comment')await run('INSERT INTO discussions VALUES(?,?,?,?,?,?)',id(),room,post,email,str(b.body,900),now)
+ else if(b.emoji==='')await run('DELETE FROM reactions WHERE room=? AND post=? AND actor=?',room,post,email)
+ else{
+ check(['❤️','👍','🎉'].includes(b.emoji),'Select a reaction')
+ await run('INSERT OR REPLACE INTO reactions VALUES(?,?,?,?)',room,post,email,b.emoji)
+ }
+ return {}
+ }
  if(op==='request'){
  if(owner||r.kind==='Couple')fail()
  const target=emailOf(b.email)
@@ -182,19 +227,16 @@ async function handle(req,env){
  await run('DELETE FROM member_requests WHERE id=? AND room=?',str(b.request,48),room)
  return {}
  }
- if(op==='invite'||op==='remove'||op==='approve'){
+ if(op==='invite'||op==='approve'){
  if(!owner)fail()
  const request=op==='approve'?await one('SELECT * FROM member_requests WHERE id=? AND room=? AND expires>?',str(b.request,48),room,now):null
  if(op==='approve'&&!request)fail('Request unavailable',409)
  const target=request?request.target:emailOf(b.email)
  check(target!==email,'Choose another email')
- if(op==='remove'){
- await db.batch([stmt("DELETE FROM seats WHERE room=? AND email=? AND role!='Owner'",room,target),stmt('DELETE FROM member_requests WHERE room=? AND (requester=? OR target=?)',room,target,target)])
- return {}
- }
+
  const guest=['Project','Trip'].includes(r.kind)&&b.role==='Guest'
  const token=id(),expires=now+7*86400000
- await run('DELETE FROM seats WHERE room=? AND uid IS NULL AND expires<=?',room,now)
+ await db.batch([stmt('DELETE FROM room_rights WHERE room=? AND email IN (SELECT email FROM seats WHERE room=? AND uid IS NULL AND expires<=?)',room,room,now),stmt('DELETE FROM seats WHERE room=? AND uid IS NULL AND expires<=?',room,now)])
  const [result]=await db.batch([
  stmt("INSERT OR IGNORE INTO seats SELECT ?,?,NULL,?,?,? WHERE (?='' OR EXISTS (SELECT 1 FROM member_requests WHERE id=? AND room=? AND target=? AND expires>?)) AND (SELECT COUNT(*) FROM seats WHERE room=?)<?",room,target,guest?'Guest':'Member',token,expires,request?.id||'',request?.id||'',room,target,now,room,r.kind==='Couple'?2:30),
  stmt('DELETE FROM member_requests WHERE room=? AND target=? AND EXISTS (SELECT 1 FROM seats WHERE room=? AND email=? AND token=?)',room,target,room,target,token)
@@ -207,7 +249,14 @@ async function handle(req,env){
  const members=await all("SELECT email,role,uid IS NOT NULL AS active FROM seats WHERE room=? AND (uid IS NOT NULL OR (?=1 AND expires>?))",room,+owner,now)
  const posts=await all("SELECT id,label,kind,CASE WHEN kind='Capsule' AND due>? THEN NULL ELSE body END AS body,due,assigned,amount,done,filename,created FROM posts WHERE "+visible+" ORDER BY created DESC",new Date(now).toISOString().slice(0,10),room,uid)
  const requests=await all('SELECT id,requester,target FROM member_requests WHERE room=? AND expires>? AND (?=1 OR requester=?)',room,now,+owner,email)
- return {members,posts,requests}
+ const rights=await all('SELECT email FROM room_rights WHERE room=?',room)
+ for(const m of members)m.viewer=rights.some(x=>x.email===m.email)
+ const comments=await all('SELECT post,actor,created,body FROM discussions WHERE room=? ORDER BY created',room)
+ const reactions=await all('SELECT post,actor,emoji FROM reactions WHERE room=?',room)
+ const shares=await all('SELECT post,email,cents FROM shares WHERE room=?',room)
+ const seen=await one('SELECT seen FROM room_reads WHERE room=? AND uid=?',room,uid)
+ if(!seen||posts.some(x=>x.created>seen.seen)||comments.some(x=>x.created>seen.seen))await run('INSERT OR REPLACE INTO room_reads VALUES(?,?,?)',room,uid,now)
+ return {members,posts,requests,comments,reactions,shares,viewer,closed}
  }
  if(op==='toggle'||op==='download'){
  const item=await one('SELECT * FROM posts WHERE id=? AND '+visible,str(b.id,48),room,uid)
@@ -224,18 +273,26 @@ async function handle(req,env){
  }
  if(op!=='post')fail()
  const {kind}=b,key=id(),due=b.due||'',assigned=b.assigned||''
- check(['Note','Event','Task','Expense','File',...(r.kind==='Couple'?['Thought','Gift','Capsule','Date']:[])].includes(kind),'Invalid type')
+ check(['Note','Event','Task','Expense','Settlement','File',...(r.kind==='Couple'?['Thought','Gift','Capsule','Date']:[])].includes(kind),'Invalid type')
  if(due||['Capsule','Event','Date'].includes(kind))check(/^\d{4}-\d\d-\d\d$/.test(due)&&Number.isFinite(Date.parse(due))&&new Date(due).toISOString().startsWith(due),'Choose a date')
  if(kind==='Capsule')check(Date.parse(due)>now,'Choose a future date')
- if(assigned)check(kind==='Task'&&!!await one('SELECT email FROM seats WHERE room=? AND uid IS NOT NULL AND email=?',room,assigned),'Choose a member')
- const amount=kind==='Expense'?Math.round(Number(b.amount)*100):0
- if(kind==='Expense')check(Number.isSafeInteger(amount)&&amount>0&&amount<1e12,'Enter a positive amount')
+ if(kind==='Settlement')check(assigned&&assigned!==email,'Choose the member you paid')
+ if(assigned)check(['Task','Settlement'].includes(kind)&&!!await one('SELECT email FROM seats WHERE room=? AND uid IS NOT NULL AND email=?',room,assigned),'Choose a member')
+ const amount=['Expense','Settlement'].includes(kind)?Math.round(Number(b.amount)*100):0
+ if(['Expense','Settlement'].includes(kind))check(Number.isSafeInteger(amount)&&amount>0&&amount<1e12,'Enter a positive amount')
  const body=str(b.body,4000),file=b.file
  if(kind==='File'){
  check(file?.size>0&&file.size<=5242880,'Choose a file up to 5 MB')
  await env.BUCKET.put(key,file.stream())
  }
- await run('INSERT INTO posts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',key,room,uid,email,kind,body,due,amount,assigned,0,now,kind==='File'?file.type:'',kind==='File'?file.name.slice(0,160):'')
+ const add=stmt('INSERT INTO posts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',key,room,uid,email,kind,body,due,amount,assigned,0,now,kind==='File'?file.type:'',kind==='File'?file.name.slice(0,160):'')
+ const batch=[add]
+ if(kind==='Expense'&&b.split==='equal'){
+ const people=await all('SELECT email FROM seats WHERE room=? AND uid IS NOT NULL ORDER BY email',room)
+ check(people.length>1,'An equal split requires another joined member')
+ people.forEach((m,i)=>batch.push(stmt('INSERT INTO shares VALUES(?,?,?,?)',room,key,m.email,Math.floor(amount/people.length)+(i<amount%people.length?1:0))))
+ }
+ await db.batch(batch)
  return {}
 }
 export default {async fetch(req,env){
