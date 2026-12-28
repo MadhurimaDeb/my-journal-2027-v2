@@ -1,0 +1,66 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Offline notebook · My Journal</title><style>
+*{box-sizing:border-box}body{max-width:730px;margin:0 auto;padding:24px 5%;background:#fcf6ef;color:#462e32;font:16px/1.5 system-ui}article{padding:5%;border-radius:24px;background:white;box-shadow:0 4px 22px #462e3209}h1,h2{font:normal 36px Georgia;margin:12px 0}textarea,input,button{font:inherit;color:inherit;border:1px solid #ddccc9;border-radius:12px;padding:10px;width:100%;margin:6px 0}textarea{font:19px/30px Georgia;background:repeating-linear-gradient(transparent 0 29px,#8884 29px 30px);min-height:220px;padding:0 10px}button{cursor:pointer;background:#f5dfdb}#save{background:#68394c;color:white}small{color:#80435c}#status{font-weight:bold}button:disabled{opacity:.5}</style>
+<small>✿ MY JOURNAL · OFFLINE</small><h1>Pages to take along</h1>
+<p>This notebook works without your account. It never loads personal or shared records. Save your note as an encrypted file before closing.</p><article>
+<label>Entry date<input type=date id=date required></label><label>My note<textarea maxlength=20000 id=text></textarea></label>
+<label>Password<input type=password autocomplete=off id=pass placeholder="12 or more characters"></label>
+<label>Repeat password<input type=password autocomplete=off id=again></label>
+<button id=save>Save encrypted note</button><p id=status role=status></p>
+<details><summary>Reopen a saved note</summary>Enter its password above, then choose the file.<input type=file id=open></details></article>
+<p>Back online, open the journal and choose Backups. Enter your password and choose the note file to append it. Keep the password safe.</p><script>
+function encode11(bytes){
+ let text=''
+ for(let i=0;i<bytes.length;i+=16384)text+=String.fromCharCode(...bytes.subarray(i,i+16384))
+ return btoa(text)
+}
+function decode11(text){
+ const s=atob(text),out=new Uint8Array(s.length)
+ for(let i=0;i<s.length;i++)out[i]=s.charCodeAt(i)
+ return out
+}
+async function key11(password,salt){
+ const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function seal11(raw,password){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12))
+ const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key11(password,salt),new TextEncoder().encode(raw))
+ return JSON.stringify({format:'my-journal-locked',version:1,salt:encode11(salt),iv:encode11(iv),payload:encode11(new Uint8Array(bytes))})
+}
+async function unlock11(a,password){
+ try{
+ if(a.version!==1)throw Error()
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode11(a.iv)},await key11(password,decode11(a.salt)),decode11(a.payload))
+ return new TextDecoder().decode(data)
+ }catch{throw Error('Could not unlock. Check the password and file.')}
+}
+
+const $=id=>document.getElementById(id)
+const d=new Date()
+$('date').value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
+let dirty=false
+$('text').oninput=$('date').onchange=()=>{dirty=true;$('status').textContent='Unsaved note'}
+onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+$('save').onclick=async()=>{
+ const pw=$('pass').value,date=$('date').value,note=$('text').value.trim()
+ if(!note||!date||pw.length<12||pw!==$('again').value){$('status').textContent='Add a note, choose a date and enter matching passwords of at least 12 characters.';return}
+ $('save').disabled=true
+ try{
+ const raw=await seal11(JSON.stringify({format:'journal-note-15',date,note}),pw)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.download='Notes-'+date+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ dirty=$('text').value.trim()!==note||$('date').value!==date
+ $('status').textContent='Check your downloads before closing.'+(dirty?' New changes still need saving.':'')
+ }catch{$('status').textContent='Could not save. Keep this page open and use a browser with Web Crypto support.'}
+ finally{$('save').disabled=false}
+}
+$('open').onchange=async e=>{
+ try{
+ const file=e.target.files[0];if(!file)return
+ if(dirty&&!confirm('Replace this unsaved note?'))return
+ if(file.size>500000)throw Error('Choose an offline note.')
+ const x=JSON.parse(await unlock11(JSON.parse(await file.text()),$('pass').value))
+ if(x.format!=='journal-note-15')throw Error('Choose an offline note.')
+ $('date').value=x.date;$('text').value=x.note;dirty=false;$('status').textContent='Note opened.'
+ }catch(e){$('status').textContent=e.message}
+}
+</script></html>
