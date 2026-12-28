@@ -6,6 +6,7 @@ const db=new DatabaseSync(':memory:'),files=new Map()
 db.exec(fs.readFileSync('drizzle/0000_collaboration.sql','utf8'))
 db.exec(fs.readFileSync('drizzle/0001_member_requests.sql','utf8'))
 db.exec(fs.readFileSync('drizzle/0002_journal_versions.sql','utf8'))
+db.exec(fs.readFileSync('drizzle/0003_membership_desk.sql','utf8'))
 const env={DB:{prepare(sql){let s=db.prepare(sql),v=[];return {bind(...a){v=a;return this},run:()=>({meta:s.run(...v)}),first:()=>s.get(...v),all:()=>({results:s.all(...v)})}},batch:arr=>arr.map(x=>x.run())},BUCKET:{delete:async k=>files.delete(k),put:async(k,b)=>files.set(k,await new Response(b).text()),get:k=>({body:files.get(k)})}}
 const a='owner@test.co',b='member@test.co',c='guest@test.co'
 let room=''
@@ -87,7 +88,7 @@ assert.equal((await page('/','')).status,401)
 const creator=await (await page('/','creator@example.test')).text()
 assert.match(creator,/Admin portal/)
 assert.doesNotMatch(creator,/privateGate/)
-assert.match(await (await page('/manage','creator@example.test')).text(),/Preview plans/)
+assert.match(await (await page('/manage','creator@example.test')).text(),/Membership desk/)
 assert.doesNotMatch(await (await page('/shared','creator@example.test')).text(),/Admin portal|href="\/"|Preview plans/)
 console.log('Private routes passed')
 
@@ -124,3 +125,65 @@ assert.equal(profile.spaces[43].rows[0].b,25)
 assert.equal(convert(legacy,migrated.raw).counts.notes,0)
 assert.equal(convert(legacy,migrated.raw).counts.tasks,0)
 console.log('V3 date, wellness, tasks, projects and repeat import passed')
+
+const creator10='creator@example.test',member10='paid@example.test',trial10='new@example.test'
+async function send(who,op,body={},status=200){
+ const req=new Request('https://test.local/api/shared',{method:'POST',headers:{origin:'https://test.local','x-journal':'7','oai-authenticated-user-id':who,'oai-authenticated-user-email':who},body:JSON.stringify({op,...body})})
+ const resp=await built.fetch(req,env)
+ const txt=await resp.text()
+ assert.equal(resp.status,status,op+' '+txt.slice(0,60))
+ if(resp.ok)return JSON.parse(txt)
+}
+await send(member10,'desk',{},403)
+await send(member10,'submit',{email:a,plan:'Monthly',reference:'TEST000001'})
+const req10=(await send(creator10,'desk')).queue[0]
+assert.equal(req10.email,member10)
+await send(member10,'review',{id:req10.id,verified:true,decision:'Approve'},403)
+await send(creator10,'review',{id:req10.id,decision:'Approve'},400)
+await send(creator10,'review',{id:req10.id,decision:'Approve',verified:true})
+await send(creator10,'review',{id:req10.id,decision:'Approve',verified:true},409)
+await send(trial10,'submit',{plan:'Monthly',reference:'TEST000001'},400)
+const acc=await send(member10,'account')
+assert(acc.paid)
+const memberPage=await (await page('/journal',member10)).text()
+assert.match(memberPage,/Daily thoughts/)
+assert.doesNotMatch(memberPage,/id=portal|Admin portal|id=admin>|href="\/manage"|OWNER_SCOPE_9/)
+assert.equal((await personal('status',null,member10)).status,200)
+assert.equal((await (await personal('status',null,member10)).json()).rev,0)
+assert.equal((await personal('save&rev=0',snapshot(73),member10)).status,200)
+assert.notEqual(await (await personal('read')).text(),snapshot(73))
+await send(creator10,'grant',{email:member10,plan:'Yearly'})
+assert((await send(member10,'account')).until>acc.until+360*86400000)
+await send(creator10,'grant',{email:trial10,plan:'Trial'})
+await send(creator10,'grant',{email:trial10,plan:'Trial'},409)
+assert(!(await send(trial10,'account')).paid)
+await send(trial10,'create',{name:'Study',kind:'Study'},403)
+await send(creator10,'grant',{email:member10,plan:'Lifetime'})
+await send(member10,'message',{body:'A private question'})
+const msg=(await send(creator10,'desk')).messages[0]
+await send(creator10,'reply',{id:msg.id,reply:'A private answer'})
+assert.equal((await send(member10,'account')).messages[0].reply,'A private answer')
+assert.equal((await send(trial10,'account')).messages.length,0)
+await send(creator10,'grant',{email:member10,plan:'Revoke'})
+assert.equal((await personal('read',null,member10)).status,403)
+assert.equal((await page('/journal',member10)).status,403)
+assert.equal((await page('/manage',member10)).status,403)
+await send(creator10,'grant',{email:member10,plan:'Monthly'})
+assert.equal(await (await personal('read',null,member10)).text(),snapshot(73))
+const dateFn=new Function('check',source.slice(source.indexOf('const paidTypes='),source.indexOf('async function lookup10'))+';return expiry10')((x)=>assert(x))
+assert.equal(new Date(dateFn('Monthly',Date.UTC(2028,0,31))).toISOString().slice(0,10),'2028-02-29')
+assert.equal(new Date(dateFn('Yearly',Date.UTC(2028,1,29))).toISOString().slice(0,10),'2029-02-28')
+console.log('Phase 10 payment review, isolated journals, trial, renewal, feedback and revocation passed')
+
+const mockLookup=new Function('fetch','fail',source.slice(source.indexOf('async function lookup10'),source.indexOf('async function handle'))+';return lookup10')
+let response10={}
+const lookup=mockLookup(async()=>Response.json(response10),msg=>{throw Error(msg)})
+const cfg={V3_LOOKUP_TOKEN:'fixture',V3_PUBLISHABLE_KEY:'test'}
+await assert.rejects(lookup({},member10))
+response10={plan:'paid',revoked:false,ends:null}
+assert.equal((await lookup(cfg,member10)).plan,'Lifetime')
+response10.revoked=true
+assert.equal(await lookup(cfg,member10),null)
+response10={plan:'monthly',revoked:false,ends:'2024-01-01T00:00:00Z'}
+assert((await lookup(cfg,member10)).until_ms<Date.now())
+console.log('Disabled V3 adapter passed simulated lookups')
