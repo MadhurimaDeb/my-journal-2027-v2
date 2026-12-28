@@ -20,9 +20,9 @@ details{background:white;border:1px solid var(--edge);padding:14px 18px;border-r
 #shortS{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}#shortS button{flex:auto;background:var(--tint);border:0}#shortS [aria-pressed=true]{background:var(--tone)}
 #post textarea{background:#fcfaf7;padding:15px;resize:vertical;margin:12px 0}#fields{display:flex;gap:8px;flex-wrap:wrap;max-width:100%}
 #totals{margin:20px 0;font-weight:550;color:var(--tone)}#filters{gap:5px}#filters button{border:none;padding:8px 12px;border-radius:30px}#feed>article{border-left:5px solid var(--tint);box-shadow:0 6px 18px #472e3606}#feed>article h2:empty{display:none}#feed>article p{font-size:18px}#feed>article[data-post=Thought] p{font:24px/1.45 Georgia}#feed>article[data-post=Gift]{background:#fff5e3}#feed>article[data-post=Capsule]{background:#f5effa}
-@media(max-width:670px){body{padding:10px 4% 55px}#collectionsS{grid-template-columns:1fr 1fr;gap:9px}#collectionsS b{font-size:20px}#collectionsS svg{height:70px}.bannerS{padding:22px;grid-template-columns:1fr;gap:0}.bannerS svg{position:absolute;right:6px;top:8px;width:100px}.bannerS h1{font-size:32px;margin:12px 0}.bannerS .eyebrowS{display:block;min-height:43px;padding-right:88px}.bannerS p{font-size:15px}article,section{padding:14px}header nav a{font-size:14px;padding:10px}#filters button{font-size:14px;padding:8px 10px}#shortS button{font-size:14px;padding:8px}#invite input,#request input{width:100%}#fields input{min-width:0}#post textarea{margin:10px 0}#add{width:100%}}@media(max-width:670px){body[data-type=Couple] #shortS{display:grid;grid-template-columns:1fr 1fr}}.bannerS+ .chooserS{display:flex;margin:0 0 12px}.chooserS a{font-size:14px;padding:10px 14px}</style>
+@media(max-width:670px){body{padding:10px 4% 55px}#collectionsS{grid-template-columns:1fr 1fr;gap:9px}#collectionsS b{font-size:20px}#collectionsS svg{height:70px}.bannerS{padding:22px;grid-template-columns:1fr;gap:0}.bannerS svg{position:absolute;right:6px;top:8px;width:100px}.bannerS h1{font-size:32px;margin:12px 0}.bannerS .eyebrowS{display:block;min-height:43px;padding-right:88px}.bannerS p{font-size:15px}article,section{padding:14px}header nav a{font-size:14px;padding:10px}#filters button{font-size:14px;padding:8px 10px}#shortS button{font-size:14px;padding:8px}#invite input,#request input{width:100%}#fields input{min-width:0}#post textarea{margin:10px 0}#add{width:100%}}@media(max-width:670px){body[data-type=Couple] #shortS{display:grid;grid-template-columns:1fr 1fr}}.bannerS+ .chooserS{display:flex;margin:0 0 12px}.chooserS a{font-size:14px;padding:10px 14px}.social14{border-top:1px solid var(--edge);margin-top:14px;padding-top:14px}.social14 button{padding:8px 11px}.social14 p{font:16px system-ui!important;border-left:3px solid var(--tint);padding-left:12px}#thread14{width:min(90vw,490px);border:1px solid var(--edge);border-radius:20px;color:var(--ink)}#thread14::backdrop{background:#2a233160}#thread14 textarea{margin:12px auto}#fields select{max-width:100%}#members button{margin:5px}#viewer14{padding:8px 0}#post[hidden],article[hidden]{display:none!important}</style>
 <header><b class=logo>✿ My Journal</b><nav id=nav></nav></header><small id=identity></small><div id=msg role=status></div><main id=main>Opening shared spaces…</main>
-<script>
+<dialog id=thread14><form id=reply14><h2>Comment</h2><textarea id=comment14 maxlength=900 rows=4 required aria-label="Comment text"></textarea><button class=primary>Post comment</button><button type=button onclick="$('thread14').close();$('reply14').reset()">Cancel</button></form></dialog><script>
 const $=s=>document.getElementById(s),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const options=a=>a.map(v=>'<option>'+esc(v)+'</option>').join('')
 let me,room='',data,filter='All',version=0,last='',busy=false
@@ -31,7 +31,7 @@ async function api(op,body={}){
  const form=body instanceof FormData
  if(form){body.set('op',op);body.set('room',room)}
  const res=await fetch('/api/shared',{method:'POST',headers:{'x-journal':'7'},body:form?body:JSON.stringify({...body,op,room})})
- if(!res.ok){const message=await res.text();if(res.status===403&&room){version++;room='';data=null;$('main').textContent='Space closed. Return to shared spaces to check your access.'}throw Error(message)}
+ if(!res.ok){const message=await res.text();if(res.status===403&&room){$('thread14').close();version++;room='';data=null;$('main').textContent='Space closed. Return to shared spaces to check your access.'}throw Error(message)}
  return op==='download'?res.blob():res.json()
 }
 async function act(fn){
@@ -77,7 +77,7 @@ async function home(go=''){
  const n=me.rooms.filter(r=>r.kind===k).length
  return `<a data-type="${k}" href="/shared?kind=${k}">${artS(k)}<b>${labelS[k]}</b><small>${n?n===1?'Open space':n+' spaces':'Get started'}</small></a>`
  }).join('')+'</div>':''
- const cards=matches.map(r=>`<a data-type="${r.kind}" href="/shared?space=${r.id}"><small class=eyebrowS>${labelS[r.kind]} · ${r.role}</small><b>${esc(r.name)}</b><small>Open space</small></a>`).join('')
+ const cards=matches.map(r=>`<a data-type="${r.kind}" href="/shared?space=${r.id}"><small class=eyebrowS>${labelS[r.kind]} · ${r.role}</small><b>${esc(r.name)}</b><small>${r.unread?r.unread+' new · ':''}Open space</small></a>`).join('')
  const form=me.paid?`<details ${matches.length?'':'open'}><summary>${kind==='Couple'?'Create a space for two':'Create a space'}</summary><form id=create class=row>${kind==='All'?'<select aria-label="Space type" name=kind>'+options(typesS)+'</select>':'<input type=hidden name=kind value="'+kind+'">'}<input name=name required maxlength=90 placeholder="${kind==='Couple'?'Our little corner':'Name your space'}" aria-label="Space name"><button class=primary>Create space</button></form><small>Invite someone after creating the space. Couple and Study spaces require active paid plans for everyone.</small></details>`:''
  $('main').innerHTML=bannerS(kind,title,kind==='All'?'Together':'Shared spaces',headline)+(target?'<p role=status>This space is unavailable for this account.</p>':'')+tiles+(cards?'<h2>Your spaces</h2><div class="grid roomsS">'+cards+'</div>':blocked?'':'<p>No joined spaces yet. If someone invited you, open their link with the invited email.</p>')+form
  if($('create'))$('create').onsubmit=e=>{e.preventDefault();act(async()=>home((await api('create',Object.fromEntries(new FormData(e.target)))).id))}
@@ -94,7 +94,7 @@ async function enter(key){
  navS(r.kind)
  history.replaceState(null,'','/shared?space='+key)
  const chooser=me.paid?'<div class=chooserS><a href="/shared?kind='+r.kind+'&choose=1">'+(r.kind==='Couple'?'All couple spaces':'Browse '+labelS[r.kind].toLowerCase())+'</a></div>':''
- $('main').innerHTML=bannerS(r.kind,r.name,labelS[r.kind]+' · '+r.role,copyS[r.kind])+chooser+'<details><summary>Members & requests <span id=countRequests></span></summary><div id=members></div><div id=requests></div>'+(r.role==='Owner'?'<p>Invite the exact sign-in email. Links last seven days. This private preview also requires site access.</p><form class=row id=invite><input type=email required name=email placeholder="Invite by email"><select name=role>'+(guest?'<option>Guest</option>':'')+'<option value=Member>Paid member</option></select><button>Make invitation</button></form><div id=send></div>':pair?'':'<form class=row id=request><input type=email name=email required aria-label="Requested member email" placeholder="New member email"><button>Request owner approval</button></form><small>Only the space owner can invite someone. Requests expire after seven days.</small>')+'</details><article><form id=post>'+shortcutsS(pair)+'<div class=row><select aria-label="New item type" name=kind id=kind>'+options([...(pair?['Thought','Date','Capsule','Gift']:[]),'Note','Task','Event','Expense','File'])+'</select><span id=fields></span></div><textarea name=body id=body required rows=3 maxlength=4000 placeholder="Write a note…" aria-label="Item text"></textarea><button class=primary id=add>Share</button></form></article><div id=totals></div><nav id=filters></nav><div id=feed></div>'
+ $('main').innerHTML=bannerS(r.kind,r.name,labelS[r.kind]+' · '+r.role,copyS[r.kind])+chooser+'<details><summary>Members & requests <span id=countRequests></span></summary><div id=members></div><div id=requests></div>'+(r.role==='Owner'?'<p>Invite the exact sign-in email. Links last seven days. This private preview also requires site access.</p><form class=row id=invite><input type=email required name=email placeholder="Invite by email"><select name=role>'+(guest?'<option>Guest</option>':'')+'<option value=Member>Paid member</option></select><button>Make invitation</button></form><div id=send></div>':pair?'':'<form class=row id=request><input type=email name=email required aria-label="Requested member email" placeholder="New member email"><button>Request owner approval</button></form><small>Only the space owner can invite someone. Requests expire after seven days.</small>')+'</details><div id=viewer14></div><article hidden id=composer14><form id=post>'+shortcutsS(pair)+'<div class=row><select aria-label="New item type" name=kind id=kind>'+options([...(pair?['Thought','Date','Capsule','Gift']:[]),'Note','Task','Event','Expense','Settlement','File'])+'</select><span id=fields></span></div><textarea name=body id=body required rows=3 maxlength=4000 placeholder="Write a note…" aria-label="Item text"></textarea><button class=primary id=add>Share</button></form></article><div id=totals></div><nav id=filters></nav><div id=feed></div>'
  if($('request'))$('request').onsubmit=e=>{e.preventDefault();const form=e.target;act(async()=>{
  await api('request',{email:form.elements.email.value});form.reset();await refresh()
  })}
@@ -118,8 +118,8 @@ function fields(){
  const k=$('kind').value
  for(const b of $('shortS').children)b.setAttribute('aria-pressed',String(b.dataset.kind===k))
  $('add').textContent=k==='Gift'?'Save privately':'Share'
- $('body').placeholder=({Gift:'Only you can see this gift idea',Capsule:'Hidden until midnight UTC on the reveal day',File:'File description',Expense:'What did you pay for?',Task:'What needs doing?'})[k]||'Write a '+k.toLowerCase()+'…'
- $('fields').innerHTML=(['Date','Event','Task','Capsule'].includes(k)?'<input type=date aria-label="Date" name=due '+(k==='Task'?'':'required')+'>':'')+(k==='Task'?'<select name=assigned aria-label="Assign"><option value="">Unassigned</option>'+options((data?.members||[]).filter(m=>m.active).map(m=>m.email))+'</select>':'')+(k==='Expense'?'<input type=number min=0.01 step=0.01 required name=amount placeholder="Amount ₹">':k==='File'?'<input type=file name=file required>':'')
+ $('body').placeholder=({Gift:'Only you can see this gift idea',Capsule:'Hidden until midnight UTC on the reveal day',File:'File description',Expense:'What did you pay for?',Settlement:'Payment made outside the app · add a note',Task:'What needs doing?'})[k]||'Write a '+k.toLowerCase()+'…'
+ $('fields').innerHTML=(['Date','Event','Task','Capsule'].includes(k)?'<input type=date aria-label="Date" name=due '+(k==='Task'?'':'required')+'>':'')+(['Task','Settlement'].includes(k)?'<select name=assigned aria-label="Assign or pay">'+(k==='Task'?'<option value="">Unassigned</option>':'<option value="">Paid to…</option>')+options((data?.members||[]).filter(m=>m.active&&(k!=='Settlement'||m.email!==me.email)).map(m=>m.email))+'</select>':'')+(k==='Expense'?'<select name=split aria-label="Split expense"><option value=none>Record only</option><option value=equal>Split equally · joined members</option></select>':'')+(['Expense','Settlement'].includes(k)?'<input type=number min=0.01 step=0.01 required name=amount placeholder="Amount ₹">':k==='File'?'<input type=file name=file required>':'')
 }
 async function refresh(){
  const v=version,latest=await api('read')
@@ -130,12 +130,15 @@ async function refresh(){
  const current=me.rooms.find(r=>r.id===room),owner=current.role==='Owner'
  $('countRequests').textContent=data.requests.length?' · '+data.requests.length+' pending':''
  $('requests').innerHTML=data.requests.map(x=>owner?`<article><small>Requested by ${esc(x.requester)}</small><h2>${esc(x.target)}</h2><div class=row>${['Project','Trip'].includes(current.kind)?'<select aria-label="Requested access" id="access'+x.id+'"><option>Guest</option><option value=Member>Paid member</option></select>':'Paid member'}<button class=primary onclick="decide('${x.id}',true)">Approve & create invitation</button><button onclick="decide('${x.id}',false)">Decline</button></div></article>`:'<p>Awaiting owner approval · '+esc(x.target)+'</p>').join('')
- $('members').innerHTML=data.members.map((m,i)=>'<p>'+esc(m.email)+' · '+(m.active?m.role:'Invited')+(me.rooms.find(r=>r.id===room).role==='Owner'&&m.role!=='Owner'?' <button onclick="removeSeat('+i+')">Remove</button>':'')+'</p>').join('')
+ $('composer14').hidden=data.viewer
+ $('viewer14').innerHTML=(data.viewer?'<small>Read-only access</small>':'')+(data.closed?'<small>Partner disconnected. Start a new space to invite another partner.</small>':'')+(!owner?'<button onclick="leave14()">Leave space</button>':'')
+ if($('invite'))$('invite').hidden=data.closed
+ $('members').innerHTML=data.members.map((m,i)=>'<p>'+esc(m.email)+' · '+(m.active?m.role:'Invited')+(m.viewer?' · Read only':'')+(owner&&m.role!=='Owner'&&current.kind!=='Couple'?'<button onclick="rights14('+i+')">'+(m.viewer?'Allow edits':'Make read only')+'</button>':'')+(me.rooms.find(r=>r.id===room).role==='Owner'&&m.role!=='Owner'?' <button onclick="removeSeat('+i+')">Remove</button>':'')+'</p>').join('')
  render()
 }
 function removeSeat(i){
  const email=data.members[i].email
- if(confirm('Remove access for '+email+'?'))act(async()=>{await api('remove',{email});$('send').textContent='';await refresh()})
+ if(confirm('Remove access for '+email+'?'+(data.members[i].active&&me.rooms.find(r=>r.id===room).kind==='Couple'?' This closes the space to future partners.':'')))act(async()=>{await api('remove',{email});$('send').textContent='';await refresh()})
 }
 function roomInsights8(rows){
  const tasks=rows.filter(p=>p.kind==='Task'),open=tasks.filter(p=>!p.done),done=tasks.length-open.length
@@ -150,14 +153,51 @@ function roomInsights8(rows){
  const dates=list=>list.slice(0,5).map(p=>'<p><small>'+esc(p.due)+' · '+esc(p.kind)+'</small><br>'+esc(p.body.slice(0,120))+'</p>').join('')||'None'
  return '<h2>Space insights</h2><small>All time · Dates use UTC · Private gifts and capsules excluded</small><div class=grid><article><h2>Tasks</h2>'+line('Complete',done,tasks.length,done+' of '+tasks.length)+([...new Set(open.map(t=>t.assigned))].map(name=>{const n=open.filter(p=>p.assigned===name).length;return line(name||'Unassigned',n,open.length,n+' open')}).join(''))+'</article><article><h2>Expenses · '+cash(sum)+'</h2><small>Amounts recorded by each member</small>'+[...totals].sort((a,b)=>b[1]-a[1]).map(([name,n])=>line(name,n,sum,cash(n))).join('')+'</article><article><h2>Overdue · '+late.length+'</h2>'+dates(late.sort((a,b)=>a.due.localeCompare(b.due)))+'</article><article><h2>Coming up · '+upcoming.length+'</h2>'+dates(upcoming)+'</article></div>'
 }
+function leave14(){
+ if(confirm('Leave this space? You will lose access, and other members keep the shared items. A couple space cannot add another partner after separation.'))act(async()=>{await api('leave');location.replace('/shared')})
+}
+function rights14(i){
+ const m=data.members[i]
+ if(confirm((m.viewer?'Allow edits by ':'Make read-only for ')+m.email+'?'))act(async()=>{await api('rights',{email:m.email,readOnly:!m.viewer});await refresh()})
+}
+function social14(p){
+ if(p.kind==='Gift'||p.body==null)return ''
+ const messages=data.comments.filter(x=>x.post===p.id),votes=data.reactions.filter(x=>x.post===p.id)
+ const icons=['❤️','👍','🎉'].map(v=>{
+ const list=votes.filter(x=>x.emoji===v),mine=list.some(x=>x.actor===me.email)
+ return `<button aria-pressed="${mine}" ${data.viewer?'disabled':''} onclick="react14('${p.id}','${mine?'':v}')">${v} ${list.length||''}</button>`
+ }).join('')
+ return `<div class=social14><div class=row>${icons}${data.viewer?'':`<button onclick="comment14('${p.id}')">Comment</button>`}</div>${messages.map(m=>'<p><small>'+esc(m.actor)+' · '+new Date(m.created).toLocaleString()+'</small><br>'+esc(m.body)+'</p>').join('')}</div>`
+}
+function react14(id,emoji){act(async()=>{await api('react',{id,emoji});await refresh()})}
+function comment14(id){
+ const d=$('thread14')
+ d.showModal();$('comment14').focus()
+ $('reply14').onsubmit=e=>{e.preventDefault();const body=$('comment14').value;act(async()=>{await api('comment',{id,body});d.close();$('reply14').reset();await refresh()})}
+}
+function balances14(rows,shares){
+ const ledger=new Map(),add=(key,v)=>ledger.set(key,(ledger.get(key)||0)+v)
+ for(const p of rows){
+ if(p.kind==='Expense'){
+ const split=shares.filter(x=>x.post===p.id)
+ if(split.length){add(p.label,p.amount);for(const x of split)add(x.email,-x.cents)}
+ }else if(p.kind==='Settlement'){add(p.label,p.amount);add(p.assigned,-p.amount)}
+ }
+ return [...ledger]
+}
+function statement14(rows){
+ const ledger=balances14(rows,data.shares)
+ return '<article><h2>Balances</h2><p>Only expenses marked for equal splitting count here. Shares are fixed when recorded. Settlements record payments made elsewhere.</p>'+ (ledger.map(([name,n])=>'<p>'+esc(name)+' · <strong>'+(n===0?'Settled':(n>0?'Receives':'Owes')+' ₹'+(Math.abs(n)/100).toFixed(2))+'</strong></p>').join('')||'No split expenses yet.')+'</article>'
+}
 function render(){
  const rows=data.posts
  const remaining=rows.filter(x=>x.kind==='Task'&&!x.done).length
- $('totals').textContent=remaining+(remaining===1?' open task · ₹':' open tasks · ₹')+(rows.reduce((n,r)=>n+r.amount,0)/100).toFixed(2)+' spent together'
- $('filters').innerHTML=['All','Insights','Calendar','Task','Note','Expense','File',...(me.rooms.find(r=>r.id===room).kind==='Couple'?['Thought','Date','Capsule','Gift']:[])].map(v=>'<button aria-pressed="'+(filter===v)+'" onclick="filter=this.textContent;render()">'+v+'</button>').join('')
+ $('totals').textContent=remaining+(remaining===1?' open task · ₹':' open tasks · ₹')+(rows.reduce((n,r)=>n+(r.kind==="Expense"?r.amount:0),0)/100).toFixed(2)+' spent together'
+ $('filters').innerHTML=['All','Insights','Balances','Calendar','Task','Note','Expense','Settlement','File',...(me.rooms.find(r=>r.id===room).kind==='Couple'?['Thought','Date','Capsule','Gift']:[])].map(v=>'<button aria-pressed="'+(filter===v)+'" onclick="filter=this.textContent;render()">'+v+'</button>').join('')
+ if(filter==='Balances'){$('feed').innerHTML=statement14(rows);return}
  if(filter==='Insights'){$('feed').innerHTML=roomInsights8(rows);return}
  const list=filter==='Calendar'?rows.filter(p=>p.due).sort((a,b)=>a.due.localeCompare(b.due)):rows.filter(p=>filter==='All'||p.kind===filter)
- $('feed').innerHTML=list.map(p=>'<article data-post="'+esc(p.kind)+'"><small>'+p.kind+(p.kind==='Gift'?' · Only me':'')+' · '+esc(p.label)+' · '+new Date(p.created).toLocaleString()+'</small><h2>'+esc(p.due)+(p.amount?' ₹'+(p.amount/100).toFixed(2):'')+'</h2><p>'+esc(p.body??'Sealed until the reveal date')+'</p>'+esc(p.assigned)+(p.kind==='Task'?' <button onclick="toggleTask(\''+p.id+'\','+!p.done+')">'+(p.done?'✓ Completed':'Mark complete')+'</button>':'')+(p.filename?'<button onclick="download(\''+p.id+'\')">Download '+esc(p.filename)+'</button>':'')+'</article>').join('')||'<p>No items yet.</p>'
+ $('feed').innerHTML=list.map(p=>'<article data-post="'+esc(p.kind)+'"><small>'+p.kind+(p.kind==='Gift'?' · Only me':'')+' · '+esc(p.label)+' · '+new Date(p.created).toLocaleString()+'</small><h2>'+esc(p.due)+(p.amount?' ₹'+(p.amount/100).toFixed(2):'')+'</h2><p>'+esc(p.body??'Sealed until the reveal date')+'</p>'+(p.kind==='Settlement'?'Paid to ':'')+esc(p.assigned)+(data.shares.some(x=>x.post===p.id)?'<small>Split equally</small>':'')+(p.kind==='Task'&&!data.viewer?' <button onclick="toggleTask(\''+p.id+'\','+!p.done+')">'+(p.done?'✓ Completed':'Mark complete')+'</button>':'')+(p.filename?'<button onclick="download(\''+p.id+'\')">Download '+esc(p.filename)+'</button>':'')+social14(p)+'</article>').join('')||'<p>No items yet.</p>'
 }
 function toggleTask(id,done){act(async()=>{await api('toggle',{id,done});await refresh()})}
 function download(id){act(async()=>{const p=data.posts.find(x=>x.id===id),a=document.createElement('a');a.href=URL.createObjectURL(await api('download',{id}));a.download=p.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)})}
