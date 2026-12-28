@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>My Journal • Design studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#efefec;color:#313730;font:16px/1.45 system-ui}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:9px 13px;border-radius:24px;font-size:14px}button:hover{background:#8882}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b5793e}header,nav,.row,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:15px 4%;background:#fff;justify-content:space-between;border-bottom:1px solid #ddd}header b{font-weight:600}small{font:12px system-ui;letter-spacing:1.5px;text-transform:uppercase}.seg{background:#efefec;padding:4px;border-radius:32px;display:flex}.seg button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0002}.bar{justify-content:center;padding:18px 8px;gap:5px}.bar button{display:flex;align-items:center;gap:8px}.bar i{width:21px;height:21px;border-radius:50%;border:1px solid #0001}.bar [aria-pressed=true]{background:#fff;box-shadow:0 2px 8px #0001}
-#frame{margin:auto;width:96%;max-width:1270px;container-type:inline-size;transition:max-width .35s}main{background:var(--paper);color:var(--ink);border-radius:21px;box-shadow:0 5px 26px #26261d12;position:relative;min-height:740px;padding-bottom:30px}nav{padding:16px 4%;position:relative;z-index:2}h1,h2,h3,.logo{font:normal 26px var(--font);margin:0}.logo{letter-spacing:-1px}.logo em{color:var(--accent)}.push{margin-left:auto}.solid,nav [aria-pressed=true],#fab{background:var(--ink);color:var(--paper)}.solid:hover,#fab:hover{opacity:.85;background:var(--ink)}#hero{margin:0 3%;height:225px;border-radius:var(--radius);overflow:hidden;position:relative;isolation:isolate;background:var(--wash)}#hero svg{position:absolute;right:0;height:100%;width:76%;z-index:-2}#hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--wash) 27%,transparent 68%);z-index:-1}.greet{padding:42px 5%}h1{font-size:clamp(34px,4.5cqw,62px);letter-spacing:-.045em;margin:8px 0}.greet p{margin:0}#week{display:flex;justify-content:space-around;max-width:880px;margin:18px auto}#week button{display:grid;gap:3px;place-items:center;padding:8px 16px}#week strong{font:22px var(--font)}#week [aria-pressed=true],.moods [aria-pressed=true]{background:var(--accent);color:var(--paper)}#cards{display:grid;grid-template-columns:1.15fr 1fr .88fr;gap:18px;margin:0 3%}article{background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:24px;border-radius:var(--radius);min-width:0;position:relative;animation:rise .35s ease-out}article:first-child:before{content:'';position:absolute;left:40%;width:21%;height:19px;top:-9px;background:repeating-linear-gradient(45deg,var(--tape) 0 5px,transparent 5px 8px),var(--wash);transform:rotate(-4deg);opacity:.85}h2{margin-bottom:15px}h3{font-size:21px}textarea{width:100%;background:repeating-linear-gradient(transparent 0 33px,#8884 33px 34px);border:none;resize:vertical;line-height:34px;height:146px;font-family:var(--font);font-size:19px}label{display:flex;align-items:center;gap:10px;padding:10px 0;overflow-wrap:anywhere}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}label:has(:checked){text-decoration:line-through;opacity:.66}input[type=text]{min-width:0;flex:1;border:none;border-bottom:1px solid #8886;background:none;padding:8px}.moods{display:flex;justify-content:space-between}.moods button{font-size:clamp(20px,6.2cqw,26px);padding:5px}.meta{font-size:14px;opacity:.8}.drops{display:flex;gap:4px}.drops button{padding:0;flex:1;height:44px}.drops i{display:inline-block;border:1px solid var(--accent);border-radius:70% 0 70% 70%;width:15px;height:15px;transform:rotate(-45deg)}.filled i{background:var(--accent)}hr{border:none;border-top:1px solid #8884;margin:18px 0}#menu{position:absolute;right:4%;top:64px;z-index:4;background:var(--card);border-radius:18px;padding:17px;box-shadow:0 8px 32px #0003;width:min(295px,92%)}#menu button{display:block;text-align:left;width:100%}#fab{display:none}footer{text-align:center;padding:20px;font-size:14px}#cards.single{grid-template-columns:1fr;max-width:760px;margin:auto;padding:0 14px}.cottage #hero{border:6px double var(--paper)}.cherry article{border-top:4px solid var(--accent)}.coast article:first-child{transform:rotate(-.6deg)}.matcha article:first-child:before{display:none}.stars article{box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--wash)}
+#frame{margin:auto;width:96%;max-width:1270px;container-type:inline-size;transition:max-width .35s}main{background:var(--paper);color:var(--ink);border-radius:21px;box-shadow:0 5px 26px #26261d12;position:relative;min-height:740px;padding-bottom:30px}nav{padding:16px 4%;position:relative;z-index:2}h1,h2,h3,.logo{font:normal 26px var(--font);margin:0}.logo{letter-spacing:-1px}.logo em{color:var(--accent)}.push{margin-left:auto}.solid,nav [aria-pressed=true],#fab{background:var(--ink);color:var(--paper)}.solid:hover,#fab:hover{opacity:.85;background:var(--ink)}#hero{margin:0 3%;height:225px;border-radius:var(--radius);overflow:hidden;position:relative;isolation:isolate;background:var(--wash)}#hero svg{position:absolute;right:0;height:100%;width:76%;z-index:-2}#hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--wash) 27%,transparent 68%);z-index:-1}.greet{padding:42px 5%}h1{font-size:clamp(34px,4.5cqw,62px);letter-spacing:-.045em;margin:8px 0}.greet p{margin:0}#week{display:flex;justify-content:space-around;max-width:880px;margin:18px auto}#week button{display:grid;gap:3px;place-items:center;padding:8px 16px}#week strong{font:22px var(--font)}#week [aria-pressed=true],.moods [aria-pressed=true]{background:var(--accent);color:var(--paper)}#cards{display:grid;grid-template-columns:1.15fr 1fr .88fr;gap:18px;margin:0 3%}article{background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:24px;border-radius:var(--radius);min-width:0;position:relative;animation:rise .35s ease-out}article:first-child:before{content:'';position:absolute;left:40%;width:21%;height:19px;top:-9px;background:repeating-linear-gradient(45deg,var(--tape) 0 5px,transparent 5px 8px),var(--wash);transform:rotate(-4deg);opacity:.85}h2{margin-bottom:15px}h3{font-size:21px}textarea{width:100%;background:repeating-linear-gradient(transparent 0 33px,#8884 33px 34px);border:none;resize:vertical;line-height:34px;height:146px;font-family:var(--font);font-size:19px}label{display:flex;align-items:center;gap:10px;padding:10px 0;overflow-wrap:anywhere}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}label:has(input[type=checkbox]:checked){text-decoration:line-through;opacity:.66}input[type=text]{min-width:0;flex:1;border:none;border-bottom:1px solid #8886;background:none;padding:8px}.moods{display:flex;justify-content:space-between}.moods button{font-size:clamp(20px,6.2cqw,26px);padding:5px}.meta{font-size:14px;opacity:.8}.drops{display:flex;gap:4px}.drops button{padding:0;flex:1;height:44px}.drops i{display:inline-block;border:1px solid var(--accent);border-radius:70% 0 70% 70%;width:15px;height:15px;transform:rotate(-45deg)}.filled i{background:var(--accent)}hr{border:none;border-top:1px solid #8884;margin:18px 0}#menu{position:absolute;right:4%;top:64px;z-index:4;background:var(--card);border-radius:18px;padding:17px;box-shadow:0 8px 32px #0003;width:min(295px,92%)}#menu button{display:block;text-align:left;width:100%}#fab{display:none}footer{text-align:center;padding:20px;font-size:14px}#cards.single{grid-template-columns:1fr;max-width:760px;margin:auto;padding:0 14px}.cottage #hero{border:6px double var(--paper)}.cherry article{border-top:4px solid var(--accent)}.coast article:first-child{transform:rotate(-.6deg)}.matcha article:first-child:before{display:none}.stars article{box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--wash)}
 @keyframes rise{from{opacity:.4;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @container(max-width:950px){#cards{grid-template-columns:1fr 1fr}article:last-child{grid-column:1/-1}.moods,.drops{max-width:320px}nav{gap:1px}.greet{padding-top:52px}}
 @container(max-width:650px){nav button{display:none}#cards{grid-template-columns:1fr;gap:15px}#hero{height:265px}#hero svg{width:100%;height:68%;bottom:0}#hero:before{background:linear-gradient(var(--wash) 32%,transparent 65%)}.greet{padding:20px 6%}.greet p{font-size:14px}#week button{padding:8px 4px;flex:1}#week small{font-size:11px}#fab{display:block;position:fixed;bottom:22px;right:max(6%,calc(50vw - 170px));width:54px;height:54px;font-size:23px;border-radius:50%;z-index:5;box-shadow:0 3px 16px #0003}#menu{position:fixed;right:max(6%,calc(50vw - 170px));bottom:84px;top:auto;max-height:65vh;overflow:auto}main{padding-bottom:82px}.logo{font-size:23px}}
@@ -23,13 +23,16 @@ nav{position:sticky;top:0;background:var(--paper);border-radius:20px;gap:4px;pad
 #portal{padding:4%}#portal .row{justify-content:space-between}#portalTitle{outline:none}#portalHead{background:var(--wash);padding:4%;border-radius:var(--radius);margin:24px 0}
 #adminSections{display:flex;flex-wrap:wrap;gap:6px}#adminSections button{border:1px solid #8885}#adminSections [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #adminRecords{padding:4%;margin:24px 0;border:1px solid #8885;border-radius:var(--radius)}#adminRecords div{border-top:1px solid #8885;padding:20px 0}#adminRecords p{color:var(--accent)}
-.item6{padding:18px 0;border-top:1px solid #8885;overflow-wrap:anywhere}.item6 h3{margin:6px 0;font-size:22px}.out6{display:inline-block;max-width:100%;color:var(--ink);background:var(--wash);border-radius:18px;font-size:14px;padding:10px 13px;overflow-wrap:anywhere;margin:3px 0;text-decoration:underline;text-underline-offset:3px}#plan6{min-height:145px}#body .filters5 [aria-pressed=true]{background:var(--ink);color:var(--paper)}@container(max-width:850px){#links6{display:none}}.ins8{display:grid;gap:16px;min-width:0}.tools8,.summary8{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools8 span,.chart8 p{font-size:14px}.tools8 button,.metrics8 button{border:1px solid #8886}.ins8 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.summary8{background:var(--wash);padding:4%;border-radius:var(--radius);justify-content:space-between}.summary8 h2{font-size:clamp(28px,4cqw,48px);margin:8px 0}.ring8{background:conic-gradient(var(--accent) var(--arc),#8883 0);border-radius:50%;padding:10px}.ring8 b{display:grid;place-items:center;background:var(--wash);width:86px;height:86px;border-radius:50%;font-size:22px}.metrics8{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px}.metrics8 button{text-align:left;border-radius:16px;padding:14px;overflow-wrap:anywhere}.metrics8 strong{display:block;margin-top:8px;font-size:18px}.chart8{padding:3%;background:var(--card);border:1px solid #8884;border-radius:var(--radius)}.grid8{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.grid8 button{display:grid;grid-template-rows:24px 82px auto;align-items:end;justify-items:center;background:var(--wash);border-radius:10px;padding:8px 0;opacity:1;font-size:14px;overflow-wrap:anywhere}.grid8 b{max-width:100%;line-height:1}.grid8 i{width:40%;background:var(--accent);border-radius:6px 6px 0 0}.grid8 button:enabled:hover{outline:2px solid var(--accent)}@container(max-width:700px){.grid8{grid-template-columns:repeat(4,minmax(0,1fr))}.grid8 button{font-size:12px}.summary8{gap:18px}.metrics8{grid-template-columns:repeat(2,minmax(0,1fr))}#insights8{display:none}}.compact8 button{grid-template-rows:26px 42px auto}.compact8 i{max-height:42px;transform-origin:bottom}.compact8 button i{height:var(--small-bar)!important}.coupleS{display:flex;align-items:center;justify-content:space-between;background:var(--wash);padding:clamp(18px,4cqw,44px);border-radius:var(--radius)}.coupleS h3{font-size:clamp(27px,4cqw,42px);margin:6px 0}.coupleS .out6{background:var(--ink);color:var(--paper);text-decoration:none;padding:14px 19px;font-weight:600}.coupleS>span{font:120px Georgia;color:var(--accent);transform:rotate(12deg)}@container(max-width:600px){.coupleS>span{display:none}}.grid10{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.grid10 a{background:var(--wash);padding:20px;color:inherit;text-decoration:none;border-radius:var(--radius)}.grid10 a:hover{outline:2px solid var(--accent)}</style>
-<p id="privateGate">Open the signed-in journal to continue.</p><template id="privateJournal"><header><b>✳ &nbsp; Journal &nbsp; <small>V4</small></b><label>Profile<select id=plan><option>Personal · Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button onclick="location.href='/account'">Membership</button><button id=state9 aria-live=polite style="background:#275348;color:white">Loading journal…</button><button id=backups9 onclick="if(ready9)backup9()">Backups</button></div></header>
+.item6{padding:18px 0;border-top:1px solid #8885;overflow-wrap:anywhere}.item6 h3{margin:6px 0;font-size:22px}.out6{display:inline-block;max-width:100%;color:var(--ink);background:var(--wash);border-radius:18px;font-size:14px;padding:10px 13px;overflow-wrap:anywhere;margin:3px 0;text-decoration:underline;text-underline-offset:3px}#plan6{min-height:145px}#body .filters5 [aria-pressed=true]{background:var(--ink);color:var(--paper)}@container(max-width:850px){#links6{display:none}}.ins8{display:grid;gap:16px;min-width:0}.tools8,.summary8{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools8 span,.chart8 p{font-size:14px}.tools8 button,.metrics8 button{border:1px solid #8886}.ins8 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.summary8{background:var(--wash);padding:4%;border-radius:var(--radius);justify-content:space-between}.summary8 h2{font-size:clamp(28px,4cqw,48px);margin:8px 0}.ring8{background:conic-gradient(var(--accent) var(--arc),#8883 0);border-radius:50%;padding:10px}.ring8 b{display:grid;place-items:center;background:var(--wash);width:86px;height:86px;border-radius:50%;font-size:22px}.metrics8{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px}.metrics8 button{text-align:left;border-radius:16px;padding:14px;overflow-wrap:anywhere}.metrics8 strong{display:block;margin-top:8px;font-size:18px}.chart8{padding:3%;background:var(--card);border:1px solid #8884;border-radius:var(--radius)}.grid8{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.grid8 button{display:grid;grid-template-rows:24px 82px auto;align-items:end;justify-items:center;background:var(--wash);border-radius:10px;padding:8px 0;opacity:1;font-size:14px;overflow-wrap:anywhere}.grid8 b{max-width:100%;line-height:1}.grid8 i{width:40%;background:var(--accent);border-radius:6px 6px 0 0}.grid8 button:enabled:hover{outline:2px solid var(--accent)}@container(max-width:700px){.grid8{grid-template-columns:repeat(4,minmax(0,1fr))}.grid8 button{font-size:12px}.summary8{gap:18px}.metrics8{grid-template-columns:repeat(2,minmax(0,1fr))}#insights8{display:none}}.compact8 button{grid-template-rows:26px 42px auto}.compact8 i{max-height:42px;transform-origin:bottom}.compact8 button i{height:var(--small-bar)!important}.coupleS{display:flex;align-items:center;justify-content:space-between;background:var(--wash);padding:clamp(18px,4cqw,44px);border-radius:var(--radius)}.coupleS h3{font-size:clamp(27px,4cqw,42px);margin:6px 0}.coupleS .out6{background:var(--ink);color:var(--paper);text-decoration:none;padding:14px 19px;font-weight:600}.coupleS>span{font:120px Georgia;color:var(--accent);transform:rotate(12deg)}@container(max-width:600px){.coupleS>span{display:none}}.grid10{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.grid10 a{background:var(--wash);padding:20px;color:inherit;text-decoration:none;border-radius:var(--radius)}.grid10 a:hover{outline:2px solid var(--accent)}#screen11{width:min(92vw,370px);padding:32px;border:0;border-radius:24px;background:#fff7f2;color:#452e35;text-align:center}#screen11::backdrop{background:#352730}#screen11 button{background:#593847;color:white}#sheet label input[type=password]{display:block;max-width:100%;width:100%;padding:12px;border-radius:12px;border:1px solid #8886;background:var(--card);color:inherit}#sheet .panel5{margin:12px 0}#sheet h3{overflow-wrap:anywhere}.title12{isolation:isolate;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 30%;align-items:center;overflow:hidden;border-radius:var(--radius);padding:22px 4%;background:linear-gradient(108deg,var(--wash) 10%,color-mix(in srgb,var(--petal) 43%,var(--card)));margin-bottom:20px;gap:10px}.title12::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.22;background-image:radial-gradient(var(--petal) 1px,transparent 1.5px);background-size:15px 15px;mask-image:linear-gradient(100deg,transparent 35%,black)}.title12 h2{font-size:clamp(29px,4.4cqw,54px);letter-spacing:-.042em;margin:6px 0;line-height:1.06;overflow-wrap:anywhere}.title12 p{margin:7px 0 12px;max-width:39em}.title12 svg{height:160px;width:100%;filter:drop-shadow(0 8px 10px #64332712)}.title12 .out6{background:var(--card);text-decoration:none}.title12 button,.title12 a{min-height:43px}.title12 .row:empty{display:none}
+.empty12{display:grid;justify-items:center;gap:10px;padding:30px 15px;border:1px dashed color-mix(in srgb,var(--accent) 46%,transparent);border-radius:var(--radius);text-align:center;background:var(--card)}.empty12 small{color:var(--accent)}.tile5.v16,.tile5.v38{background-image:repeating-linear-gradient(transparent 0 27px,#93876c19 28px)}.v10 .portrait5,.v12 .portrait5,.v40 .portrait5{border:7px solid white;box-shadow:0 3px 12px #361b2922;transform:rotate(-1.3deg)}.v10:nth-child(even) .portrait5{transform:rotate(1.2deg)}.v7{border:1px dashed var(--accent)}.v7 .top5 small{border:2px solid;border-radius:50%;padding:12px 9px;transform:rotate(-7deg)}.v35 .portrait5{border-radius:50% 50% 8% 8%}.shelf43 .tile5{border-bottom:8px solid #b8835c}.shelf43 .book5{box-shadow:inset 10px 0 #2014121c,4px 4px #cfb392}.v15 .copy5,.v10 .copy5{font:21px/1.5 var(--font)}.v6 .jar5,.v33 .pot5{filter:drop-shadow(0 6px 5px #42211816)}.tile5:hover{box-shadow:0 6px 15px #37252015}
+@container(max-width:610px){.title12{display:block;padding:20px}.title12 svg{position:absolute;right:5px;top:9px;height:70px;width:94px;z-index:-1}.title12 h2,.title12 small{display:block;max-width:calc(100% - 76px)}.title12 p{margin-top:14px}.title12 small{font-size:11px;letter-spacing:1px}.title12 h2{font-size:28px}}#personal13{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 4% 18px}#personal13 button{background:var(--wash);padding:10px 14px;font-size:14px}#personal13 button:first-child{background:var(--ink);color:var(--paper)}#page[data-paper=Ruled] :is([data-field=note],#focus13){background-image:repeating-linear-gradient(transparent 0 29px,#8884 29px 30px);line-height:30px;background-attachment:local}#page[data-paper=Dots] :is([data-field=note],#focus13){background-image:radial-gradient(#8885 .8px,transparent 1px);background-size:15px 15px}#page :is([data-field=note],#focus13){font-family:var(--writing,inherit);font-size:18px}
+.months13,.moods13{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.months13 button,.moods13 button{display:grid;gap:4px;min-width:0;background:var(--wash);border-radius:11px;padding:8px;justify-items:center}.months13 progress{width:100%;accent-color:var(--accent)}.months13 b{font:26px var(--font)}.moods13{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.moods13 button{padding:6px 0;font-size:14px}.moods13 b{font-size:18px}.moods13 button[data-mood="4"]{background:#d0ead7;color:#264c31}.moods13 button[data-mood="3"]{background:#ffebbb;color:#584022}.moods13 button[data-mood="0"],.moods13 button[data-mood="1"]{background:#dadcec;color:#353757}.flow5 button[draggable=true],.shelf12 .tile5{cursor:grab}.flow5>div{border-top:4px solid var(--accent)}.flow5>div:nth-child(2){border-color:#d9a35f}.flow5>div:nth-child(3){border-color:#759c7a}.flow5>div:nth-child(4){border-color:#878bbd}@container(max-width:650px){#page button:not(.slot,.chip,.mini4 button,.grid8 button,.moods13 button,.calgrid button,.calTime button){min-height:42px}#week button{padding-inline:4px}#personal13{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;margin:8px 3% 18px}#personal13 button{flex:none}#menu{border-radius:24px 24px 16px 16px;max-height:70dvh;overscroll-behavior:contain}.filters5{gap:6px}#sheet{padding:18px;width:min(96vw,570px);max-height:89dvh}#sheet input[type=file]{min-height:50px;font-size:16px}}@media(max-width:650px){header{padding:5px 6px;gap:4px}header button{padding:8px 5px;min-height:40px;font-size:clamp(12px,3.3vw,14px)}header #devices{display:none}header .row{width:100%;justify-content:space-evenly;gap:1px}header>label{padding-block:0;margin:0}header #state9{padding-inline:9px}#sheet input[type=password],#sheet input[type=text],#sheet textarea,#sheet select{font-size:16px}#page{padding-bottom:90px}#screen11{z-index:999}}@container(max-width:450px){nav:has(#admin:not([hidden])) #mode{display:none}nav:has(#admin:not([hidden])) .logo{margin-right:auto}}@container(max-width:360px){nav #mode{display:none}nav .logo{margin-right:auto}}@media(prefers-reduced-motion:no-preference){.title12 svg{animation:unfold12 .36s ease-out}@keyframes unfold12{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}}</style>
+<p id="privateGate">Open the signed-in journal to continue.</p><template id="privateJournal"><header><b>✳ &nbsp; Journal &nbsp; <small>V4</small></b><label>Profile<select id=plan><option>Personal · Administrator</option><option>Monthly</option><option>Yearly</option><option>Lifetime</option></select></label><div class=seg id=devices></div><div class=row><button id=light></button><button onclick="location.href='/account'">Membership</button><button id=state9 aria-live=polite style="background:#275348;color:white">Loading journal…</button><button onclick="if(ready9)privacy11()">Privacy</button><button id=backups9 onclick="if(ready9)backup9()">Backups</button></div></header>
 <div class=bar id=themes></div><div id=frame><main id=page><section id=portal hidden><div class=row><span class=logo>My Journal</span><button class=solid onclick="exitAdmin()">Back to journal</button></div><div id=portalHead><small>Administrator · Preview</small><h1 tabindex="-1" id=portalTitle>Admin portal</h1><p>Account access, renewals and member messages</p><a class=out6 href="/manage">Open membership desk</a></div><div id=adminSections role=group aria-label="Admin sections"></div><section id=adminRecords aria-live=polite></section></section>
 <nav><span class=logo><em>✿</em> My Journal</span><div class=push></div><select id=mode aria-label="Navigation mode"><option value=0>Focus</option><option value=1>Smart</option><option value=2>Max</option><option value=3>Custom</option></select><button id=home>Today</button><button id=calLink onclick="openView(4)">Calendar</button><button id=spaces aria-expanded=false>My spaces ⌄</button><button id=search title="Search (⌘ or Ctrl K)">Search</button><button class=solid onclick="window.open('/shared','_blank','noopener')">Collaborate</button><button id=insights8 onclick="openView(11)">Insights</button><button id=links6 onclick="shelf6()">Saved links</button><button id=split aria-pressed=false>Split notes</button><button class=solid id=add>＋ Quick add</button><button id=admin>Admin</button><button id=edit>Settings</button></nav><div id=pins></div><dialog id=sheet aria-labelledby=title><div class=row><h2 id=title></h2><button id=done class="solid push">Done</button></div><div id=body></div></dialog>
 <div id=menu hidden></div><button id=fab aria-label="My spaces" aria-expanded=false>✦</button>
-<div id=trail></div><div id=directory></div><div id=notice role=status></div><section id=hero></section><div id=week></div><div id=dailyBar><h2 id=dailyTitle></h2><select id=scene aria-label="Scenery"><option>Auto</option><option>Morning</option><option>Afternoon</option><option>Rain</option><option>Sunset</option><option>Night</option></select><label class=photoPick>Cover photo<input aria-label="Cover photo" type=file accept="image/*" onchange="photoFile(this,true)"></label><button id=coverOff>Use illustration</button><button class=solid onclick="editPage()">Arrange cards</button></div><div id=workspace><section id=cards></section><aside id=scratch hidden><div class=row><h3>Scratchpad</h3><button onclick="$('split').click()">Close</button></div><textarea id=pad aria-label="Scratchpad" placeholder="Take a note while you browse…"></textarea></aside></div></main></div>
-<footer>Phase 9 · Personal autosave · Shared spaces have separate storage.</footer>
+<div id=trail></div><div id=directory></div><div id=notice role=status></div><div id=intro12 style="margin:0 3%"></div><section id=hero></section><div id=week></div><div id=dailyBar><h2 id=dailyTitle></h2><select id=scene aria-label="Scenery"><option>Auto</option><option>Morning</option><option>Afternoon</option><option>Rain</option><option>Sunset</option><option>Night</option></select><label class=photoPick>Cover photo<input aria-label="Cover photo" type=file accept="image/*" onchange="photoFile(this,true)"></label><button id=coverOff>Use illustration</button><button class=solid onclick="editPage()">Arrange cards</button></div><div id=personal13><button onclick="day--;draw()" aria-label="Previous day">‹</button><button onclick="day++;draw()" aria-label="Next day">›</button><button onclick="focus13()">Just write</button><button onclick="studio13()">Journal studio</button><button onclick="month13()">Mood calendar</button><button onclick="memories13()">On this day</button><button onclick="annual13()">Year in review</button></div><div id=workspace><section id=cards></section><aside id=scratch hidden><div class=row><h3>Scratchpad</h3><button onclick="$('split').click()">Close</button></div><textarea id=pad aria-label="Scratchpad" placeholder="Take a note while you browse…"></textarea></aside></div></main></div>
+<dialog id=screen11 aria-label="Journal hidden"><h2>Journal hidden</h2><p>Your place is saved on screen.</p><button onclick="$('screen11').close()">Show journal</button></dialog><footer>V4 · Personal autosave · Shared spaces have separate storage.</footer>
 <script>
 const $=s=>document.getElementById(s),themes=[
 ['Petal & Paper','fdf9f4','472e36','974660','f6dfdd','de8e94','b65376','68816a','Georgia',24],
@@ -115,7 +118,7 @@ function banner(t){
  const pic=settings().cover
  const scene=pic?'<img class=portrait alt="" src="'+pic+'">':art(t)+'<div class="skybits '+type+'" aria-hidden="true">'+Array.from({length:period==='Rain'?44:9},(_,n)=>'<i style="left:'+(56+n*17%44)+'%;top:'+(n*29%80)+'%;animation-delay:-'+n*.53+'s">'+(period==='Rain'?'':bits)+'</i>').join('')+'</div>'
  const hello={Morning:'Good morning',Afternoon:'Good afternoon',Sunset:'Good evening',Night:'Good evening',Rain:'A rainy day'}[period]
- $('hero').innerHTML=scene+'<div class=greet><small>'+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</small><h1>'+hello+', Mira</h1><p>'+['A little room to bloom.','One quiet moment at a time.','Make a little joy today.','Let the day unfold.','A moment under the stars.','Slow down and settle in.'][theme]+'</p></div>'
+ $('hero').innerHTML=scene+'<div class=greet><small>'+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</small><h1>'+hello+(settings().name13?', '+esc5(settings().name13):'')+' '+(stickers13[entry().stamp13]||'')+'</h1><p>'+['A little room to bloom.','One quiet moment at a time.','Make a little joy today.','Let the day unfold.','A moment under the stars.','Slow down and settle in.'][theme]+'</p></div>'
  $('week').innerHTML=buttons(days.map((d,i)=>'<small>'+d+'</small><strong>'+dateAt(weekOf(day)+i).getDate()+'</strong>'),day-weekOf(day),'date')
  if(weekOf(day)===weekOf(todayIndex))$('week').children[todayIndex%7].setAttribute('aria-current','date')
  $('dailyBar').hidden=!!view
@@ -163,7 +166,7 @@ function bodyFor(k,s,t){
  case 'tasks':case 'habits':return '<div class=tiny id="'+k+'Count"></div><progress id="'+k+'Progress"></progress><div id="'+k+'List"></div><form id="'+k+'Form">'+field(k==='tasks'?'draft':'habit',k==='tasks'?'New task':'New ritual')+'<button class=solid>Add</button></form>'
  case 'care':return '<div class=moods>'+buttons(['😞','😕','😐','🙂','🥰'],s.mood,'mood')+'</div><hr><div class=waterbox><div class=bottle aria-hidden=true><div id=level></div></div><div class=fill><h3>Water</h3><span id=measure class=meta></span><div class=drops>'+Array.from({length:8},(_,i)=>'<button aria-label="Set '+(i+1)+' glasses" onclick="water('+(i+1)+')"><i></i></button>').join('')+'</div></div></div>'
  case 'food':return ['Breakfast','Lunch','Snack','Dinner'].map((x,i)=>'<label class=food>'+mealArt(i)+'<span><small>'+x+'</small>'+field(x.toLowerCase(),'Add '+x.toLowerCase())+'</span></label>').join('')
- case 'photo':return '<div class=polaroid>'+(s.photo?'<img alt="Memory for this day" src="'+s.photo+'">':art(t))+field('caption','Write a caption…')+'</div><label class=photoPick>'+(s.photo?'Replace photo':'Add a photo')+'<input type=file accept="image/*" onchange="photoFile(this,false)"></label>'+(s.photo?'<button onclick="entry().photo=\'\';draw()">Remove photo</button>':'')
+ case 'photo':return '<div class=polaroid>'+(s.photo?'<img alt="Memory for this day" src="'+s.photo+'">':art(t))+field('caption','Write a caption…')+'</div><label class=photoPick>'+(s.photo?'Replace photo':'Add a photo')+'<input type=file accept="image/*" onchange="photoFile(this,false)"></label>'+(s.photo?'<button onclick="stash11(\'photo\',\'Daily photo\',entry().photo);entry().photo=\'\';draw()">Remove photo</button>':'')
  case 'cash':return '<div id=receipts></div><div class=total>Total <span id=spent></span></div><hr><form class=money id=expenseForm>'+field('purchase','Item')+field('cost','₹','number')+'<button class=solid>Add</button></form>'
  case 'letter':return '<p class=meta>One small thing that made me smile…</p>'+field('thanks','I’m grateful for…','area')
  case 'sleep':return '<div class=times><label>Bedtime'+field('bed','Bedtime','time')+'</label><label>Wake up'+field('wake','Wake up','time')+'</label></div><div id=duration class=timeTotal></div>'+field('reflection','What would I like to remember?','area')
@@ -550,7 +553,10 @@ function changeCal(id,event,scope='one',repeat=0,count=1){
  for(let i=0;i<count;i++)items.push({...event,d:repeat===31?month4(event.d,i):event.d+i*repeat,series})
  }else items.push(event)
  }
- return commit4(items,event?.d??day)
+ const removed=event?[]:s.events.filter(targets)
+ const issue=commit4(items,event?.d??day)
+ if(!issue&&removed.length)stash11('calendar',removed[0].title,removed,removed[0].d)
+ return issue
 }
 function undoCal(){const s=current4(),u=s.undo.pop();if(u){s.events=u.items;day=u.day;draw();notice4('Last calendar change undone.')}}
 function windows4(n,items=current4().events,low=480,high=1200){
@@ -640,7 +646,7 @@ function calendar(){
  }
  const list=onDay(day).map(e=>'<button class="chip c'+e.c+'" onclick="editCal('+state.events.indexOf(e)+')">'+clock(e.start)+'–'+clock(e.end)+' · '+label4(e)+'</button>').join('')
  const tasks=(entries[day]?.tasks||[]).map(t=>'<button class="chip c3" onclick="openView(2)">'+(t[1]?'✓ ':'○ ')+escapeCal(t[0])+'</button>').join('')
- host.innerHTML=html+'<div role=status id=calStatus></div><section class=calAgenda><h3>'+weekday(day)+', '+stamp(day)+'</h3>'+ (list+tasks||'<span class=meta>No plans yet. Add an appointment above.</span>')+'</section>'
+ host.innerHTML=title12(4)+html+'<div role=status id=calStatus></div><section class=calAgenda><h3>'+weekday(day)+', '+stamp(day)+'</h3>'+ (list+tasks||'<span class=meta>No plans yet. Add an appointment above.</span>')+'</section>'
  bindExtras4();if($('calScroll')){$('calScroll').scrollTop=y;$('calScroll').scrollLeft=x;bindCalendar();bindTray4()}
 }
 function editCal(id=-1,n=day,start=540,task=null,until=null){
@@ -841,7 +847,7 @@ function edit5(j=-1,kind=''){
  $('icons5').append(b)
  }
  $('fPic').onchange=e=>choosePhoto5(e.target,v=>{pic=v;refresh()})
- if(j>=0)$('delete5').onclick=()=>{if(confirm('Remove this '+cfg[1].toLowerCase()+' from the demo?')){z.rows.splice(j,1);z.index=0;z.reveal=false;$('sheet').close();draw()}}
+ if(j>=0)$('delete5').onclick=()=>{if(confirm('Move this '+cfg[1].toLowerCase()+' to the recycle bin?')){stash11(id,r.name,r,r.date);z.rows.splice(j,1);z.index=0;z.reveal=false;$('sheet').close();draw()}}
  $('edit5').onsubmit=e=>{
  e.preventDefault()
  const links=$('fLinks').value.split('\n').map(x=>x.trim()).filter(Boolean),name=$('fName').value.trim()
@@ -952,7 +958,7 @@ function roomStrip5(){
  return `<div class=panel5>${library5[view][2].split('|').map(name=>{const n=sum5(rows.filter(r=>r.type===name),r=>r.a);return `<button class=bar5 onclick="filter5('${name}')"><span>${name}</span><progress value="${n}" max="${total||1}"></progress><b>${view===26?n+' days':rupees5(n)}</b></button>`}).join('')}</div>`
  }
  if(view===39||view===27||view===29||view===5||view===38){
- return `<div class=flow5>${library5[view][3].split('|').map((s,i)=>`<div><small>${s}</small><h3>${rows.filter(r=>r.state===i).length}</h3>${rows.map((r,j)=>r.state===i?act5(esc5(r.name),`change5(${j},'status')`):'').join('')}</div>`).join('')}</div><p class=meta>Tap an item above to cycle its status.</p>`
+ return `<div class=flow5>${library5[view][3].split('|').map((s,i)=>`<div><small>${s}</small><h3>${rows.filter(r=>r.state===i).length}</h3>${rows.map((r,j)=>r.state===i?`<button data-row=${j} onclick="change5(${j},'status')">${esc5(r.name)}</button>`:'').join('')}</div>`).join('')}</div><p class=meta>Drag an item between stages, or tap to advance.</p>`
  }
  return ''
 }
@@ -984,7 +990,7 @@ function collection5(){
  let list=a.filter(r=>z.filter==='All'||r.type===z.filter)
  if([18,37,26].includes(view))list.sort((a,b)=>a.date-b.date)
  if([10,25,40].includes(view))list.sort((a,b)=>b.state-a.state)
- return `<div class=stats5>${stats}</div>${extra}${roomStrip5()}<div class=filters5>${all.map((x,i)=>`<button aria-pressed="${x===z.filter}" onclick="filter5(library5[view][2].split('|')[${i-1}]||'All')">${x}</button>`).join('')}</div><div class="tiles5 shelf${view}">${list.map(card5).join('')||'<p>No items here yet. Add one above.</p>'}</div>`
+ return `<div class=stats5>${stats}</div>${extra}${roomStrip5()}<div class=filters5>${all.map((x,i)=>`<button aria-pressed="${x===z.filter}" onclick="filter5(library5[view][2].split('|')[${i-1}]||'All')">${x}</button>`).join('')}</div><div class="tiles5 shelf${view}">${list.map(card5).join('')||'<div class=empty12><small>'+esc5(z.filter==='All'?tabs[view-1]:z.filter)+'</small><h3>'+(a.length?'Nothing in this category':'Start with your first '+cfg[1].toLowerCase())+'</h3>'+act5('＋ Add '+cfg[1].toLowerCase(),'edit5()','solid')+'</div>'}</div>`
 }
 function outfit5(){
  const rows=space5().rows
@@ -1002,12 +1008,35 @@ function grade5(v){const z=space5();z.rows[z.index%z.rows.length].state=v;z.inde
 
 
 const other5={8:'🌱',11:'📊',14:'✦',17:'📅',22:'🗂️',23:'💬',24:'⏳',28:'🗓️',34:'🍳',42:'💌'}
+function draw12(kind){
+ const heart='<path fill="#b94862" stroke="none" d="M0 6C-26-11-6-22 0-10C6-22 26-11 0 6"/>'
+ const sprig='<path d="M0 0 Q-8-39 1-84" fill="none" stroke="#557861" stroke-width="2"/><path fill="#69977a" stroke="none" d="M-2-22 Q-31-34-26-52Q-6-46-2-22M-3-41Q18-51 18-70Q-6-63-3-41M-3-61Q-24-70-16-89Q-3-85-3-61"/>'
+ const flowers=Array.from({length:5},(_,i)=>`<g transform="translate(${[44,74,143,241,258][i]} ${[83,45,21,33,86][i]}) scale(${i%2?.65:.45})" fill="#fffbeb" stroke="none">${Array.from({length:6},(_,k)=>'<ellipse cy="-12" rx="7" ry="12" transform="rotate('+60*k+')"/>').join('')}<circle r="7" fill="#e3a039"/></g>`).join('')
+ const bouquet='<g transform="translate(144 175) rotate(-32) scale(1.45)">'+sprig+'</g><g transform="translate(144 175) rotate(31) scale(1.35)">'+sprig+'</g><g transform="translate(144 175) rotate(4) scale(1.62)">'+sprig+'</g>'+[[94,80],[145,40],[197,72],[133,104],[173,92]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')" fill="'+['#ec9982','#cc6077','#eeae53','#fff9ed','#e98195'][i]+'">'+Array.from({length:6},(_,k)=>'<ellipse cy="-13" rx="8" ry="13" transform="rotate('+60*k+')"/>').join('')+'<circle r="8" fill="#fdde9b"/></g>').join('')+'<path fill="#a94560" d="M145 150 Q90 109 105 151 Q119 169 145 150 Q184 178 187 141 Q180 125 145 150"/><path d="M145 150l-17 27m17-27 16 28" stroke="#a94560" stroke-width="5"/>'
+ const mail=`<g transform="translate(72 168) rotate(-24)">${sprig}</g><g transform="translate(219 159) rotate(36)">${sprig}</g><g transform="rotate(-8 152 100)" stroke="#964e46" stroke-linejoin="round" stroke-width="1.6"><path fill="#d97867" d="M73 80L148 24Q153 20 158 24L231 80V168H73Z"/><rect x="88" y="46" width="125" height="102" rx="5" fill="#fffaf0"/><path d="M110 70H160M110 82H188M110 94H175" stroke="#d9b59d" stroke-linecap="round" stroke-width="3"/><path fill="#f6b097" d="M73 80L153 130L231 80V168H73Z"/><path fill="#ffceb1" d="M73 168L152 116L231 168Z"/><g transform="translate(153 124)">${heart}</g></g><g transform="translate(212 36) rotate(13) scale(.8)">${heart}</g>`
+ const hills='<circle cx="194" cy="56" r="35" fill="#fdb960"/><path fill="#7da7a5" d="M20 156L98 47L144 116L193 85L281 164Z"/><path fill="#fff" d="M71 85L98 47L121 82L100 74L90 87L84 79Z"/><path fill="#427a70" d="M14 169Q84 98 171 134Q220 98 285 168Z"/><path fill="#fff1ce" d="M100 170Q208 149 133 133Q230 145 153 170Z"/><path stroke="#42645f" stroke-width="2" fill="none" d="M142 46q8-4 13 4q3-9 12-9m-46-11q7-2 11 4q4-7 9-7"/>'
+ const books=['#cc7265','#75978a','#edb04f'].map((c,i)=>`<g transform="translate(${62+i*9} ${133-i*36}) rotate(${i===2?-6:0})" stroke="#68443c" stroke-width="2"><rect width="161" height="34" rx="8" fill="${c}"/><path fill="#fff7dd" d="M35 5H161V29H35Q21 17 35 5Z"/><path d="M50 14H148M50 20H130" stroke="#ddbf9b"/></g>`).join('')
+ const board='<g transform="rotate(7 150 90)" stroke="#765243" stroke-width="2"><rect x="88" y="28" width="127" height="140" rx="10" fill="#d29568"/><rect x="98" y="39" width="107" height="120" rx="3" fill="#fffdf5"/><rect x="127" y="20" width="49" height="28" rx="7" fill="#ebb755"/><path d="M143 75h43M143 102h35M143 129h41" stroke="#ad958a"/><path d="M111 72l6 6 13-14M111 99l6 6 13-14M111 126l6 6 13-14" fill="none" stroke="#558575" stroke-width="4"/></g>'
+ const coins='<g stroke="#895534" stroke-width="2"><rect x="80" y="47" width="137" height="123" rx="33" fill="#fffdf2" opacity=".72"/><rect x="89" y="35" width="119" height="20" rx="7" fill="#91b7a1"/>'+Array.from({length:8},(_,i)=>'<circle cx="'+(115+i*71%70+((i*31)%55))+'" cy="'+(146-i*6)+'" r="17" fill="#f2bd4d"/>').join('')+'<g fill="#fdd472"><circle cx="185" cy="137" r="32"/><circle cx="185" cy="137" r="25"/></g></g><text x="175" y="150" font-size="35" fill="#84512d">₹</text>'
+ const photo='<g transform="rotate(-12 115 98)"><rect x="58" y="33" width="125" height="137" fill="#fffdf4" stroke="#c9ab93"/><rect x="67" y="42" width="107" height="96" fill="#adcfc8"/><circle cx="103" cy="77" r="18" fill="#fff1bd"/><path d="M67 129l55-40 52 33v16H67Z" fill="#57816f"/></g><g transform="rotate(12 198 108)"><rect x="125" y="48" width="116" height="129" fill="#fffdf4" stroke="#c9ab93"/><rect x="134" y="56" width="98" height="91" fill="#ffccae"/><g transform="translate(182 112) scale(2)">'+heart+'</g><path d="M151 47h57" stroke="#dda55c" opacity=".65" stroke-width="16"/></g>'
+ const pot='<g transform="translate(144 132) scale(1.36)">'+sprig+'</g><g transform="translate(132 132) rotate(-36)">'+sprig+'</g><g transform="translate(157 132) rotate(36)">'+sprig+'</g><path fill="#cc7059" d="M87 105h124l-21 66h-80Z"/><rect x="78" y="94" width="141" height="21" rx="6" fill="#eb9f6e"/><path d="M105 130l16 10 16-10 16 10 16-10 16 10 12-10" stroke="#ffefca" stroke-width="4" fill="none"/>'
+ const cup='<g stroke="#775344" stroke-width="2"><ellipse cx="148" cy="161" rx="96" ry="13" fill="#9abcb2"/><path fill="none" stroke="#ab6957" stroke-width="13" d="M209 92C268 66 257 141 199 136"/><path d="M76 83Q81 161 129 161H166Q208 159 216 83Z" fill="#fff9ed"/><ellipse cx="146" cy="83" rx="70" ry="17" fill="#e9bc92"/><ellipse cx="146" cy="85" rx="61" ry="12" fill="#90614c"/><g transform="translate(146 135)">'+heart+'</g></g><path d="M136 55q14-12 2-25M165 59q-15-15 1-34" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'
+ const watch='<g transform="rotate(9 150 100)" stroke="#5e4541" stroke-width="3"><rect x="137" y="12" width="26" height="30" rx="6" fill="#eeaa64"/><circle cx="150" cy="103" r="72" fill="#ee997f"/><circle cx="150" cy="103" r="61" fill="#fff6e4"/><path d="M150 52v11m0 80v11m-52-51h11m82 0h11M150 68v35l31 13" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="103" r="6" fill="#be6350"/></g>'
+ const scenes={Finance:coins,Memory:photo,Garden:pot,Meals:cup,Time:watch}
+ return `<svg aria-hidden="true" viewBox="0 0 300 200"><ellipse cx="150" cy="173" rx="112" ry="10" fill="currentColor" opacity=".08"/>${flowers}${scenes[kind]|| (kind==='Trip'?hills:kind==='Study'?books:kind==='Project'?board:kind==='All'?bouquet:mail)}</svg>`
+}
+const scenes12='All Memory Project Garden Time Project Finance Trip Garden Finance Memory Memory Memory Trip Study Couple Study Time Project Study Study Study Project Time Time Memory Trip Project Time Finance Project Finance Project Garden Meals Meals Memory Project Memory Project Memory Project Couple Study'.split(' ')
+const captions12=['','Keep the thoughts you want to return to.','One clear next step at a time.','A moment to check in with yourself.','See what’s ahead and make space for what matters.','Keep shopping, errands and reminders together.','Set aside a little for your next goal.','Collect places, stays and routes for your next trip.','Build a rhythm that works for you.','Compare wishes, prices and shopping links.','Keep a photo and the story behind it.','Find patterns in the days you’ve recorded.','Collect images and ideas for your future.','Turn a someday idea into a plan.','Choose a prompt to take with you.','Your private keepsakes and your shared corner.','Keep a notebook for every subject.','See your study week at a glance.','Break revision into chapters.','Test your recall, one card at a time.','Track what you’re learning.','Make time to learn together.','Map the week around your priorities.','Keep conversations and commitments in view.','Choose a length and give one thing your attention.','Mark the wins you want to remember.','See your time away from work.','Follow each conversation to its next step.','Your upcoming bookings in one place.','Keep track of payments from draft to paid.','Know what’s on hand and what needs restocking.','Track costs and outstanding reimbursements.','Plan the next change, room by room.','See which plants need water today.','Choose meals for the day.','Save favourites and send ingredients to the shopping list.','Put together an outfit for the day.','Plan the next round of home care.','Take an idea from sketch to finished piece.','Plan your next post and track what’s published.','Showcase work you’re proud of.','Follow each brief through delivery.','Make a personal greeting with a picture and a wish.','See where you left off in each book.']
+function title12(i,buttons=''){
+ const kind=scenes12[i],color=({Study:'#c4b5e8',Finance:'#f0be65',Trip:'#88c8ca',Memory:'#f19a91',Garden:'#8fc59c',Time:'#8cb9db',Project:'#efb973',Meals:'#efaa7c',Couple:'#ef94ac'})[kind]
+ return `<section class=title12 style="--petal:${color}"><div><small>${profiles.find(x=>groups[x].includes(tabs[i-1]))} · ${stamp(day)}</small><h2>${i===11?'Insights · Look back':tabs[i-1]}</h2><p>${captions12[i]}</p><div class=row>${buttons}</div></div>${draw12(kind)}</section>`
+}
 function spaces5(){
  const host=$('cards'),cfg=library5[view],id=view
  host.className='rooms5'
  const kind7=({7:'Trip',15:'Couple',16:'Study',17:'Study',18:'Study',21:'Study',22:'Project',32:'Project',41:'Project'})[id]
  const more=(kind7&&id!==15?'<a class=out6 href="/shared?kind='+kind7+'" target=_blank rel=noopener>Collaborate</a>':'')+(cfg?act5(id===15?'＋ Private entry':'＋ '+cfg[1],'edit5()','solid'):'')
- const header=`<div class=roomTop5><span>${cfg?.[0]||other5[id]}</span><div><small>${profiles.find(x=>groups[x].includes(tabs[id-1]))} · ${stamp(day)}</small><h2>${id===11?'Insights · Look back':tabs[id-1]}</h2></div>${more}</div>`
+ const header=title12(id,more)
  let body=''
  if(cfg)body=collection5()
  else if(id===8||id===34){
@@ -1018,7 +1047,8 @@ function spaces5(){
  else if(id===24)body=timer5()
  else if(id===14)body=prompt5()
  else if(id===42)body=studio5()
- host.innerHTML=header+body
+ host.innerHTML=header+(id===11?'<div class=filters5><button onclick="annual13()">Year in review</button><button onclick="month13()">Mood calendar</button></div>':'')+body
+ bind13()
  if(id===6){const s=entry();for(const el of host.querySelectorAll('[data-field]')){el.value=s[el.dataset.field];el.oninput=()=>s[el.dataset.field]=el.value}bindList('cash',s);$('expenseForm').addEventListener('submit',()=>draw());$('receipts').onclick=()=>draw()}
  if(id===8||id===34){
  for(let el of host.querySelectorAll('[data-field]')){let k=el.dataset.field;el.value=entry()[k];el.oninput=()=>{entry()[k]=el.value;if(k==='bed'||k==='wake')duration()}}
@@ -1139,6 +1169,79 @@ function prompt5(){
 }
 async function copy5(){try{await navigator.clipboard.writeText($('promptText').value);tell5('Prompt copied')}catch{$('promptText').select();tell5('Copy the selected prompt')}}
 const greetings5=['Happy birthday','Happy anniversary','Thank you','Thinking of you','Congratulations']
+const stickers13=['🌷','🍃','⭐','💌','☕','☀️','🦋','🌈','📖','🎂','✈️','🌙']
+function studio13(){
+ const p=settings(),e=entry()
+ popup('Journal studio',`<div class=form5><label>Greeting name<input id=name13 maxlength=32 placeholder="Your name" value="${esc5(p.name13||'')}"></label><label>Writing paper<select id=paper13>${opts5(['Plain','Ruled','Dots'],p.paper13)}</select></label><label>Writing style<select id=font13>${opts5(['Classic','Book','Handwritten','Typewriter'],p.font13)}</select></label><h3>Stamp this day</h3><div class=filters5>${stickers13.map((x,i)=>`<button aria-pressed="${e.stamp13===i}" onclick="stamp13(${i},this)">${x}</button>`).join('')}</div><button class=solid onclick="adopt13()">Apply design</button></div>`)
+}
+function stamp13(i,el){
+ const e=entry();e.stamp13=e.stamp13===i?-1:i
+ Array.from(el.parentElement.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===e.stamp13))
+ draw()
+}
+function adopt13(){
+ const p=settings()
+ p.name13=$('name13').value.trim();p.paper13=$('paper13').value;p.font13=$('font13').value
+ $('sheet').close();draw()
+}
+function annual13(year=dateAt(day).getFullYear()){
+ const start=dayIndex(new Date(year,0,1,12)),stop=dayIndex(new Date(year+1,0,1,12))
+ const rows=series8(stop-1,stop-start,false),logged=rows.filter(x=>x.logged)
+ const active=rows.filter(r=>r.values[2]!=null)
+ const counts=Array.from({length:12},(_,m)=>logged.filter(x=>dateAt(x.n).getMonth()===m).length)
+ popup('Year in review',`<div class=row><button onclick="annual13(${year-1})">Previous</button><h2>${year}</h2><button onclick="annual13(${year+1})">Next</button></div>
+ <div class=stats5>${stat5('Days recorded',logged.length)+stat5('Tasks done',roll8(rows,0)?.[0]||0)+stat5('Focus minutes',roll8(rows,6)||0)+stat5('Daily photos',logged.filter(x=>entries[x.n]?.photo).length)}</div>
+ <h3>A year in months</h3><p>Open a month to see your daily moods.</p><div class=months13>${counts.map((n,i)=>`<button onclick="month13(${year},${i})">${new Date(year,i,1).toLocaleString('en',{month:'short'})}<b>${n}</b><progress max="${new Date(year,i+1,0).getDate()}" value="${n}"></progress></button>`).join('')}</div>
+ <h3>Favourite days</h3><div class=filters5>${active.filter(r=>r.values[2]===5).map(r=>'<button onclick="jump13('+r.n+')">'+stamp(r.n)+' 🥰</button>').join('')||'No top mood logs yet.'}</div>`)
+}
+function jump13(n){day=n;$('sheet').close();openView(0)}
+function month13(y=dateAt(day).getFullYear(),m=dateAt(day).getMonth()){
+ const d=new Date(y,m,1,12),base=dayIndex(d),year=d.getFullYear(),month=d.getMonth()
+ popup('Mood calendar',`<div class=row><button onclick="month13(${year},${month-1})">Earlier</button><h3>${d.toLocaleString('en',{month:'long',year:'numeric'})}</h3><button onclick="month13(${year},${month+1})">Later</button></div><p>Tap any day to open its page.</p>
+ <div class=moods13>${days.map(n=>'<small>'+n.slice(0,2)+'</small>').join('')}${'<i></i>'.repeat(base-weekOf(base))}${Array.from({length:new Date(year,month+1,0).getDate()},(_,i)=>{
+ const n=base+i,v=entries[n]?.mood??-1
+ return `<button data-mood="${v}" onclick="jump13(${n})" aria-label="${stamp(n)} · ${faces8[v]||'Unlogged'}">${i+1}<b>${faces8[v]||'·'}</b></button>`
+ }).join('')}</div><button onclick="annual13(${year})">Year in review</button>`)
+}
+function memories13(){
+ const d=dateAt(day)
+ const list=Object.keys(entries).map(Number).filter(n=>n<day&&dateAt(n).getMonth()===d.getMonth()&&dateAt(n).getDate()===d.getDate()&&point8(n,entries[n]).logged).sort((a,b)=>b-a)
+ popup('On this day',`<h2>${stamp(day)}</h2>${list.map(n=>`<article class=panel5><h3>${dateAt(n).getFullYear()} ${stickers13[entries[n].stamp13]||''}</h3>${entries[n].photo?'<img class=portrait5 alt="" src="'+esc5(entries[n].photo)+'">':''}<p class=copy5>${esc5(entries[n].note||entries[n].caption||entries[n].intent||'')}</p><button class=solid onclick="jump13(${n})">Read entry</button></article>`).join('')||'<p>No entries on this date in earlier years.</p>'}<button onclick="annual13()">Explore other dates</button>`)
+}
+function focus13(){
+ const e=entry()
+ popup('Just write',`<div class=form5><label>${stamp(day)}<textarea id=focus13 placeholder="Take a quiet minute…" style="min-height:52dvh">${esc5(e.note)}</textarea></label><small id=words13></small></div>`)
+ const sync=()=>{e.note=$('focus13').value;const n=document.querySelector('[data-field=note]');if(n)n.value=e.note;$('words13').textContent=(e.note.trim().match(/\S+/g)||[]).length+' words'}
+ $('focus13').oninput=sync;sync();$('focus13').focus({preventScroll:true})
+}
+function bind13(){
+ const flow=document.querySelector('.flow5')
+ if(flow){
+ let j=-1
+ Array.from(flow.children).forEach((col,state)=>{
+ for(const b of col.querySelectorAll('button')){
+ b.draggable=true
+ b.ondragstart=e=>{j=Number(b.dataset.row);e.dataTransfer.setData('text/plain',String(j))}
+ b.ondragend=()=>{j=-1}
+ }
+ col.ondragover=e=>{if(j>=0)e.preventDefault()}
+ col.ondrop=e=>{e.preventDefault();if(j>=0){space5().rows[j].state=state;draw()}}
+ })
+ }
+ const board=document.querySelector('.shelf12')
+ if(board){
+ let j=-1
+ const rows=space5().rows.filter(x=>space5().filter==='All'||x.type===space5().filter)
+ Array.from(board.querySelectorAll('.tile5')).forEach((card,i)=>{
+ const k=space5().rows.indexOf(rows[i]);card.draggable=true
+ card.ondragstart=e=>{j=k;e.dataTransfer.setData('text/plain',String(k))}
+ card.ondragover=e=>{if(j>=0)e.preventDefault()}
+ card.ondrop=e=>{e.preventDefault();if(j>=0){const a=space5().rows;a.splice(k,0,...a.splice(j,1));draw()}}
+ card.ondragend=()=>j=-1
+ if(i>0)card.querySelector('.buttons5').insertAdjacentHTML('beforeend',act5('Move earlier','swap5('+k+')'))
+ })
+ }
+}
 function studio5(){
  const z=space5()
  return `<div class=tiles5><section class=panel5><h3>Make a wish</h3><div class=filters5>${greetings5.map((x,i)=>act5(x,`space5().index=${i};draw()`)).join('')}</div><label>For<input maxlength=28 value="${esc5(z.person||'')}" placeholder="Someone special" oninput="space5().person=this.value;paint5()"></label><label>Message<textarea maxlength=130 placeholder="A few words…" oninput="space5().message=this.value;paint5()">${esc5(z.message||'')}</textarea></label><label class=photoPick>Add a picture<input type=file accept="image/*" onchange="choosePhoto5(this,p=>{const z=space5(42);z.pic=p;if(view===42)draw()})"></label>${z.pic?act5('Remove picture','space5().pic=null;draw()'):''}${act5('Change colours','space5().tone=((space5().tone||0)+1)%4;paint5()')}${act5('Download PNG','download5()','solid')}${act5('Share card','shareCard7()')}</section><canvas id=wish5 width=1000 height=1200 aria-label="Greeting card preview"></canvas></div>`
@@ -1186,6 +1289,7 @@ function taps5(){
 function renderPage(){
 scenery()
 $('hero').hidden=!!view
+ $('intro12').innerHTML=view>0&&view<=3?title12(view):''
 $('week').hidden=view>3
 
 let t=themes[theme],s=entry(),p=$('page')
@@ -1197,6 +1301,9 @@ $('themes').innerHTML=buttons(themes.map(t=>'<i style="background:linear-gradien
 $('devices').innerHTML=buttons(['Desktop','iPad','iPhone'],device,'resize')
 $('frame').style.maxWidth=[1270,820,390][device]+'px'
 $('light').textContent=night?'☀ Day':'☾ Night'
+p.dataset.paper=settings().paper13||'Plain'
+p.style.setProperty('--writing',({Book:'Georgia,serif',Handwritten:'"Segoe Print","Bradley Hand",cursive',Typewriter:'monospace'})[settings().font13]||'system-ui')
+$('personal13').hidden=view!==0
 banner(t)
 shortcuts()
 if(view===4){calendar();return}
@@ -1250,7 +1357,7 @@ function bindList(k,s){
  label.append(check,title);line.append(label)
  }
  remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove '+name)
- remove.onclick=()=>{items.splice(i,1);paint()};line.append(remove);list.append(line)
+ remove.onclick=()=>{stash11(k,name,items[i]);items.splice(i,1);paint()};line.append(remove);list.append(line)
  })
  count()
  }
@@ -1313,6 +1420,100 @@ document.onkeydown=e=>{
  if(e.key==='Escape')toggle(false)
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('sheet').open){e.preventDefault();searchAll()}
 }
+function encode11(bytes){
+ let text=''
+ for(let i=0;i<bytes.length;i+=16384)text+=String.fromCharCode(...bytes.subarray(i,i+16384))
+ return btoa(text)
+}
+function decode11(text){
+ const s=atob(text),out=new Uint8Array(s.length)
+ for(let i=0;i<s.length;i++)out[i]=s.charCodeAt(i)
+ return out
+}
+async function key11(password,salt){
+ const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function seal11(raw,password){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12))
+ const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key11(password,salt),new TextEncoder().encode(raw))
+ return JSON.stringify({format:'my-journal-locked',version:1,salt:encode11(salt),iv:encode11(iv),payload:encode11(new Uint8Array(bytes))})
+}
+async function unlock11(a,password){
+ try{
+ if(a.version!==1)throw Error()
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode11(a.iv)},await key11(password,decode11(a.salt)),decode11(a.payload))
+ return new TextDecoder().decode(data)
+ }catch{throw Error('Could not unlock. Check the password and file.')}
+}
+function offline15(){
+ popup('Offline notebook','<p>Download a blank writing page while online. Open the HTML file in a browser when offline. Use Save encrypted note for each entry.</p><a class=out6 href="/offline.html" download="Journal-offline.html">Download notebook</a> <a class=out6 target=_blank rel=noopener href="/offline.html?open=1">Try it here</a><p>Later, enter the note password in Backups and choose the saved file. Your original journal text stays in place. This notebook contains no account information.</p>')
+}
+let touch15
+$('page').addEventListener('touchstart',e=>{
+ touch15=null
+ if(!ready9||view>3||e.touches.length!==1||e.target.closest('dialog,nav,input,button,select,textarea,a,#menu,#scratch,#portal,[draggable=true]'))return
+ const p=e.touches[0];touch15={x:p.clientX,y:p.clientY,t:Date.now()}
+},{passive:true})
+$('page').addEventListener('touchend',e=>{
+ if(!touch15||e.touches.length)return
+ const p=e.changedTouches[0],dx=p.clientX-touch15.x,dy=p.clientY-touch15.y
+ if(Date.now()-touch15.t<650&&Math.abs(dx)>80&&Math.abs(dy)<Math.abs(dx)*.4){day+=dx<0?1:-1;draw();tell5(stamp(day))}
+ touch15=null
+},{passive:true})
+function stash11(kind,name,value,n=day){
+ const p=settings()
+ p.bin=(p.bin||[]).filter(x=>x.until>Date.now())
+ p.bin.unshift({kind,name,value,n,until:Date.now()+2592000000})
+}
+function bin11(){
+ const p=settings()
+ p.bin=(p.bin||[]).filter(x=>x.until>Date.now())
+ popup('Recycle bin',`<p>Removed items stay here for 30 days. Earlier backups and cloud versions may retain copies.</p>${p.bin.map((x,i)=>`<article class=panel5><small>${stamp(x.n)} · ${Math.ceil((x.until-Date.now())/86400000)} days left</small><h3>${esc5(x.name)}</h3><button class=solid onclick="undo11(${i})">Restore</button><button onclick="purge11(${i})">Discard</button></article>`).join('')||'<p>Nothing to recover in this profile.</p>'}<p id=binNote role=status></p>`)
+}
+function purge11(i){
+ if(confirm('Remove this item from the recycle bin?')){settings().bin.splice(i,1);bin11()}
+}
+function undo11(i){
+ const x=settings().bin[i],k=x.kind
+ if(typeof k==='number'){
+ const z=space5(k);z.rows.unshift(x.value);z.filter='All'
+ }else if(k==='calendar'){
+ const events=calendarState().events.concat(x.value)
+ const problem=conflict4(events)
+ if(problem){$('binNote').textContent=problem;return}
+ calendarState().events=events
+ }else if(k==='photo'){
+ const e=entry4(x.n)
+ if(e.photo){$('binNote').textContent='There is already a photo for that date. Remove it first.';return}
+ e.photo=x.value
+ }else entry4(x.n)[k].push(x.value)
+ settings().bin.splice(i,1)
+ $('sheet').close();day=x.n;openView(typeof k==='number'?k:k==='calendar'?4:0);tell5('Restored')
+}
+function privacy11(){
+ const p=settings()
+ popup('Privacy & recovery',`<p>Hide this journal while someone is nearby, or sign out on this device.</p><div class=row><button class=solid onclick="cover11()">Hide screen</button><button onclick="signout11()">Save & sign out</button></div><label>Hide after inactivity<select id=idle11>${[0,1,5,15,30].map(n=>'<option value="'+n+'" '+(n===(p.idle11??0)?'selected':'')+'>'+(n?n+' min':'Off')+'</option>').join('')}</select></label><p>The privacy cover hides your screen. You stay signed in.</p><hr><div class=row><button onclick="backup9()">Backups & history</button><button onclick="bin11()">Recycle bin</button><button onclick="offline15()">Offline notebook</button></div><p id=privacyNote role=status></p>`)
+ $('idle11').onchange=e=>{p.idle11=Number(e.target.value);capture9()}
+}
+async function signout11(){
+ capture9();await sync9()
+ if(dirty9||writing9||conflict9){$('privacyNote').textContent='Finish syncing or resolve changes before signing out.';return}
+ try{await cacheOp9(s=>s.delete('latest'))}catch{}
+ location.assign('/signout-with-chatgpt?return_to=%2F')
+}
+let last11=Date.now()
+function cover11(){
+ if(!$('screen11').open)$('screen11').showModal()
+}
+for(const ev of ['keydown','pointerdown','input','scroll'])document.addEventListener(ev,()=>last11=Date.now(),true)
+setInterval(()=>{if(ready9&&settings().idle11&&Date.now()-last11>=settings().idle11*60000)cover11()},5000)
+document.addEventListener('visibilitychange',()=>{if(ready9&&document.hidden&&settings().idle11)cover11()})
+async function prepare11(file,password){
+ let raw=await file.text(),a=JSON.parse(raw)
+ if(a.format==='my-journal-locked'){raw=await unlock11(a,password);a=JSON.parse(raw)}
+ return {raw,a}
+}
 const member10=false
 const vault9='journal-v4-OWNER_SCOPE_9',tab9=crypto.randomUUID()
 let rev9=0,ready9=false,dirty9=false,baseline9='',writing9=false,locked9=false,check9=false,saveTimer9,cache9,conflict9=false,other9=0,localFail9=false
@@ -1321,6 +1522,7 @@ const digest9=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('
 function snapshot9(){
  const all={}
  for(const [id,p] of Object.entries(prefs)){
+ if(p.bin?.some(x=>x.until<=Date.now()))p.bin=p.bin.filter(x=>x.until>Date.now())
  const copy={...p}
  if(p.planner){
  const refs=new Map()
@@ -1427,7 +1629,7 @@ async function poll9(){
  }else status9('Saved · v'+rev9)
  }catch{status9('Offline · retrying')}finally{check9=false}
 }
-function export9(raw=baseline9){
+function export9(raw){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
  a.download='My-Journal-V4-'+dateKey(new Date())+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -1441,7 +1643,7 @@ async function boot9(){
  const next=await api9('read&rev='+head.rev)
  apply9(next.raw,next.rev)
  }else{draw();baseline9=snapshot9()}
- status9(head.rev?'Saved · v'+rev9:'Ready · cloud autosave')
+ status9(head.rev?'Saved · v'+rev9:'Autosave on')
  }catch{
  if(!latest&&!drafts.length){status9('Could not load · retry');$('state9').onclick=()=>location.reload();return}
  const item=latest||drafts[0];apply9(item.raw,item.rev)
@@ -1538,7 +1740,7 @@ async function replace9(raw,label,base){
  const prior=await api9('save&rev='+rev9,baseline9);rev9=prior.rev
  }
  const saved=await api9('save&rev='+rev9,raw)
- view=0;account=0;day=todayIndex;apply9(raw,saved.rev);dirty9=conflict9=false;other9=0
+ view=0;day=todayIndex;apply9(raw,saved.rev);dirty9=conflict9=false;other9=0
  await remember9();$('sheet').close();status9('Restored · v'+rev9)
  }finally{locked9=false}
 }
@@ -1547,39 +1749,56 @@ async function resolve9(local){
  capture9()
  const head=await api9('status')
  if(head.rev!==other9)throw Error('Another update arrived. Reopen Backups.')
- if(!confirm(local?'Save this device as the newest version? The cloud copy will be in history.':'Download this device’s copy and load the cloud version?'))return
+ if(!confirm(local?'Save this device as the newest version? The cloud copy will be in history.':'Keep this copy as a draft in this browser and load the cloud version? You can recover it from Backups.'))return
  locked9=true
  try{
  if(local){
  const saved=await api9('save&rev='+head.rev,baseline9);rev9=saved.rev
  }else{
- export9()
- const next=await api9('read&rev='+head.rev);view=0;apply9(next.raw,next.rev)
+ const next=await api9('read&rev='+head.rev)
+ parse9(next.raw)
+ if(baseline9!==next.raw){
+ const key=crypto.randomUUID()
+ try{await cacheOp9(s=>s.put({raw:baseline9,rev:rev9,time:Date.now(),key},key))}
+ catch{throw Error('Could not preserve the device draft. Keep this page open and free up browser storage before trying again.')}
+ }
+ view=0;apply9(next.raw,next.rev)
  }
  other9=0;dirty9=conflict9=false;await remember9();$('sheet').close();status9('Synced · v'+rev9)
  }finally{locked9=false}
 }
 async function backup9(){
  capture9()
- popup('Backups & recovery',`<p>Personal profiles, photos, calendar and settings · 12 MB total. Shared spaces are separate. Downloaded files are unencrypted.</p><div class=row><button class=solid id=save9>Save now</button><button id=download9>Download backup</button></div>
+ popup('Backups & recovery',`<p>Personal profiles, photos, calendar and settings · 12 MB total. Shared spaces are separate. Password protection applies to your downloaded file. Keep the password safe. Recovery requires the same account.</p><label>Backup password<input id=password11 type=password autocomplete=off placeholder="At least 12 characters"></label><label>Repeat for download<input id=repeat11 type=password autocomplete=off></label><p class=meta>To unlock a backup, enter its password above before choosing the file. Older plain JSON files also work.</p><div class=row><button class=solid id=save9>Save now</button><button id=download9>Encrypted backup</button><button onclick="bin11()">Recycle bin</button></div>
  <p role=status id=response9></p><div id=resolve9></div>
- <h3>Restore or import</h3><p>Choose a V4 backup previously saved to this account or a V3 backup. V3 imports add supported items to the personal profile. Keep the original file for other records.</p>
+ <h3>Restore or import</h3><p>Choose a V4 backup saved to this account, an offline note, or a V3 backup. V3 imports add supported items to the personal profile. Keep the original file for other records.</p>
  <label>Choose backup file<input style="display:block;max-width:100%;padding:12px 0" type=file id=load9></label><div id=preview9></div>
- <div id=drafts9></div><h3>Version history</h3><p>Up to 15 cloud saves, newest first. Restore an earlier version to undo a deletion.</p><div id=history9>Loading…</div>`)
+ <div id=drafts9></div><h3>Version history</h3><p>The last 15 saves and one checkpoint per active day for 30 days, newest first. Restore an earlier version to undo a deletion.</p><div id=history9>Loading…</div>`)
  $('save9').onclick=async()=>{await sync9();say9($('state9').textContent)}
  $('download9').onclick=()=>perform9(async()=>{
+ const password=$('password11').value
+ if(password.length<12||password!==$('repeat11').value)throw Error('Enter the same password twice, with at least 12 characters.')
+ say9('Preparing encrypted backup…')
  await sync9()
  if(dirty9)throw Error('Save online before downloading a restorable backup. Your draft stays on this device if storage is available.')
  const copy=await api9('read&rev='+rev9)
- export9(copy.raw);say9('Backup ready · version '+copy.rev)
+ export9(await seal11(copy.raw,password));if($('password11')){ $('password11').value=$('repeat11').value='' };say9('Backup ready · version '+copy.rev)
  })
  $('load9').onchange=e=>perform9(async()=>{
  const file=e.target.files[0];if(!file)return
  $('preview9').replaceChildren();say9('Checking file…')
  if(file.size>24*1024*1024)throw Error('File too large for this preview.')
- const raw=await file.text(),a=JSON.parse(raw)
+ const {raw,a}=await prepare11(file,$('password11').value)
  let result=raw,base=baseline9,label
- if(a.format==='my-journal-backup'&&a.archiveVersion===1&&a.state){
+ if(a.format==='journal-note-15'){
+ if(typeof a.note!=='string'||!a.note.trim()||a.note.length>20000||!/^\d{4}-\d\d-\d\d$/.test(a.date))throw Error('Invalid note.')
+ const d=new Date(a.date+'T12:00:00');if(dateKey(d)!==a.date)throw Error('Invalid date.')
+ const state=parse9(baseline9),profile=state.profiles[account],entry=profile.entries[dayIndex(d)]??=empty9(false)
+ if(entry.note===a.note||entry.note.endsWith('\n\n'+a.note))throw Error('This note is already on that day.')
+ entry.note=[entry.note,a.note].filter(Boolean).join('\n\n')
+ result=JSON.stringify(state,(k,v)=>v instanceof Set?[...v]:v)
+ label='Append offline note to '+a.date+' in '+plans[account]+'?'
+ }else if(a.format==='my-journal-backup'&&a.archiveVersion===1&&a.state){
  if(await digest9(JSON.stringify(a.state))!==a.checksum)throw Error('V3 checksum mismatch.')
  const m=migrate9(a);result=m.raw
  label='V3 import · '+Object.entries(m.counts).map(([k,v])=>v+' '+k).join(' · ')+'. Timed events use 30 minutes. Projects include task summaries, not budgets or galleries. Imported items use default categories. Existing entries are preserved. Other sections stay in your V3 backup.'
@@ -1588,7 +1807,7 @@ async function backup9(){
  parse9(raw);label='Verified V4 backup · '+Object.keys(a.profiles[0].entries).length+' personal day records'
  }
  say9(label)
- const button=document.createElement('button');button.className='solid';button.textContent=a.format==='my-journal-v4'?'Restore backup':'Import supported items'
+ const button=document.createElement('button');button.className='solid';button.textContent=a.format==='my-journal-v4'?'Restore backup':a.format==='journal-note-15'?'Append note':'Import supported items'
  button.onclick=()=>perform9(()=>replace9(result,label,base));$('preview9').replaceChildren(button)
  })
  const drafts=await cacheOp9(s=>s.getAll()).catch(()=>[])
@@ -1606,7 +1825,7 @@ async function backup9(){
  if(!$('history9'))return
  if(versions[0]?.rev>rev9){
  other9=versions[0].rev
- $('resolve9').innerHTML='<section class=panel5><h3>Another device saved changes</h3><p>Cloud version '+other9+' · this device started at '+rev9+'. Choose the copy to keep.</p><button onclick="perform9(()=>resolve9(false))">Use cloud copy</button><button onclick="perform9(()=>resolve9(true))">Keep this device</button></section>'
+ $('resolve9').innerHTML='<section class=panel5><h3>Another device saved changes</h3><p>Cloud version '+other9+' · this device started at '+rev9+'. Choosing the cloud copy keeps your changes in this browser as a device draft. Drafts are stored without a password.</p><button onclick="perform9(()=>resolve9(false))">Use cloud copy</button><button onclick="perform9(()=>resolve9(true))">Keep this device</button></section>'
  }
  $('history9').innerHTML=versions.map(v=>'<div class=row><span>v'+v.rev+' · '+new Date(v.saved).toLocaleString()+'</span><button onclick="perform9(async()=>replace9((await api9(\'read&rev='+v.rev+'\')).raw,\'Restore version '+v.rev+'?\'))">Restore</button></div>').join('')||'No cloud saves yet.'
  }catch{if($('history9'))$('history9').textContent='Connect to the internet to see history.'}
