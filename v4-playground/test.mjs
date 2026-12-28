@@ -7,6 +7,7 @@ db.exec(fs.readFileSync('drizzle/0000_collaboration.sql','utf8'))
 db.exec(fs.readFileSync('drizzle/0001_member_requests.sql','utf8'))
 db.exec(fs.readFileSync('drizzle/0002_journal_versions.sql','utf8'))
 db.exec(fs.readFileSync('drizzle/0003_membership_desk.sql','utf8'))
+db.exec(fs.readFileSync('drizzle/0004_recovery_and_rooms.sql','utf8'))
 const env={DB:{prepare(sql){let s=db.prepare(sql),v=[];return {bind(...a){v=a;return this},run:()=>({meta:s.run(...v)}),first:()=>s.get(...v),all:()=>({results:s.all(...v)})}},batch:arr=>arr.map(x=>x.run())},BUCKET:{delete:async k=>files.delete(k),put:async(k,b)=>files.set(k,await new Response(b).text()),get:k=>({body:files.get(k)})}}
 const a='owner@test.co',b='member@test.co',c='guest@test.co'
 let room=''
@@ -56,21 +57,51 @@ for(const kind of ['Trip','Project','Study','Couple']){
  assert.equal((await call(c,'list')).rooms[0].role,guest?'Guest':'Member')
  await call(a,'remove',{email:c});grant(c,0)
  }
+ if(kind!=='Couple'){
+ await call(a,'rights',{email:b,readOnly:true})
+ assert.equal((await call(b,'read')).viewer,true)
+ await call(b,'post',{kind:'Note',body:'No edit'},409)
+ await call(b,'comment',{id:'no',body:'No edit'},409)
+ await call(b,'react',{id:'no',emoji:'👍'},409)
+ await call(b,'rights',{email:a,readOnly:true},403)
+ await call(a,'rights',{email:b,readOnly:false})
+ }
  await call(b,'post',{kind:'Task',body:'Task',assigned:a})
  await call(b,'post',{kind:'Event',body:'Event',due:'2030-01-01'})
  await call(b,'post',{kind:'Expense',body:'Fare',amount:'42.30'})
  await call(b,'post',{kind:'File',body:'file',file:new File(['hello'],'test.txt')})
+ if(kind==='Trip'){
+ await call(b,'post',{kind:'Expense',body:'Split fare',amount:'101.01',split:'equal'})
+ const split=(await call(b,'read')).shares
+ assert.equal(split.length,2)
+ assert.equal(split.reduce((t,k)=>t+k.cents,0),10101)
+ await call(a,'post',{kind:'Settlement',assigned:b,body:'Paid outside app',amount:'50.51'})
+ await call(a,'post',{kind:'Settlement',assigned:c,body:'Outside room',amount:'1'},400)
+ }
  if(kind==='Couple'){
  await call(b,'post',{kind:'Gift',body:'surprise'})
  await call(b,'post',{kind:'Capsule',body:'hidden',due:'2099-01-01'})
  assert(!(await call(a,'read')).posts.some(p=>p.kind==='Gift'||p.body==='hidden'))
+ }
+ const feed=await call(a,'read'),post=feed.posts.find(p=>p.kind==='Task').id
+ await call(b,'comment',{id:post,body:'Great idea'})
+ await call(b,'react',{id:post,emoji:'❤️'})
+ assert.equal((await call(a,'read')).reactions.length,1)
+ assert.equal((await call(a,'read')).comments[0].body,'Great idea')
+ await call(b,'react',{id:post,emoji:''})
+ assert.equal((await call(a,'read')).reactions.length,0)
+ if(kind==='Couple'){
+ const pair=(await call(b,'read')).posts
+ for(const k of ['Gift','Capsule'])await call(a,'comment',{id:pair.find(r=>r.kind===k).id,body:'Hidden'},403)
  }
  const rows=(await call(a,'read')).posts,file=rows.find(p=>p.kind==='File')
  await call(a,'toggle',{id:rows.find(p=>p.kind==='Task').id,done:true})
  assert.equal(await call(a,'download',{id:file.id}),'hello')
  if(guest){grant(a,0);await call(b,'read',{},403);grant(a,Date.now()+86400000)}
  else {grant(b,0);await call(b,'download',{id:file.id},403);await call(b,'read',{},403);assert.equal(await call(a,'download',{id:file.id}),'hello')}
- await call(a,'remove',{email:b})
+ if(kind==='Project')await call(b,'leave')
+ else await call(a,'remove',{email:b})
+ if(kind==='Couple')await call(a,'invite',{email:c},409)
  await call(b,'read',{},403)
  console.log(kind,'passed')
 }
@@ -187,3 +218,42 @@ assert.equal(await lookup(cfg,member10),null)
 response10={plan:'monthly',revoked:false,ends:'2024-01-01T00:00:00Z'}
 assert((await lookup(cfg,member10)).until_ms<Date.now())
 console.log('Disabled V3 adapter passed simulated lookups')
+
+const security=new Function(section('function encode11','function offline15')+';return {seal11,unlock11}')()
+const pw='test password long enough'
+const protectedRaw=await security.seal11('Example journal note',pw)
+assert(!protectedRaw.includes('Example journal note'))
+assert.equal(await security.unlock11(JSON.parse(protectedRaw),pw),'Example journal note')
+await assert.rejects(security.unlock11(JSON.parse(protectedRaw),pw+'2'))
+const actual=JSON.parse(protectedRaw);actual.payload='AAAA'+actual.payload.slice(4)
+await assert.rejects(security.unlock11(actual,pw))
+const sumBalances=new Function(uiSource()+';return balances14')()
+function uiSource(){const u=fs.readFileSync('shared.html','utf8');return u.slice(u.indexOf('function balances14'),u.indexOf('function statement14'))}
+assert.deepEqual(sumBalances([{kind:'Expense',label:'A',amount:201,id:1},{kind:'Settlement',label:'B',assigned:'A',amount:100}],[{post:1,email:'A',cents:101},{post:1,email:'B',cents:100}]),[['A',0],['B',0]])
+const oldNow=Date.now,baseTime=oldNow()
+try{
+ for(let i=1;i<=34;i++){
+ Date.now=()=>baseTime+i*86400000
+ const response=await personal('save&rev='+(16+i),snapshot(100+i))
+ assert.equal(response.status,200)
+ }
+ const history=await (await personal('history')).json()
+ assert.equal(history.length,30)
+ assert.equal((await personal('read&rev=22')).status,200)
+ assert.equal((await personal('read&rev=21')).status,404)
+}finally{Date.now=oldNow}
+console.log('Viewer permissions, reactions, settlements, private separation, daily checkpoints and protected backups passed')
+
+const resolveConflict=new Function('cacheOp9','apply9',`
+ let writing9=false,locked9=false,check9=false,other9=2,rev9=1,baseline9="local",view=1,dirty9=true,conflict9=true
+ const capture9=()=>{},parse9=()=>{},confirm=()=>true,remember9=()=>{},status9=()=>{},$=()=>({close(){}})
+ const api9=async op=>op==="status"?{rev:2}:{rev:2,raw:"cloud"}
+ ${section('async function resolve9','async function backup9')}
+ return resolve9(false)
+`)
+const copies=[]
+await assert.rejects(resolveConflict(async()=>{throw Error('Unavailable')},()=>copies.push('unexpected')),/preserve the device draft/)
+assert.deepEqual(copies,[])
+await resolveConflict(async fn=>fn({put(item,key){assert.equal(item.key,key);copies.push(item.raw)}}),raw=>copies.push(raw))
+assert.deepEqual(copies,['local','cloud'])
+console.log('Conflict recovery preserves device changes and stops safely when storage is unavailable')
