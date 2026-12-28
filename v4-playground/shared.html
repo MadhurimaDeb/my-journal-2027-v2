@@ -58,12 +58,12 @@ function bannerS(kind,title,eyebrow,copy){
 const copyS={Couple:'Share a thought, plan a date or seal a message for later. Gift ideas stay private to you.',Study:'Compare notes, share files and plan your next study session.',Trip:'Keep your itinerary, travel costs and plans together.',Project:'Follow assignments, deadlines and decisions in one place.'}
 function navS(kind){
  document.body.dataset.type=kind
- $('nav').innerHTML='<a href="/shared">Shared spaces</a>'+(me.paid&&kind!=='Couple'?'<a class=primary href="/shared?kind=Couple">Couple Corner</a>':'')
+ $('nav').innerHTML='<a href="/shared">Shared spaces</a><a href="/account">Membership</a>'+(me.eligible?'<a href="/journal">My journal</a>':'')+(me.paid&&kind!=='Couple'?'<a class=primary href="/shared?kind=Couple">Couple Corner</a>':'')
 }
 async function home(go=''){
  room='';data=null;version++;$('main').textContent='Loading…'
  me=await api('list')
- $('identity').textContent=me.email+' · '+(me.paid?'Active preview plan':'Guest access')
+ $('identity').textContent=me.email+' · '+(me.paid?'Paid member':me.eligible?'Trial':'Guest access')
  const kind=typesS.includes(query.get('kind'))?query.get('kind'):'All'
  const target=go||query.get('space')
  const matches=me.rooms.filter(r=>kind==='All'||r.kind===kind)
