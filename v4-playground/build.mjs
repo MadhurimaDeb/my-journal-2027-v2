@@ -17,7 +17,7 @@ const memberJournal=journal
  .replace("const member10=false","const member10=true")
  .replace("myjournal.playground.phase2.","myjournal.OWNER_SCOPE_9.")
 if(/Admin portal|id=portal hidden|id=admin>|\/manage|#admin'/.test(memberJournal))throw Error('Creator controls found in member template')
-const assets={journal,memberJournal,shared:read('shared.html'),management:read('management.html'),accountPage:read('account.html')}
+const assets={journal,memberJournal,shared:read('shared.html'),management:read('management.html'),accountPage:read('account.html'),notebook:read('offline.html')}
 for(const html of Object.values(assets))new Function(html.split('<script>')[1].split('</script>')[0])
 fs.mkdirSync('dist/server',{recursive:true})
 fs.writeFileSync('dist/server/index.js',read('worker.mjs').replace("'OWNER_EMAIL'",JSON.stringify(owner.toLowerCase()))+'\n'+Object.entries(assets).map(([k,v])=>'const '+k+'='+JSON.stringify(v)+';').join('\n'))
