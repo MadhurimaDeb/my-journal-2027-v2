@@ -1,7 +1,26 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Shared spaces · My Journal</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:20px 4%;max-width:1080px;background:#fbf8f2;color:#263e36;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}nav,.row{justify-content:flex-start}h1,h2,b.logo{font:normal 32px Georgia;margin:12px 0}h1{font-size:clamp(34px,5vw,55px)}h2{font-size:25px}article,section{background:white;border:1px solid #dcded5;border-radius:20px;margin:14px 0;padding:20px}section{background:#e4efe6}button,input,textarea,select,a{font:inherit;color:inherit;padding:10px 15px;border-radius:14px;border:1px solid #bbcbbf;background:white;max-width:100%}a,button{cursor:pointer;text-decoration:none}button:hover,a:hover{box-shadow:0 2px 8px #1232}button.primary,button[aria-pressed=true]{background:#275348;color:white}label{display:grid;gap:5px;margin:10px 0}small{font-size:14px;color:#52655d}textarea{width:100%}p{white-space:pre-wrap}#msg{color:#91372f;position:sticky;top:0;background:#fbf8f2}summary{cursor:pointer;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.grid button{text-align:left;padding:22px}hr{border:0;border-top:1px solid #ccd9ce}
-.measure8{margin:16px 0}.measure8 b{margin-left:auto}.measure8 progress{width:100%;accent-color:#275348}.measure8 span{max-width:100%}#feed .grid article{min-width:0;margin:4px 0}</style>
+.measure8{margin:16px 0}.measure8 b{margin-left:auto}.measure8 progress{width:100%;accent-color:#275348}.measure8 span{max-width:100%}#feed .grid article{min-width:0;margin:4px 0}body{--ink:#422e34;--tone:#903e54;--tint:#f9dfdc;--edge:#e8dbd4;background:#fcf8f3;color:var(--ink);max-width:1180px;padding:18px 4% 65px}
+[data-type=Trip]{--ink:#1c4646;--tone:#226261;--tint:#d7ece6}
+[data-type=Study]{--ink:#393553;--tone:#615582;--tint:#e9e3f4}
+[data-type=Project]{--ink:#4b3b29;--tone:#805027;--tint:#f5e6c9}
+header{border-bottom:1px solid var(--edge);padding-bottom:8px}b.logo{font-size:28px;letter-spacing:-1px}small,#identity{color:var(--tone)}#identity{display:block;margin:10px 0;font-size:13px}
+button,select,a,input,textarea{border-color:var(--edge);border-radius:13px;min-height:44px;color:var(--ink);min-width:0}
+button,a{font-size:15px;font-weight:550;transition:background .15s}button.primary,button[aria-pressed=true],a.primary{background:var(--tone);color:white;border-color:transparent}button:focus-visible,a:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+article,section{background:white;border-color:var(--edge);padding:22px}#msg{z-index:2;color:#94334c}
+.bannerS{position:relative;isolation:isolate;overflow:hidden;background:var(--tint);border:none;border-radius:26px;padding:clamp(24px,4vw,46px);display:grid;grid-template-columns:minmax(0,1fr) 33%;align-items:center;gap:10px}
+.bannerS svg{width:100%;max-height:194px}.bannerS h1{margin:8px 0;line-height:1.07;letter-spacing:-.04em}.bannerS p{margin:8px 0 0;max-width:490px}.eyebrowS{letter-spacing:.14em;font-weight:650;font-size:12px;text-transform:uppercase;color:var(--tone)}
+#collectionsS{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 28px}
+#collectionsS a,.roomsS a{display:block;background:var(--tint);color:var(--ink);padding:15px;border:none;border-radius:19px}
+#collectionsS svg{height:92px;width:100%}#collectionsS b,.roomsS b{display:block;font:23px Georgia;letter-spacing:-.03em}#collectionsS small,.roomsS small{display:block;font-size:13px;margin-top:6px}
+.roomsS{margin-bottom:18px}.roomsS a{padding:22px;background:white;border:1px solid var(--edge);box-shadow:0 4px 15px #62352b05;border-left:6px solid var(--tint)}.roomsS b{margin:10px 0}
+#create input{flex:1 1 160px}#create{margin:16px 0}
+details{background:white;border:1px solid var(--edge);padding:14px 18px;border-radius:16px}summary{color:var(--tone)}
+#shortS{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}#shortS button{flex:auto;background:var(--tint);border:0}#shortS [aria-pressed=true]{background:var(--tone)}
+#post textarea{background:#fcfaf7;padding:15px;resize:vertical;margin:12px 0}#fields{display:flex;gap:8px;flex-wrap:wrap;max-width:100%}
+#totals{margin:20px 0;font-weight:550;color:var(--tone)}#filters{gap:5px}#filters button{border:none;padding:8px 12px;border-radius:30px}#feed>article{border-left:5px solid var(--tint);box-shadow:0 6px 18px #472e3606}#feed>article h2:empty{display:none}#feed>article p{font-size:18px}#feed>article[data-post=Thought] p{font:24px/1.45 Georgia}#feed>article[data-post=Gift]{background:#fff5e3}#feed>article[data-post=Capsule]{background:#f5effa}
+@media(max-width:670px){body{padding:10px 4% 55px}#collectionsS{grid-template-columns:1fr 1fr;gap:9px}#collectionsS b{font-size:20px}#collectionsS svg{height:70px}.bannerS{padding:22px;grid-template-columns:1fr;gap:0}.bannerS svg{position:absolute;right:6px;top:8px;width:100px}.bannerS h1{font-size:32px;margin:12px 0}.bannerS .eyebrowS{display:block;min-height:43px;padding-right:88px}.bannerS p{font-size:15px}article,section{padding:14px}header nav a{font-size:14px;padding:10px}#filters button{font-size:14px;padding:8px 10px}#shortS button{font-size:14px;padding:8px}#invite input,#request input{width:100%}#fields input{min-width:0}#post textarea{margin:10px 0}#add{width:100%}}@media(max-width:670px){body[data-type=Couple] #shortS{display:grid;grid-template-columns:1fr 1fr}}.bannerS+ .chooserS{display:flex;margin:0 0 12px}.chooserS a{font-size:14px;padding:10px 14px}</style>
 <header><b class=logo>✿ My Journal</b><nav id=nav></nav></header><small id=identity></small><div id=msg role=status></div><main id=main>Opening shared spaces…</main>
 <script>
 const $=s=>document.getElementById(s),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
@@ -20,23 +39,62 @@ async function act(fn){
  busy=true;$('msg').textContent=''
  try{await fn()}catch(e){$('msg').textContent=e.message}finally{busy=false}
 }
+const typesS=['Couple','Trip','Study','Project']
+const labelS={Couple:'Couple Corner',Trip:'Trips',Study:'Study',Project:'Projects',All:'Shared spaces'}
+function artS(kind){
+ const heart='<path fill="#b94862" stroke="none" d="M0 6C-26-11-6-22 0-10C6-22 26-11 0 6"/>'
+ const sprig='<path d="M0 0 Q-8-39 1-84" fill="none" stroke="#557861" stroke-width="2"/><path fill="#69977a" stroke="none" d="M-2-22 Q-31-34-26-52Q-6-46-2-22M-3-41Q18-51 18-70Q-6-63-3-41M-3-61Q-24-70-16-89Q-3-85-3-61"/>'
+ const flowers=Array.from({length:5},(_,i)=>`<g transform="translate(${[44,74,143,241,258][i]} ${[83,45,21,33,86][i]}) scale(${i%2?.65:.45})" fill="#fffbeb" stroke="none">${Array.from({length:6},(_,k)=>'<ellipse cy="-12" rx="7" ry="12" transform="rotate('+60*k+')"/>').join('')}<circle r="7" fill="#e3a039"/></g>`).join('')
+ const bouquet='<g transform="translate(144 175) rotate(-32) scale(1.45)">'+sprig+'</g><g transform="translate(144 175) rotate(31) scale(1.35)">'+sprig+'</g><g transform="translate(144 175) rotate(4) scale(1.62)">'+sprig+'</g>'+[[94,80],[145,40],[197,72],[133,104],[173,92]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')" fill="'+['#ec9982','#cc6077','#eeae53','#fff9ed','#e98195'][i]+'">'+Array.from({length:6},(_,k)=>'<ellipse cy="-13" rx="8" ry="13" transform="rotate('+60*k+')"/>').join('')+'<circle r="8" fill="#fdde9b"/></g>').join('')+'<path fill="#a94560" d="M145 150 Q90 109 105 151 Q119 169 145 150 Q184 178 187 141 Q180 125 145 150"/><path d="M145 150l-17 27m17-27 16 28" stroke="#a94560" stroke-width="5"/>'
+ const mail=`<g transform="translate(72 168) rotate(-24)">${sprig}</g><g transform="translate(219 159) rotate(36)">${sprig}</g><g transform="rotate(-8 152 100)" stroke="#964e46" stroke-linejoin="round" stroke-width="1.6"><path fill="#d97867" d="M73 80L148 24Q153 20 158 24L231 80V168H73Z"/><rect x="88" y="46" width="125" height="102" rx="5" fill="#fffaf0"/><path d="M110 70H160M110 82H188M110 94H175" stroke="#d9b59d" stroke-linecap="round" stroke-width="3"/><path fill="#f6b097" d="M73 80L153 130L231 80V168H73Z"/><path fill="#ffceb1" d="M73 168L152 116L231 168Z"/><g transform="translate(153 124)">${heart}</g></g><g transform="translate(212 36) rotate(13) scale(.8)">${heart}</g>`
+ const hills='<circle cx="194" cy="56" r="35" fill="#fdb960"/><path fill="#7da7a5" d="M20 156L98 47L144 116L193 85L281 164Z"/><path fill="#fff" d="M71 85L98 47L121 82L100 74L90 87L84 79Z"/><path fill="#427a70" d="M14 169Q84 98 171 134Q220 98 285 168Z"/><path fill="#fff1ce" d="M100 170Q208 149 133 133Q230 145 153 170Z"/><path stroke="#42645f" stroke-width="2" fill="none" d="M142 46q8-4 13 4q3-9 12-9m-46-11q7-2 11 4q4-7 9-7"/>'
+ const books=['#cc7265','#75978a','#edb04f'].map((c,i)=>`<g transform="translate(${62+i*9} ${133-i*36}) rotate(${i===2?-6:0})" stroke="#68443c" stroke-width="2"><rect width="161" height="34" rx="8" fill="${c}"/><path fill="#fff7dd" d="M35 5H161V29H35Q21 17 35 5Z"/><path d="M50 14H148M50 20H130" stroke="#ddbf9b"/></g>`).join('')
+ const board='<g transform="rotate(7 150 90)" stroke="#765243" stroke-width="2"><rect x="88" y="28" width="127" height="140" rx="10" fill="#d29568"/><rect x="98" y="39" width="107" height="120" rx="3" fill="#fffdf5"/><rect x="127" y="20" width="49" height="28" rx="7" fill="#ebb755"/><path d="M143 75h43M143 102h35M143 129h41" stroke="#ad958a"/><path d="M111 72l6 6 13-14M111 99l6 6 13-14M111 126l6 6 13-14" fill="none" stroke="#558575" stroke-width="4"/></g>'
+ return `<svg aria-hidden="true" viewBox="0 0 300 200"><ellipse cx="150" cy="173" rx="112" ry="10" fill="currentColor" opacity=".08"/>${flowers}${kind==='Trip'?hills:kind==='Study'?books:kind==='Project'?board:kind==='All'?bouquet:mail}</svg>`
+}
+function bannerS(kind,title,eyebrow,copy){
+ return `<section class=bannerS><div><span class=eyebrowS>${esc(eyebrow)}</span><h1>${esc(title)}</h1><p>${esc(copy)}</p></div>${artS(kind)}</section>`
+}
+const copyS={Couple:'Share a thought, plan a date or seal a message for later. Gift ideas stay private to you.',Study:'Compare notes, share files and plan your next study session.',Trip:'Keep your itinerary, travel costs and plans together.',Project:'Follow assignments, deadlines and decisions in one place.'}
+function navS(kind){
+ document.body.dataset.type=kind
+ $('nav').innerHTML='<a href="/shared">Shared spaces</a>'+(me.paid&&kind!=='Couple'?'<a class=primary href="/shared?kind=Couple">Couple Corner</a>':'')
+}
 async function home(go=''){
  room='';data=null;version++;$('main').textContent='Loading…'
  me=await api('list')
  $('identity').textContent=me.email+' · '+(me.paid?'Active preview plan':'Guest access')
- $('nav').innerHTML='<button onclick="act(()=>home())">Shared spaces</button>'
- if(go&&me.rooms.some(r=>r.id===go))return enter(go)
- $('main').innerHTML='<section><small>MY JOURNAL · TOGETHER</small><h1>Shared spaces</h1><p>Only invited members can see a space. Your personal journal stays separate.</p>'+(me.paid?'<form id=create class=row><select aria-label="Space type" name=kind>'+options(['Project','Trip','Study','Couple'])+'</select><input name=name required maxlength=90 placeholder="Name your space" aria-label="Space name"><button class=primary>Create space</button></form>':'Your invitations and joined spaces appear here.')+'</section><div class=grid>'+me.rooms.map(r=>'<button onclick="act(()=>enter(\''+r.id+'\'))"><small>'+r.kind+' · '+r.role+'</small><h2>'+esc(r.name)+'</h2>Open space</button>').join('')+'</div>'
- if($('create')){
- if(['Trip','Project','Couple','Study'].includes(query.get('kind')))$('create').elements.kind.value=query.get('kind')
- $('create').onsubmit=e=>{e.preventDefault();act(async()=>home((await api('create',Object.fromEntries(new FormData(e.target)))).id))}
- }
+ const kind=typesS.includes(query.get('kind'))?query.get('kind'):'All'
+ const target=go||query.get('space')
+ const matches=me.rooms.filter(r=>kind==='All'||r.kind===kind)
+ const selected=me.rooms.find(r=>r.id===target)
+ if(selected)return enter(selected.id)
+ if(!target&&kind!=='All'&&matches.length===1&&query.get('choose')!=='1')return enter(matches[0].id)
+ navS(kind)
+ const blocked=!me.paid&&['Study','Couple'].includes(kind)
+ const title=labelS[kind],headline=blocked?'An active paid plan is required to access this space.':kind==='All'?'Open an invitation or pick a space you’ve joined. Your personal journal stays separate.':copyS[kind]
+ const tiles=kind==='All'&&me.paid?'<div id=collectionsS>'+typesS.map(k=>{
+ const n=me.rooms.filter(r=>r.kind===k).length
+ return `<a data-type="${k}" href="/shared?kind=${k}">${artS(k)}<b>${labelS[k]}</b><small>${n?n===1?'Open space':n+' spaces':'Get started'}</small></a>`
+ }).join('')+'</div>':''
+ const cards=matches.map(r=>`<a data-type="${r.kind}" href="/shared?space=${r.id}"><small class=eyebrowS>${labelS[r.kind]} · ${r.role}</small><b>${esc(r.name)}</b><small>Open space</small></a>`).join('')
+ const form=me.paid?`<details ${matches.length?'':'open'}><summary>${kind==='Couple'?'Create a space for two':'Create a space'}</summary><form id=create class=row>${kind==='All'?'<select aria-label="Space type" name=kind>'+options(typesS)+'</select>':'<input type=hidden name=kind value="'+kind+'">'}<input name=name required maxlength=90 placeholder="${kind==='Couple'?'Our little corner':'Name your space'}" aria-label="Space name"><button class=primary>Create space</button></form><small>Invite someone after creating the space. Couple and Study spaces require active paid plans for everyone.</small></details>`:''
+ $('main').innerHTML=bannerS(kind,title,kind==='All'?'Together':'Shared spaces',headline)+(target?'<p role=status>This space is unavailable for this account.</p>':'')+tiles+(cards?'<h2>Your spaces</h2><div class="grid roomsS">'+cards+'</div>':blocked?'':'<p>No joined spaces yet. If someone invited you, open their link with the invited email.</p>')+form
+ if($('create'))$('create').onsubmit=e=>{e.preventDefault();act(async()=>home((await api('create',Object.fromEntries(new FormData(e.target)))).id))}
+}
+function shortcutsS(pair){
+ const items=pair?['Thought','Date','Capsule','Gift']:['Note','Task','Event','Expense','File']
+ const labels={Thought:'♡ Thought',Date:'Plan a date',Capsule:'Time capsule',Gift:'Private gift'}
+ return '<div id=shortS>'+items.map(k=>`<button type=button data-kind="${k}" onclick="$('kind').value=this.dataset.kind;fields();$('body').focus({preventScroll:true})">${labels[k]||k}</button>`).join('')+'</div>'
 }
 async function enter(key){
  const r=me.rooms.find(x=>x.id===key)
  room=key;version++;last='';filter='All'
  const pair=r.kind==='Couple',guest=['Trip','Project'].includes(r.kind)
- $('main').innerHTML='<section><small>'+r.kind+' · '+r.role+'</small><h1>'+esc(r.name)+'</h1><details><summary>Members & requests <span id=countRequests></span></summary><div id=members></div><div id=requests></div>'+(r.role==='Owner'?'<p>Invite the exact sign-in email. Links last seven days. This private preview also requires site access.</p><form class=row id=invite><input type=email required name=email placeholder="Invite by email"><select name=role>'+(guest?'<option>Guest</option>':'')+'<option value=Member>Paid member</option></select><button>Make invitation</button></form><div id=send></div>':pair?'':'<form class=row id=request><input type=email name=email required aria-label="Requested member email" placeholder="New member email"><button>Request owner approval</button></form><small>Only the space owner can invite someone. Requests expire after seven days.</small>')+'</details></section><article><form id=post><div class=row><select aria-label="New item type" name=kind id=kind>'+options([...(pair?['Thought','Date','Capsule','Gift']:[]),'Note','Task','Event','Expense','File'])+'</select><span id=fields></span></div><textarea name=body id=body required rows=3 maxlength=4000 placeholder="Write a note…" aria-label="Item text"></textarea><button class=primary id=add>Share</button></form></article><div id=totals></div><nav id=filters></nav><div id=feed></div>'
+ navS(r.kind)
+ history.replaceState(null,'','/shared?space='+key)
+ const chooser=me.paid?'<div class=chooserS><a href="/shared?kind='+r.kind+'&choose=1">'+(r.kind==='Couple'?'All couple spaces':'Browse '+labelS[r.kind].toLowerCase())+'</a></div>':''
+ $('main').innerHTML=bannerS(r.kind,r.name,labelS[r.kind]+' · '+r.role,copyS[r.kind])+chooser+'<details><summary>Members & requests <span id=countRequests></span></summary><div id=members></div><div id=requests></div>'+(r.role==='Owner'?'<p>Invite the exact sign-in email. Links last seven days. This private preview also requires site access.</p><form class=row id=invite><input type=email required name=email placeholder="Invite by email"><select name=role>'+(guest?'<option>Guest</option>':'')+'<option value=Member>Paid member</option></select><button>Make invitation</button></form><div id=send></div>':pair?'':'<form class=row id=request><input type=email name=email required aria-label="Requested member email" placeholder="New member email"><button>Request owner approval</button></form><small>Only the space owner can invite someone. Requests expire after seven days.</small>')+'</details><article><form id=post>'+shortcutsS(pair)+'<div class=row><select aria-label="New item type" name=kind id=kind>'+options([...(pair?['Thought','Date','Capsule','Gift']:[]),'Note','Task','Event','Expense','File'])+'</select><span id=fields></span></div><textarea name=body id=body required rows=3 maxlength=4000 placeholder="Write a note…" aria-label="Item text"></textarea><button class=primary id=add>Share</button></form></article><div id=totals></div><nav id=filters></nav><div id=feed></div>'
  if($('request'))$('request').onsubmit=e=>{e.preventDefault();const form=e.target;act(async()=>{
  await api('request',{email:form.elements.email.value});form.reset();await refresh()
  })}
@@ -58,9 +116,10 @@ function decide(request,approve){
 }
 function fields(){
  const k=$('kind').value
+ for(const b of $('shortS').children)b.setAttribute('aria-pressed',String(b.dataset.kind===k))
  $('add').textContent=k==='Gift'?'Save privately':'Share'
  $('body').placeholder=({Gift:'Only you can see this gift idea',Capsule:'Hidden until midnight UTC on the reveal day',File:'File description',Expense:'What did you pay for?',Task:'What needs doing?'})[k]||'Write a '+k.toLowerCase()+'…'
- $('fields').innerHTML=(['Date','Event','Task','Capsule'].includes(k)?'<input type=date aria-label="Date" name=due '+(k==='Task'?'':'required')+'>':'')+(k==='Task'?'<select name=assigned aria-label="Assign"><option value="">Unassigned</option>'+options(data.members.filter(m=>m.active).map(m=>m.email))+'</select>':'')+(k==='Expense'?'<input type=number min=0.01 step=0.01 required name=amount placeholder="Amount ₹">':k==='File'?'<input type=file name=file required>':'')
+ $('fields').innerHTML=(['Date','Event','Task','Capsule'].includes(k)?'<input type=date aria-label="Date" name=due '+(k==='Task'?'':'required')+'>':'')+(k==='Task'?'<select name=assigned aria-label="Assign"><option value="">Unassigned</option>'+options((data?.members||[]).filter(m=>m.active).map(m=>m.email))+'</select>':'')+(k==='Expense'?'<input type=number min=0.01 step=0.01 required name=amount placeholder="Amount ₹">':k==='File'?'<input type=file name=file required>':'')
 }
 async function refresh(){
  const v=version,latest=await api('read')
@@ -95,10 +154,10 @@ function render(){
  const rows=data.posts
  const remaining=rows.filter(x=>x.kind==='Task'&&!x.done).length
  $('totals').textContent=remaining+(remaining===1?' open task · ₹':' open tasks · ₹')+(rows.reduce((n,r)=>n+r.amount,0)/100).toFixed(2)+' spent together'
- $('filters').innerHTML=['All','Insights','Calendar','Task','Note','Expense','File',...(me.rooms.find(r=>r.id===room).kind==='Couple'?['Thought','Capsule','Gift']:[])].map(v=>'<button aria-pressed="'+(filter===v)+'" onclick="filter=this.textContent;render()">'+v+'</button>').join('')
+ $('filters').innerHTML=['All','Insights','Calendar','Task','Note','Expense','File',...(me.rooms.find(r=>r.id===room).kind==='Couple'?['Thought','Date','Capsule','Gift']:[])].map(v=>'<button aria-pressed="'+(filter===v)+'" onclick="filter=this.textContent;render()">'+v+'</button>').join('')
  if(filter==='Insights'){$('feed').innerHTML=roomInsights8(rows);return}
  const list=filter==='Calendar'?rows.filter(p=>p.due).sort((a,b)=>a.due.localeCompare(b.due)):rows.filter(p=>filter==='All'||p.kind===filter)
- $('feed').innerHTML=list.map(p=>'<article><small>'+p.kind+(p.kind==='Gift'?' · Only me':'')+' · '+esc(p.label)+' · '+new Date(p.created).toLocaleString()+'</small><h2>'+esc(p.due)+(p.amount?' ₹'+(p.amount/100).toFixed(2):'')+'</h2><p>'+esc(p.body??'Sealed until the reveal date')+'</p>'+esc(p.assigned)+(p.kind==='Task'?' <button onclick="toggleTask(\''+p.id+'\','+!p.done+')">'+(p.done?'✓ Completed':'Mark complete')+'</button>':'')+(p.filename?'<button onclick="download(\''+p.id+'\')">Download '+esc(p.filename)+'</button>':'')+'</article>').join('')||'<p>No items yet.</p>'
+ $('feed').innerHTML=list.map(p=>'<article data-post="'+esc(p.kind)+'"><small>'+p.kind+(p.kind==='Gift'?' · Only me':'')+' · '+esc(p.label)+' · '+new Date(p.created).toLocaleString()+'</small><h2>'+esc(p.due)+(p.amount?' ₹'+(p.amount/100).toFixed(2):'')+'</h2><p>'+esc(p.body??'Sealed until the reveal date')+'</p>'+esc(p.assigned)+(p.kind==='Task'?' <button onclick="toggleTask(\''+p.id+'\','+!p.done+')">'+(p.done?'✓ Completed':'Mark complete')+'</button>':'')+(p.filename?'<button onclick="download(\''+p.id+'\')">Download '+esc(p.filename)+'</button>':'')+'</article>').join('')||'<p>No items yet.</p>'
 }
 function toggleTask(id,done){act(async()=>{await api('toggle',{id,done});await refresh()})}
 function download(id){act(async()=>{const p=data.posts.find(x=>x.id===id),a=document.createElement('a');a.href=URL.createObjectURL(await api('download',{id}));a.download=p.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)})}
@@ -106,7 +165,7 @@ act(async()=>{
  if(!token||token==='admin')return home()
  const {email}=await api('identity')
  $('identity').textContent=email
- $('main').innerHTML='<section><h1>Space invitation</h1><p>Check that you’re signed in with the invited email.</p><button id=accept class=primary>Accept invitation</button></section>'
+ $('main').innerHTML=bannerS('All','Space invitation','Together','Check that you’re signed in with the invited email.')+'<button id=accept class=primary>Accept invitation</button>'
  $('accept').onclick=()=>act(async()=>{
  const r=await api('accept',{token});history.replaceState(null,'','/shared')
  await home(r.id)
