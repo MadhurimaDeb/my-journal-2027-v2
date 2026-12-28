@@ -6,20 +6,47 @@ const norm=v=>String(v||'').trim().toLowerCase()
 const emailOf=v=>{let e=norm(v);check(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)&&e.length<255,'Enter a valid email');return e}
 const str=(v,n)=>{check(typeof v==='string'&&v.trim()&&v.length<=n,'Check the text length');return v.trim()}
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}
+const paidTypes=['Monthly','Yearly','Lifetime']
+function expiry10(name,now,prior){
+ if(name==='Revoke')return 0
+ if(name==='Lifetime')return 253402300799000
+ if(name==='Trial')return now+7*86400000
+ check(paidTypes.includes(name),'Choose a plan')
+ const date=new Date(Math.max(now,prior||0)),day=date.getUTCDate()
+ date.setUTCDate(1);date.setUTCMonth(date.getUTCMonth()+(name==='Monthly'?1:12))
+ date.setUTCDate(Math.min(day,new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate()))
+ return date.getTime()
+}
+async function lookup10(env,email){
+ if(!env.V3_LOOKUP_TOKEN||!env.V3_PUBLISHABLE_KEY)fail('Membership verification unavailable',503)
+ const res=await fetch('https://tiemibwzkdejzzijswgn.supabase.co/rest/v1/rpc/journal_v4_lookup',{method:'POST',redirect:'error',headers:{apikey:env.V3_PUBLISHABLE_KEY,'x-journal-lookup':env.V3_LOOKUP_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({address:email})})
+ if(!res.ok)fail('Membership verification unavailable',503)
+ const row=await res.json()
+ const plan=({monthly:'Monthly',paid:'Lifetime',yearly:'Yearly',lifetime:'Lifetime',trial:'Trial'})[row.plan]
+ if(!plan||row.revoked!==false)return null
+ const until_ms=plan==='Lifetime'&&!row.ends?253402300799000:Date.parse(row.ends)
+ return Number.isFinite(until_ms)?{plan,until_ms,email}:null
+}
 async function handle(req,env){
  const url=new URL(req.url),uid=req.headers.get('oai-authenticated-user-id'),email=norm(req.headers.get('oai-authenticated-user-email'))
  if(!uid||!email)fail('Sign in to the private preview first',401)
  const admin=email===adminEmail,now=Date.now()
- if(req.method==='GET'&&['/','/shared','/shared/','/manage'].includes(url.pathname)){
- if(url.pathname==='/manage'&&!admin)fail()
- 
- return new Response(url.pathname==='/manage'?management:admin&&url.pathname==='/'?journal.replace('OWNER_SCOPE_9',encodeURIComponent(uid)):shared,{headers:{...headers,'Content-Type':'text/html;charset=utf-8'}})
- }
- if(!['/api/shared','/api/personal'].includes(url.pathname)||req.method!=='POST'||req.headers.get('origin')!==url.origin||req.headers.get('x-journal')!=='7')fail()
  const db=env.DB,stmt=(sql,...args)=>args.length?db.prepare(sql).bind(...args):db.prepare(sql)
  const one=(...a)=>stmt(...a).first(),all=async(...a)=>(await stmt(...a).all()).results,run=(...a)=>stmt(...a).run()
+ const linked=env.MEMBERSHIP_SOURCE==='v3'
+ const membership=async address=>linked?lookup10(env,address):one('SELECT * FROM plans WHERE email=?',address)
+ const plan=await membership(email),eligible=!!(plan&&plan.until_ms>now&&[...paidTypes,'Trial'].includes(plan.plan)),paid=eligible&&paidTypes.includes(plan.plan)
+ const sponsor=async address=>{const p=await membership(address);return !!(p&&p.until_ms>now&&paidTypes.includes(p.plan))}
+ if(req.method==='GET'&&['/','/shared','/shared/','/manage','/account','/journal'].includes(url.pathname)){
+ if(url.pathname==='/manage'&&!admin)fail()
+ if(url.pathname==='/journal'&&!eligible&&!admin)fail('Active membership required')
+ const root=url.pathname==='/'||url.pathname==='/journal'
+ const html=url.pathname==='/manage'?management:url.pathname==='/account'?accountPage:root&&admin?journal:root&&eligible?memberJournal:shared
+ return new Response(html.replaceAll('OWNER_SCOPE_9',encodeURIComponent(uid)),{headers:{...headers,'Content-Type':'text/html;charset=utf-8'}})
+ }
+ if(!['/api/shared','/api/personal'].includes(url.pathname)||req.method!=='POST'||req.headers.get('origin')!==url.origin||req.headers.get('x-journal')!=='7')fail()
  if(url.pathname==='/api/personal'){
- if(!admin)fail()
+ if(!admin&&!eligible)fail()
  const latest=await one('SELECT rev,saved,digest FROM journal_versions WHERE uid=? ORDER BY rev DESC LIMIT 1',uid)
  const rev=latest?.rev||0
  const op=url.searchParams.get('op')
@@ -63,19 +90,66 @@ async function handle(req,env){
  const multipart=req.headers.get('content-type')?.includes('multipart/form-data')
  if(+req.headers.get('content-length')>5500000)fail('Maximum file size is 5 MB',413)
  const b=multipart?Object.fromEntries(await req.formData()):await req.json(),{op,room}=b
- const plan=await one('SELECT * FROM plans WHERE email=?',email)
- const paid=!!(plan&&plan.until_ms>now)
- if(op==='plans'||op==='grant'){
+ if(op==='account'){
+ return {email,journalAccess:admin||eligible,plan:plan?.plan||'No plan',until:plan?.until_ms||0,paid,eligible,linked,requests:await all('SELECT * FROM membership_requests WHERE email=? ORDER BY created DESC LIMIT 12',email),messages:await all('SELECT * FROM messages WHERE email=? ORDER BY created DESC LIMIT 30',email)}
+ }
+ if(op==='submit'){
+ if(linked)fail('Use the live membership portal',409)
+ check(paidTypes.includes(b.plan),'Choose a paid plan')
+ const reference=str(b.reference,64).toUpperCase()
+ check(/^[A-Z0-9-]{6,64}$/.test(reference),'Use a payment reference of 6–64 letters, digits or hyphens.')
+ const result=await run("INSERT OR IGNORE INTO membership_requests VALUES(?,?,?,?,?,'Pending',NULL)",id(),email,b.plan,reference,now)
+ check(result.meta.changes,'Check the reference or wait for your pending review.')
+ return {}
+ }
+ if(op==='message'){
+ const body=str(b.body,1800)
+ const result=await run('INSERT INTO messages SELECT ?,?,?,?,NULL,NULL WHERE (SELECT count(*) FROM messages WHERE email=? AND created>?)<10',id(),email,body,now,email,now-86400000)
+ check(result.meta.changes,'Daily feedback limit reached.')
+ return {}
+ }
+ if(['plans','grant','review','desk','reply'].includes(op)){
  if(!admin)fail()
- if(op==='grant'){
- const address=emailOf(b.email),days={Monthly:30,Yearly:365,Lifetime:99999,Revoke:0}[b.plan]
- check(Number.isInteger(days),'Choose a plan')
- await run('INSERT OR REPLACE INTO plans VALUES (?,?,?)',address,b.plan,now+days*86400000)
+ if(op==='desk')return {linked,plans:await all('SELECT * FROM plans ORDER BY email'),queue:await all("SELECT * FROM membership_requests ORDER BY (status='Pending') DESC, created DESC LIMIT 300"),messages:await all('SELECT * FROM messages ORDER BY (reply IS NULL) DESC, created DESC LIMIT 300'),history:await all('SELECT * FROM membership_log ORDER BY created DESC LIMIT 100')}
+ if(op==='reply'){
+ const saved=await run('UPDATE messages SET reply=?,answered=? WHERE id=? AND reply IS NULL',str(b.reply,1800),now,str(b.id,64))
+ check(saved.meta.changes,'This message has already been handled.')
+ return {}
+ }
+ if(op==='grant'||op==='review'){
+ if(linked)fail('Live mode is read-only',409)
+ const review=op==='review'
+ const ticket=review?await one("SELECT * FROM membership_requests WHERE id=? AND status='Pending'",str(b.id,64)):null
+ if(review&&!ticket)fail('Request already reviewed',409)
+ if(review&&b.decision==='Decline'){
+ const result=await run("UPDATE membership_requests SET status='Declined',reviewed=? WHERE id=? AND status='Pending'",now,ticket.id)
+ check(result.meta.changes,'Already decided');return {}
+ }
+ if(review)check(b.decision==='Approve'&&b.verified===true,'Verify the payment before approval.')
+ const address=ticket?.email||emailOf(b.email),name=ticket?.plan||b.plan
+ check([...paidTypes,'Trial','Revoke'].includes(name),'Invalid plan')
+ const prior=await one('SELECT * FROM plans WHERE email=?',address)
+ if(name==='Trial'&&prior)fail('Trials are only available on a first membership',409)
+ if(name==='Revoke'&&!prior)fail('No membership to revoke',409)
+ if(name!=='Revoke'&&prior?.plan==='Lifetime'&&prior.until_ms>now)fail('Lifetime access already active',409)
+ const end=expiry10(name,now,prior?.plan==='Trial'?0:prior?.until_ms),logId=id()
+ const batch=[
+ stmt("INSERT OR IGNORE INTO membership_log SELECT ?,?,?,?,?,? WHERE COALESCE((SELECT until_ms FROM plans WHERE email=?),-1)=? AND (? IS NULL OR EXISTS(SELECT 1 FROM membership_requests WHERE id=? AND status='Pending'))",logId,address,name,now,end,ticket?.id||null,address,prior?.until_ms??-1,ticket?.id||null,ticket?.id||null),
+ stmt('INSERT OR REPLACE INTO plans SELECT email,action,until_ms FROM membership_log WHERE id=?',logId)]
+ if(ticket)batch.push(stmt("UPDATE membership_requests SET status='Approved',reviewed=? WHERE id=? AND EXISTS(SELECT 1 FROM membership_log WHERE id=?)",now,ticket.id,logId))
+ const results=await db.batch(batch)
+ if(!results[0].meta.changes)fail('Membership changed. Refresh and review again.',409)
+ return {}
  }
  return all('SELECT * FROM plans ORDER BY email')
  }
  if(op==='identity')return {email}
- if(op==='list')return {email,paid,rooms:await all("SELECT r.*,s.role FROM rooms r JOIN seats s ON s.room=r.id LEFT JOIN plans p ON p.email=r.owner WHERE s.uid=? AND s.email=? AND (?=1 OR (s.role='Guest' AND r.kind IN ('Project','Trip') AND p.until_ms>?))",uid,email,+paid,now)}
+ if(op==='list'){
+ const joined=await all('SELECT r.*,s.role FROM rooms r JOIN seats s ON s.room=r.id WHERE s.uid=? AND s.email=?',uid,email)
+ const rooms=[]
+ for(const r of joined)if(paid||(r.role==='Guest'&&['Project','Trip'].includes(r.kind)&&await sponsor(r.owner)))rooms.push(r)
+ return {email,paid,eligible,rooms}
+ }
  if(op==='create'){
  if(!paid)fail('An active preview plan is required')
  check(['Trip','Project','Study','Couple'].includes(b.kind),'Choose a space')
@@ -84,15 +158,15 @@ async function handle(req,env){
  return {id:key}
  }
  if(op==='accept'){
- const invite=await one('SELECT s.*,r.kind,p.until_ms FROM seats s JOIN rooms r ON r.id=s.room LEFT JOIN plans p ON p.email=r.owner WHERE token=? AND s.email=? AND s.uid IS NULL AND s.expires>?',str(b.token,64),email,now)
+ const invite=await one('SELECT s.*,r.kind,r.owner FROM seats s JOIN rooms r ON r.id=s.room WHERE token=? AND s.email=? AND s.uid IS NULL AND s.expires>?',str(b.token,64),email,now)
  if(!invite)fail('Invitation invalid, expired or addressed to another email')
- if(invite.role==='Guest'?!(invite.until_ms>now):!paid)fail('An active plan is required')
+ if(invite.role==='Guest'?!(await sponsor(invite.owner)):!paid)fail('An active plan is required')
  const result=await run('UPDATE seats SET uid=?,token=NULL WHERE token=? AND email=? AND uid IS NULL',uid,b.token,email)
  if(!result.meta.changes)fail()
  return {id:invite.room}
  }
- const r=await one('SELECT r.*,s.role,p.until_ms FROM rooms r JOIN seats s ON s.room=r.id LEFT JOIN plans p ON p.email=r.owner WHERE r.id=? AND s.uid=? AND s.email=?',str(room,48),uid,email)
- if(!r||(!paid&&!(r.role==='Guest'&&['Trip','Project'].includes(r.kind)&&r.until_ms>now)))fail('This membership is inactive')
+ const r=await one('SELECT r.*,s.role FROM rooms r JOIN seats s ON s.room=r.id WHERE r.id=? AND s.uid=? AND s.email=?',str(room,48),uid,email)
+ if(!r||(!paid&&!(r.role==='Guest'&&['Trip','Project'].includes(r.kind)&&await sponsor(r.owner))))fail('This membership is inactive')
  const owner=r.role==='Owner'&&r.owner===email
  if(op==='request'){
  if(owner||r.kind==='Couple')fail()
